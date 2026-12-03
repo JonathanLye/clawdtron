@@ -38,7 +38,8 @@
             "branch_template": "{{ trunc 28 .Branch }}",
             "ignore_submodules": {
               "*": "all"
-            }
+            },
+            "branch_icon": ""
           }
         },
         {
