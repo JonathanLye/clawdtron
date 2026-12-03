@@ -1,0 +1,138 @@
+{
+ "n": 388,
+ "slug": "sea_fireflies",
+ "name": {
+  "zh": "夏夜萤火虫",
+  "en": "Fireflies at night"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/388_sea_fireflies.gif",
+  "file": "388_sea_fireflies.gif",
+  "zh_file": "夏夜萤火虫.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 57553,
+  "sha256": "e4c290265600182e0c80a68c4c5ea8e3c850f1e1acb87a529364445fea73f700",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 2240,
+  "loop": "infinite",
+  "changed_pixels": [
+   22,
+   30,
+   36,
+   33,
+   41,
+   27,
+   102,
+   30,
+   31,
+   16,
+   69,
+   105,
+   40,
+   32,
+   26,
+   25
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/388.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/388.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "fireflies",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/388.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/388-sea_fireflies.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/388"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1985,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1985"
+ }
+}

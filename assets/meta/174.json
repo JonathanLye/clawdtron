@@ -1,0 +1,156 @@
+{
+ "n": 174,
+ "slug": "dev_terminal",
+ "name": {
+  "zh": "终端敲命令",
+  "en": "Terminal command"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/174_dev_terminal.gif",
+  "file": "174_dev_terminal.gif",
+  "zh_file": "终端敲命令.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 94267,
+  "sha256": "84408dd0831060bc684a162f1c555ae313fad73b0b0c66e2f95fb1c1c36cfc55",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   2,
+   0,
+   38,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 18,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   390,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 2600,
+  "loop": "infinite",
+  "changed_pixels": [
+   111,
+   47,
+   91,
+   69,
+   89,
+   69,
+   47,
+   16,
+   1,
+   1,
+   1,
+   150,
+   100,
+   15,
+   15,
+   15,
+   19,
+   19
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/174.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/174.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "terminal"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/174.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/174-dev_terminal.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/174"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1944,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1944"
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "n": 176,
+ "slug": "dev_bug_squash",
+ "name": {
+  "zh": "踩扁bug",
+  "en": "Bug squash"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/176_dev_bug_squash.gif",
+  "file": "176_dev_bug_squash.gif",
+  "zh_file": "踩扁bug.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 47302,
+  "sha256": "6d1194f4a673cb01066521140ee2b7fb3e5d9b587431f3c58c057e886979b5ec",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   9,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 19,
+  "durations_ms": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   160,
+   70,
+   100,
+   160,
+   100,
+   300,
+   70,
+   200,
+   70,
+   100,
+   100,
+   100,
+   100
+  ],
+  "total_ms": 2230,
+  "loop": "infinite",
+  "changed_pixels": [
+   177,
+   18,
+   30,
+   30,
+   30,
+   70,
+   30,
+   180,
+   230,
+   214,
+   176,
+   228,
+   219,
+   192,
+   135,
+   140,
+   152,
+   157,
+   152
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/176.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/176.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "bug",
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "squash"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/176.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/176-dev_bug_squash.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/176"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1946,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1946"
+ }
+}

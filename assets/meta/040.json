@@ -1,0 +1,103 @@
+{
+ "n": 40,
+ "slug": "turn_around",
+ "name": {
+  "zh": "转身看看",
+  "en": "Turning around"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/040_turn_around.gif",
+  "file": "040_turn_around.gif",
+  "zh_file": "转身看看.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 13108,
+  "sha256": "6ee9859938520fb8c79444f4ed3fed5ccef540852f17886602aad183eff48779",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   21,
+   32,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 6,
+  "durations_ms": [
+   340,
+   340,
+   340,
+   340,
+   340,
+   340
+  ],
+  "total_ms": 2040,
+  "loop": "infinite",
+  "changed_pixels": [
+   77,
+   77,
+   58,
+   67,
+   67,
+   58
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/040.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/040.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "around",
+  "clawd",
+  "gif",
+  "pixel-art",
+  "turn",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/040.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/040-turn_around.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/40"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 552,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L552"
+ }
+}

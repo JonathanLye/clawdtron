@@ -1,0 +1,172 @@
+{
+ "n": 47,
+ "slug": "girder_walk",
+ "name": {
+  "zh": "钢梁上散步",
+  "en": "Girder stroll"
+ },
+ "theme": {
+  "id": "summer",
+  "zh": "夏日篇",
+  "en": "Summer"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/047_girder_walk.gif",
+  "file": "047_girder_walk.gif",
+  "zh_file": "钢梁上散步.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 172821,
+  "sha256": "e3ec52483b98ebaaed86f68b838bc0729addadd100c734cdc907c5de1822e6da",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   8,
+   40,
+   34
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 28,
+  "durations_ms": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "total_ms": 2800,
+  "loop": "infinite",
+  "changed_pixels": [
+   64,
+   34,
+   52,
+   57,
+   87,
+   74,
+   107,
+   111,
+   161,
+   151,
+   194,
+   166,
+   219,
+   184,
+   215,
+   176,
+   201,
+   166,
+   213,
+   179,
+   206,
+   142,
+   146,
+   109,
+   132,
+   110,
+   108,
+   69
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/047.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/047.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "girder",
+  "pixel-art",
+  "summer",
+  "walk"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/047.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/047-girder_walk.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/47"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/summer.py",
+  "line": 308,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/summer.py#L308"
+ }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "streaming": 100,
+  "console_title_template": "{{ .Folder }}",
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#6CC5FF",
+          "template": "{{ .Path }}",
+          "options": {
+            "style": "agnoster_short",
+            "max_depth": 3,
+            "home_icon": "~",
+            "folder_separator_icon": "/"
+          }
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#B6E36B",
+          "foreground_templates": [
+            "{{ if gt .Behind 0 }}#FF8A8A{{ end }}",
+            "{{ if or .Working.Changed .Staging.Changed }}#F5C26B{{ end }}"
+          ],
+          "template": "  {{ .HEAD }}{{ if .Staging.Changed }} ✔{{ .Staging.String }}{{ end }}{{ if .Working.Changed }} ±{{ .Working.String }}{{ end }}{{ if gt .Ahead 0 }} ↑{{ .Ahead }}{{ end }}{{ if gt .Behind 0 }} ↓{{ .Behind }}{{ end }}",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": false,
+            "resolve_rebase_target": false,
+            "branch_template": "{{ trunc 28 .Branch }}",
+            "ignore_submodules": {
+              "*": "all"
+            }
+          }
+        },
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#8A8F98",
+          "template": " {{ .FormattedMs }}",
+          "options": {
+            "threshold": 3000,
+            "style": "round"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#B6E36B",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#FF6B6B{{ end }}"
+          ],
+          "template": "❯",
+          "options": {
+            "always_enabled": true
+          }
+        }
+      ]
+    }
+  ],
+  "transient_prompt": {
+    "foreground": "#B6E36B",
+    "foreground_templates": [
+      "{{ if gt .Code 0 }}#FF6B6B{{ end }}"
+    ],
+    "template": "❯ "
+  }
+}

@@ -1,0 +1,124 @@
+{
+ "n": 60,
+ "slug": "emo_proud_chest",
+ "name": {
+  "zh": "骄傲挺胸",
+  "en": "Proud chest-out"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/060_emo_proud_chest.gif",
+  "file": "060_emo_proud_chest.gif",
+  "zh_file": "骄傲挺胸.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 29636,
+  "sha256": "2d2bf1b9f4ed71fd5ad006b08bd817df2e3efde30975411fb7a179fb7e945159",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   4,
+   4,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 11,
+  "durations_ms": [
+   280,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 1680,
+  "loop": "infinite",
+  "changed_pixels": [
+   4,
+   104,
+   109,
+   33,
+   73,
+   54,
+   55,
+   74,
+   114,
+   104,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/060.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/060.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  }
+ ],
+ "keywords": [
+  "chest",
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "proud"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/060.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/060-emo_proud_chest.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/60"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1533,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1533"
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "n": 251,
+ "slug": "sport_pushups",
+ "name": {
+  "zh": "俯卧撑",
+  "en": "Push-ups"
+ },
+ "theme": {
+  "id": "sports",
+  "zh": "运动",
+  "en": "Sports"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/251_sport_pushups.gif",
+  "file": "251_sport_pushups.gif",
+  "zh_file": "俯卧撑.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 37099,
+  "sha256": "8e7c227a221c6f45a4185371aa291140aa1a230492082517d7c3acfb56d3fbd5",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   6,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 12,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 1440,
+  "loop": "infinite",
+  "changed_pixels": [
+   297,
+   178,
+   192,
+   192,
+   184,
+   178,
+   192,
+   192,
+   191,
+   196,
+   210,
+   82
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/251.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/251.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "pushups",
+  "sport",
+  "sports"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/251.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/251-sport_pushups.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/251"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/sports.py",
+  "line": 2477,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/sports.py#L2477"
+ }
+}

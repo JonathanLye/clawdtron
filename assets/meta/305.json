@@ -1,0 +1,170 @@
+{
+ "n": 305,
+ "slug": "cos_detective_trail",
+ "name": {
+  "zh": "侦探追脚印",
+  "en": "Detective on the trail"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/305_cos_detective_trail.gif",
+  "file": "305_cos_detective_trail.gif",
+  "zh_file": "侦探追脚印.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 84161,
+  "sha256": "c19b0189548afcb33e32567f33acdeb4e9db1911edb04715d928b47f8387891f",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   12,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   109,
+   74,
+   90,
+   124,
+   126,
+   121,
+   183,
+   177,
+   206,
+   226,
+   224,
+   202,
+   262,
+   194,
+   206,
+   178,
+   174,
+   133,
+   141,
+   107,
+   103,
+   89,
+   72,
+   43
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/305.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/305.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "detective",
+  "gif",
+  "pixel-art",
+  "trail"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/305.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/305-cos_detective_trail.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/305"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 785,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L785"
+ }
+}

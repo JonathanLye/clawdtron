@@ -1,0 +1,150 @@
+{
+ "n": 105,
+ "slug": "emo_sneeze",
+ "name": {
+  "zh": "打喷嚏",
+  "en": "Sneeze"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/105_emo_sneeze.gif",
+  "file": "105_emo_sneeze.gif",
+  "zh_file": "打喷嚏.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 43226,
+  "sha256": "adbc5317dbd23271d1ef882a1c7daab86ea06e2552df856ba3f76b5ce2a8e3db",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   5,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 17,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   250,
+   70,
+   400,
+   70,
+   180,
+   110,
+   110,
+   110,
+   110,
+   220,
+   110,
+   110
+  ],
+  "total_ms": 2400,
+  "loop": "infinite",
+  "changed_pixels": [
+   4,
+   6,
+   12,
+   93,
+   95,
+   17,
+   218,
+   267,
+   216,
+   231,
+   134,
+   97,
+   28,
+   29,
+   6,
+   6,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/105.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/105.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "sneeze"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/105.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/105-emo_sneeze.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/105"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1578,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1578"
+ }
+}

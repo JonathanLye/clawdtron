@@ -1,0 +1,157 @@
+{
+ "n": 136,
+ "slug": "life_vacuum",
+ "name": {
+  "zh": "吸尘器",
+  "en": "Vacuuming"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/136_life_vacuum.gif",
+  "file": "136_life_vacuum.gif",
+  "zh_file": "吸尘器.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 57975,
+  "sha256": "68539a5356391729a99f41bdb9d70d7d32d2ca616160ff2fa22922c85e90aba3",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   15,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "total_ms": 1600,
+  "loop": "infinite",
+  "changed_pixels": [
+   175,
+   196,
+   196,
+   196,
+   100,
+   101,
+   193,
+   192,
+   175,
+   133,
+   131,
+   129,
+   63,
+   64,
+   134,
+   137
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/136.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/136.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "p",
+   "hex": "#cebaee",
+   "name": "lilac"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "life",
+  "pixel-art",
+  "vacuum"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/136.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/136-life_vacuum.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/136"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2472,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2472"
+ }
+}

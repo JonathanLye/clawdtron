@@ -1,0 +1,158 @@
+{
+ "n": 190,
+ "slug": "dev_thinking",
+ "name": {
+  "zh": "思考中",
+  "en": "Thinking..."
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/190_dev_thinking.gif",
+  "file": "190_dev_thinking.gif",
+  "zh_file": "思考中.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 91589,
+  "sha256": "59790338ada2dad5d9a8994382d6c8553a3a70f89e5cb27eeba4df665af71182",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   4,
+   5,
+   38,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   49,
+   4,
+   23,
+   48,
+   3,
+   8,
+   59,
+   10,
+   13,
+   48,
+   19,
+   8,
+   47,
+   8,
+   23,
+   50,
+   5,
+   4,
+   59,
+   8,
+   11,
+   52,
+   19,
+   10
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/190.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/190.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "thinking"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/190.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/190-dev_thinking.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/190"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1962,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1962"
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "n": 140,
+ "slug": "life_water_plant",
+ "name": {
+  "zh": "浇花",
+  "en": "Watering a droopy plant"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/140_life_water_plant.gif",
+  "file": "140_life_water_plant.gif",
+  "zh_file": "浇花.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 86827,
+  "sha256": "17525e206cba795158700cbbd1353cf774bae9c2e240cfa82b9a9cd845dc4ed1",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   11,
+   38,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 23,
+  "durations_ms": [
+   480,
+   70,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   70,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 3020,
+  "loop": "infinite",
+  "changed_pixels": [
+   6,
+   83,
+   87,
+   19,
+   16,
+   15,
+   43,
+   24,
+   24,
+   36,
+   98,
+   117,
+   42,
+   20,
+   21,
+   40,
+   36,
+   24,
+   14,
+   41,
+   6,
+   9,
+   13
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/140.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/140.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "d",
+   "hex": "#a05434",
+   "name": "deep shade"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "life",
+  "pixel-art",
+  "plant",
+  "water"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/140.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/140-life_water_plant.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/140"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2476,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2476"
+ }
+}

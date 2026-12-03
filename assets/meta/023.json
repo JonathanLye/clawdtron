@@ -1,0 +1,131 @@
+{
+ "n": 23,
+ "slug": "read_doze",
+ "name": {
+  "zh": "看书打瞌睡",
+  "en": "Dozing over a book"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/023_read_doze.gif",
+  "file": "023_read_doze.gif",
+  "zh_file": "看书打瞌睡.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 33775,
+  "sha256": "e953284df8959be41ca8a3b847067807172025285bd60060cabaadab63fc4ed0",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   2,
+   37,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 10,
+  "durations_ms": [
+   1200,
+   400,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "total_ms": 3200,
+  "loop": "infinite",
+  "changed_pixels": [
+   154,
+   2,
+   156,
+   34,
+   38,
+   34,
+   34,
+   38,
+   28,
+   38
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/023.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/023.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "m",
+   "hex": "#8c1e2d",
+   "name": "crimson (reading glasses)"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "doze",
+  "gif",
+  "pixel-art",
+  "read",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/023.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/023-read_doze.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/23"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 535,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L535"
+ }
+}

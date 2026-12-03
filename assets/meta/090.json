@@ -1,0 +1,161 @@
+{
+ "n": 90,
+ "slug": "emo_sad_shuffle",
+ "name": {
+  "zh": "垂头丧气",
+  "en": "Dejected shuffle"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/090_emo_sad_shuffle.gif",
+  "file": "090_emo_sad_shuffle.gif",
+  "zh_file": "垂头丧气.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 58620,
+  "sha256": "ddb1e6d276679529cec6274b69c77e4260e99ea19f291e7ffee8e779e61acabe",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   14,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 32,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 3840,
+  "loop": "infinite",
+  "changed_pixels": [
+   16,
+   2,
+   25,
+   34,
+   44,
+   28,
+   59,
+   67,
+   74,
+   81,
+   96,
+   103,
+   62,
+   115,
+   115,
+   115,
+   115,
+   115,
+   115,
+   115,
+   119,
+   69,
+   119,
+   102,
+   88,
+   81,
+   74,
+   68,
+   36,
+   58,
+   50,
+   32
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/090.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/090.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "sad",
+  "shuffle"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/090.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/090-emo_sad_shuffle.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/90"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1563,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1563"
+ }
+}

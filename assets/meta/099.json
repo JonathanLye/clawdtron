@@ -1,0 +1,170 @@
+{
+ "n": 99,
+ "slug": "emo_mind_blown",
+ "name": {
+  "zh": "脑洞大开",
+  "en": "Mind blown"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/099_emo_mind_blown.gif",
+  "file": "099_emo_mind_blown.gif",
+  "zh_file": "脑洞大开.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 62966,
+  "sha256": "c6f7cc9eb1fc13766af4b190ae08c4b200dc40fc9f45f86fde70c647a51c1c12",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   3,
+   1,
+   38,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 19,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   70,
+   250,
+   70,
+   200,
+   200,
+   70,
+   110,
+   200,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2380,
+  "loop": "infinite",
+  "changed_pixels": [
+   48,
+   9,
+   40,
+   68,
+   150,
+   254,
+   184,
+   308,
+   158,
+   121,
+   302,
+   220,
+   244,
+   163,
+   95,
+   85,
+   40,
+   38,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/099.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/099.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  }
+ ],
+ "keywords": [
+  "blown",
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "mind",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/099.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/099-emo_mind_blown.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/99"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1572,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1572"
+ }
+}

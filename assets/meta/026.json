@@ -1,0 +1,129 @@
+{
+ "n": 26,
+ "slug": "walk_in",
+ "name": {
+  "zh": "走进房间",
+  "en": "Walking in"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/026_walk_in.gif",
+  "file": "026_walk_in.gif",
+  "zh_file": "走进房间.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 36561,
+  "sha256": "30cd824841c9f9ed18a5fcc75309ae9f1b1227980ebdb4c980085cfc4112d45d",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   18,
+   34,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 19,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220,
+   110,
+   220,
+   220,
+   110,
+   220,
+   220
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   245,
+   44,
+   57,
+   66,
+   79,
+   107,
+   142,
+   165,
+   167,
+   169,
+   147,
+   77,
+   43,
+   43,
+   77,
+   77,
+   4,
+   4,
+   77
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/026.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/026.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "in",
+  "pixel-art",
+  "video",
+  "walk"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/026.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/026-walk_in.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/26"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 538,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L538"
+ }
+}

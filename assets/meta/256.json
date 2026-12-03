@@ -1,0 +1,155 @@
+{
+ "n": 256,
+ "slug": "sport_yoga_tree",
+ "name": {
+  "zh": "瑜伽树式",
+  "en": "Yoga tree pose"
+ },
+ "theme": {
+  "id": "sports",
+  "zh": "运动",
+  "en": "Sports"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/256_sport_yoga_tree.gif",
+  "file": "256_sport_yoga_tree.gif",
+  "zh_file": "瑜伽树式.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 41764,
+  "sha256": "bf3447dc13dfcbdd579ce462f5c72197dcdbf911ac6e697699b166ba58a76931",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   6,
+   35,
+   38
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 14,
+  "durations_ms": [
+   160,
+   160,
+   160,
+   160,
+   320,
+   160,
+   320,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160
+  ],
+  "total_ms": 2560,
+  "loop": "infinite",
+  "changed_pixels": [
+   20,
+   6,
+   71,
+   30,
+   12,
+   84,
+   47,
+   87,
+   136,
+   128,
+   94,
+   40,
+   5,
+   5
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/256.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/256.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "p",
+   "hex": "#cebaee",
+   "name": "lilac"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sport",
+  "sports",
+  "tree",
+  "yoga"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/256.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/256-sport_yoga_tree.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/256"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/sports.py",
+  "line": 2482,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/sports.py#L2482"
+ }
+}

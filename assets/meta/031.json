@@ -1,0 +1,104 @@
+{
+ "n": 31,
+ "slug": "stretch_tall",
+ "name": {
+  "zh": "拉长跳",
+  "en": "Stretch hop"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/031_stretch_tall.gif",
+  "file": "031_stretch_tall.gif",
+  "zh_file": "拉长跳.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 17556,
+  "sha256": "7e776f47b32950ff9899552120c1672ed989a058f1eb3ce4b1020082ee58f0d1",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   6,
+   14,
+   34,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 9,
+  "durations_ms": [
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   330,
+   110,
+   110
+  ],
+  "total_ms": 1320,
+  "loop": "infinite",
+  "changed_pixels": [
+   0,
+   166,
+   252,
+   46,
+   46,
+   252,
+   166,
+   4,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/031.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/031.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "stretch",
+  "tall",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/031.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/031-stretch_tall.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/31"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 543,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L543"
+ }
+}

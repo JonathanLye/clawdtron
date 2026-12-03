@@ -1,0 +1,153 @@
+{
+ "n": 95,
+ "slug": "emo_relieved",
+ "name": {
+  "zh": "松了口气",
+  "en": "Phew, relieved"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/095_emo_relieved.gif",
+  "file": "095_emo_relieved.gif",
+  "zh_file": "松了口气.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 40658,
+  "sha256": "f29e4e460ce7bddc814cc6fca333e852b753c3917ef75fdaf875e949cefa20fc",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   2,
+   7,
+   36,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 1920,
+  "loop": "infinite",
+  "changed_pixels": [
+   100,
+   8,
+   126,
+   8,
+   116,
+   14,
+   18,
+   16,
+   154,
+   100,
+   42,
+   108,
+   184,
+   75,
+   14,
+   21
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/095.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/095.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "relieved"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/095.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/095-emo_relieved.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/95"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1568,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1568"
+ }
+}

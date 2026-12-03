@@ -1,0 +1,183 @@
+{
+ "n": 143,
+ "slug": "life_feather_duster",
+ "name": {
+  "zh": "掸灰尘",
+  "en": "Dust cloud shake-off"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/143_life_feather_duster.gif",
+  "file": "143_life_feather_duster.gif",
+  "zh_file": "掸灰尘.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 70077,
+  "sha256": "8c44e0c9e7b9791663e9779ccc1a06f0760ddf0aa14651b862f2f9bdd9c7444a",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   10,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 1920,
+  "loop": "infinite",
+  "changed_pixels": [
+   22,
+   35,
+   35,
+   39,
+   39,
+   34,
+   86,
+   240,
+   114,
+   234,
+   195,
+   192,
+   140,
+   26,
+   21,
+   16
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/143.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/143.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "r",
+   "hex": "#f4a8b0",
+   "name": "light pink"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "duster",
+  "feather",
+  "gif",
+  "life",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/143.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/143-life_feather_duster.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/143"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2479,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2479"
+ }
+}

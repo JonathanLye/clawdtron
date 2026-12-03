@@ -1,0 +1,138 @@
+{
+ "n": 113,
+ "slug": "emo_shy",
+ "name": {
+  "zh": "害羞画圈",
+  "en": "Shy toe scuff"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/113_emo_shy.gif",
+  "file": "113_emo_shy.gif",
+  "zh_file": "害羞画圈.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 45130,
+  "sha256": "5d1d63833adf304315f8c45bea8a1fc89984798d0761469627109caf571f7977",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   6,
+   12,
+   35,
+   38
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 2240,
+  "loop": "infinite",
+  "changed_pixels": [
+   16,
+   6,
+   15,
+   26,
+   20,
+   6,
+   27,
+   3,
+   20,
+   6,
+   15,
+   26,
+   20,
+   7,
+   22,
+   5
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/113.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/113.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "r",
+   "hex": "#f4a8b0",
+   "name": "light pink"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "shy"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/113.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/113-emo_shy.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/113"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1586,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1586"
+ }
+}

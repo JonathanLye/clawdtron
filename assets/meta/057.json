@@ -1,0 +1,134 @@
+{
+ "n": 57,
+ "slug": "emo_hyper_bounce",
+ "name": {
+  "zh": "兴奋弹墙",
+  "en": "Bouncing off the walls"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/057_emo_hyper_bounce.gif",
+  "file": "057_emo_hyper_bounce.gif",
+  "zh_file": "兴奋弹墙.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 36443,
+  "sha256": "aad17035a552607844fe77dc0e85d877ea3428e2ffb86414b4d159d845ca3d84",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   8,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70
+  ],
+  "total_ms": 1120,
+  "loop": "infinite",
+  "changed_pixels": [
+   380,
+   383,
+   231,
+   214,
+   366,
+   379,
+   188,
+   192,
+   383,
+   384,
+   232,
+   215,
+   368,
+   379,
+   190,
+   183
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/057.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/057.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  }
+ ],
+ "keywords": [
+  "bounce",
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "hyper",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/057.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/057-emo_hyper_bounce.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/57"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1530,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1530"
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "n": 189,
+ "slug": "dev_hourglass",
+ "name": {
+  "zh": "沙漏等待",
+  "en": "Hourglass wait"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/189_dev_hourglass.gif",
+  "file": "189_dev_hourglass.gif",
+  "zh_file": "沙漏等待.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 55565,
+  "sha256": "85e515ad54b0fab4b5534eb764a42504dded4877ba449eaf7e4dee4b76b81405",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   1,
+   6,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   130,
+   130,
+   520,
+   260,
+   260,
+   260,
+   260,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   260
+  ],
+  "total_ms": 3120,
+  "loop": "infinite",
+  "changed_pixels": [
+   53,
+   8,
+   13,
+   13,
+   57,
+   13,
+   4,
+   33,
+   36,
+   36,
+   36,
+   41,
+   65,
+   161,
+   161,
+   38
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/189.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/189.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "hourglass",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/189.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/189-dev_hourglass.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/189"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1961,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1961"
+ }
+}

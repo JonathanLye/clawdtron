@@ -1,0 +1,164 @@
+{
+ "n": 110,
+ "slug": "emo_mood_swings",
+ "name": {
+  "zh": "情绪多变",
+  "en": "Mood swings"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/110_emo_mood_swings.gif",
+  "file": "110_emo_mood_swings.gif",
+  "zh_file": "情绪多变.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 40845,
+  "sha256": "12bd771882bf9b96af86db0fc51a052d4cbf382929cbe6a5a32edb43b0befe15",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   4,
+   3,
+   36,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 2080,
+  "loop": "infinite",
+  "changed_pixels": [
+   174,
+   216,
+   75,
+   119,
+   194,
+   185,
+   151,
+   145,
+   179,
+   185,
+   24,
+   24,
+   185,
+   174,
+   74,
+   74
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/110.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/110.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "mood",
+  "pixel-art",
+  "swings"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/110.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/110-emo_mood_swings.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/110"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1583,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1583"
+ }
+}

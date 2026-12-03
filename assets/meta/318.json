@@ -1,0 +1,134 @@
+{
+ "n": 318,
+ "slug": "cos_cat_purr",
+ "name": {
+  "zh": "猫耳呼噜",
+  "en": "Cat ears purring"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/318_cos_cat_purr.gif",
+  "file": "318_cos_cat_purr.gif",
+  "zh_file": "猫耳呼噜.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 51436,
+  "sha256": "477d6c088d4d89ba6f54c2f0e83551d30b27133b19003b1ea5c95e4aaeb4c206",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   10,
+   37,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 2400,
+  "loop": "infinite",
+  "changed_pixels": [
+   106,
+   53,
+   101,
+   57,
+   85,
+   50,
+   93,
+   51,
+   102,
+   55,
+   101,
+   55,
+   81,
+   60,
+   91,
+   35
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/318.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/318.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "r",
+   "hex": "#f4a8b0",
+   "name": "light pink"
+  }
+ ],
+ "keywords": [
+  "cat",
+  "clawd",
+  "cos",
+  "costumes",
+  "gif",
+  "pixel-art",
+  "purr"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/318.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/318-cos_cat_purr.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/318"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 1112,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L1112"
+ }
+}

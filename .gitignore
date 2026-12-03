@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# the label font is not shipped (20 MB); see README "Rebuilding the atlas"
+assets/font.ttf
+build/out/
+*.bak-*

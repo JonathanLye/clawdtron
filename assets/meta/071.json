@@ -1,0 +1,152 @@
+{
+ "n": 71,
+ "slug": "emo_daydream",
+ "name": {
+  "zh": "发白日梦",
+  "en": "Daydreaming"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/071_emo_daydream.gif",
+  "file": "071_emo_daydream.gif",
+  "zh_file": "发白日梦.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 86097,
+  "sha256": "d3d38447e4a73fcf4e91c73a91b214678deaa45f778cf8abba674ef23e1144f6",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   2,
+   0,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 18,
+  "durations_ms": [
+   300,
+   300,
+   150,
+   150,
+   300,
+   150,
+   150,
+   300,
+   150,
+   450,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 3600,
+  "loop": "infinite",
+  "changed_pixels": [
+   47,
+   11,
+   13,
+   12,
+   11,
+   77,
+   42,
+   32,
+   32,
+   40,
+   72,
+   16,
+   5,
+   4,
+   17,
+   6,
+   5,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/071.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/071.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "daydream",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/071.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/071-emo_daydream.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/71"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1544,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1544"
+ }
+}

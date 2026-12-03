@@ -1,0 +1,172 @@
+{
+ "n": 206,
+ "slug": "dev_battery",
+ "name": {
+  "zh": "没电充电",
+  "en": "Low battery, recharge"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/206_dev_battery.gif",
+  "file": "206_dev_battery.gif",
+  "zh_file": "没电充电.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 94562,
+  "sha256": "8085a318cac784ca0ce4fc88e2ce56a6373cfac23c9bf06beeac812f9d8c8bab",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   4,
+   2,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 26,
+  "durations_ms": [
+   220,
+   220,
+   220,
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70
+  ],
+  "total_ms": 3220,
+  "loop": "infinite",
+  "changed_pixels": [
+   82,
+   15,
+   97,
+   30,
+   41,
+   29,
+   19,
+   5,
+   5,
+   10,
+   183,
+   10,
+   38,
+   9,
+   52,
+   10,
+   25,
+   10,
+   64,
+   61,
+   219,
+   155,
+   147,
+   204,
+   35,
+   118
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/206.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/206.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "battery",
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/206.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/206-dev_battery.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/206"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1980,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1980"
+ }
+}

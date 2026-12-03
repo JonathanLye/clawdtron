@@ -1,0 +1,177 @@
+{
+ "n": 184,
+ "slug": "dev_rubber_duck",
+ "name": {
+  "zh": "小黄鸭调试",
+  "en": "Rubber duck debugging"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/184_dev_rubber_duck.gif",
+  "file": "184_dev_rubber_duck.gif",
+  "zh_file": "小黄鸭调试.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 94625,
+  "sha256": "54220cace1e39cbd90c25190e1bd6b893cf5fc4060e90313042b3c7f57c73a3b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   38,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 23,
+  "durations_ms": [
+   150,
+   150,
+   300,
+   300,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   70,
+   150,
+   150,
+   150,
+   150,
+   300,
+   70,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 3740,
+  "loop": "infinite",
+  "changed_pixels": [
+   282,
+   4,
+   22,
+   23,
+   27,
+   4,
+   18,
+   48,
+   33,
+   55,
+   38,
+   18,
+   62,
+   206,
+   149,
+   100,
+   100,
+   149,
+   110,
+   106,
+   6,
+   6,
+   6
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/184.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/184.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "duck",
+  "gif",
+  "pixel-art",
+  "rubber"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/184.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/184-dev_rubber_duck.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/184"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1954,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1954"
+ }
+}

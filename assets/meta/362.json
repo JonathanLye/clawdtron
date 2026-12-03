@@ -1,0 +1,147 @@
+{
+ "n": 362,
+ "slug": "sea_gingerbread_chase",
+ "name": {
+  "zh": "追姜饼人",
+  "en": "Gingerbread chase"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/362_sea_gingerbread_chase.gif",
+  "file": "362_sea_gingerbread_chase.gif",
+  "zh_file": "追姜饼人.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 44846,
+  "sha256": "0493c1508f7e0abef69c3004396028e6793e4d5f0306d84a854fb2f3cdce4864",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   19,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 20,
+  "durations_ms": [
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80
+  ],
+  "total_ms": 1600,
+  "loop": "infinite",
+  "changed_pixels": [
+   83,
+   11,
+   29,
+   56,
+   80,
+   113,
+   142,
+   115,
+   161,
+   179,
+   220,
+   238,
+   217,
+   222,
+   194,
+   192,
+   142,
+   137,
+   118,
+   104
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/362.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/362.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "chase",
+  "clawd",
+  "gif",
+  "gingerbread",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/362.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/362-sea_gingerbread_chase.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/362"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 626,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L626"
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "n": 198,
+ "slug": "dev_cpu_overheat",
+ "name": {
+  "zh": "CPU过热",
+  "en": "Overheating CPU"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/198_dev_cpu_overheat.gif",
+  "file": "198_dev_cpu_overheat.gif",
+  "zh_file": "CPU过热.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 75490,
+  "sha256": "7727ff072889cf784a77ee8d7a3450606dd07d18aa9d84c01eb103caceaa479d",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   1,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 12,
+  "durations_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ],
+  "total_ms": 1080,
+  "loop": "infinite",
+  "changed_pixels": [
+   101,
+   98,
+   101,
+   94,
+   105,
+   101,
+   93,
+   97,
+   97,
+   93,
+   97,
+   94
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/198.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/198.txt"
+ },
+ "palette": [
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cpu",
+  "dev",
+  "gif",
+  "overheat",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/198.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/198-dev_cpu_overheat.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/198"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1972,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1972"
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "n": 107,
+ "slug": "emo_facepalm",
+ "name": {
+  "zh": "捂脸无语",
+  "en": "Facepalm"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/107_emo_facepalm.gif",
+  "file": "107_emo_facepalm.gif",
+  "zh_file": "捂脸无语.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 34667,
+  "sha256": "129f9ddb83cb53ea2d51612f5dc86e34e1d07eaa9d2f865e69f605d5ebdbb7b1",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   2,
+   38,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 14,
+  "durations_ms": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 1960,
+  "loop": "infinite",
+  "changed_pixels": [
+   16,
+   16,
+   16,
+   171,
+   56,
+   54,
+   92,
+   60,
+   60,
+   66,
+   149,
+   62,
+   62,
+   129
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/107.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/107.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "facepalm",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/107.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/107-emo_facepalm.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/107"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1580,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1580"
+ }
+}

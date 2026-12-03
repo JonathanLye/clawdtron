@@ -1,0 +1,140 @@
+{
+ "n": 316,
+ "slug": "cos_dino_roar",
+ "name": {
+  "zh": "恐龙连帽衫",
+  "en": "Dino hoodie RAWR"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/316_cos_dino_roar.gif",
+  "file": "316_cos_dino_roar.gif",
+  "zh_file": "恐龙连帽衫.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 51857,
+  "sha256": "3415473ee0759fbfe43dda9d35bf0e8f0cb81860dffdd5461e2e7d3efcfe60a9",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   1,
+   2,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 14,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220
+  ],
+  "total_ms": 1760,
+  "loop": "infinite",
+  "changed_pixels": [
+   28,
+   10,
+   36,
+   10,
+   36,
+   10,
+   92,
+   284,
+   184,
+   190,
+   184,
+   190,
+   291,
+   10
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/316.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/316.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "dino",
+  "gif",
+  "pixel-art",
+  "roar"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/316.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/316-cos_dino_roar.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/316"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 1110,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L1110"
+ }
+}

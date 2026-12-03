@@ -1,0 +1,158 @@
+{
+ "n": 168,
+ "slug": "life_feed_pet",
+ "name": {
+  "zh": "喂小宠物",
+  "en": "Feeding the pet"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/168_life_feed_pet.gif",
+  "file": "168_life_feed_pet.gif",
+  "zh_file": "喂小宠物.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 54372,
+  "sha256": "52268e14f74d980e0f40ce9f9b5a3e6427e6d33521b9ad12b06c682396656cd1",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   19,
+   39,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 2080,
+  "loop": "infinite",
+  "changed_pixels": [
+   16,
+   72,
+   122,
+   72,
+   87,
+   77,
+   81,
+   74,
+   97,
+   83,
+   39,
+   33,
+   35,
+   33,
+   63,
+   12
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/168.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/168.txt"
+ },
+ "palette": [
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "M",
+   "hex": "#562731",
+   "name": "maroon"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "feed",
+  "gif",
+  "life",
+  "pet",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/168.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/168-life_feed_pet.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/168"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2505,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2505"
+ }
+}

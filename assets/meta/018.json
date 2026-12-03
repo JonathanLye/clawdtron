@@ -1,0 +1,132 @@
+{
+ "n": 18,
+ "slug": "desk_typing",
+ "name": {
+  "zh": "书桌打字",
+  "en": "Typing at the desk"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/018_desk_typing.gif",
+  "file": "018_desk_typing.gif",
+  "zh_file": "书桌打字.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 31327,
+  "sha256": "63e166af2831b194141467f0508cc136a766fafa51c393f8505e4b3603ba6d7e",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   7,
+   19,
+   40,
+   39
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 8,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 880,
+  "loop": "infinite",
+  "changed_pixels": [
+   9,
+   15,
+   12,
+   15,
+   12,
+   16,
+   19,
+   12
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/018.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/018.txt"
+ },
+ "palette": [
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "desk",
+  "gif",
+  "pixel-art",
+  "typing",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/018.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/018-desk_typing.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/18"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 530,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L530"
+ }
+}

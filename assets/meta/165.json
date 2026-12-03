@@ -1,0 +1,142 @@
+{
+ "n": 165,
+ "slug": "life_yoyo",
+ "name": {
+  "zh": "玩溜溜球",
+  "en": "Yo-yo tricks"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/165_life_yoyo.gif",
+  "file": "165_life_yoyo.gif",
+  "zh_file": "玩溜溜球.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 40983,
+  "sha256": "073f4416c643d4490b67f4fa6565978dd998b44b5ba41e723d89e8bee6491c88",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   21,
+   40,
+   39
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "total_ms": 1600,
+  "loop": "infinite",
+  "changed_pixels": [
+   44,
+   28,
+   22,
+   24,
+   22,
+   24,
+   36,
+   28,
+   41,
+   40,
+   58,
+   53,
+   30,
+   35,
+   39,
+   38
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/165.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/165.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "life",
+  "pixel-art",
+  "yoyo"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/165.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/165-life_yoyo.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/165"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2502,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2502"
+ }
+}

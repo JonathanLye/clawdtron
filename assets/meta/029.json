@@ -1,0 +1,148 @@
+{
+ "n": 29,
+ "slug": "teleport",
+ "name": {
+  "zh": "转圈传送",
+  "en": "Spin teleport"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/029_teleport.gif",
+  "file": "029_teleport.gif",
+  "zh_file": "转圈传送.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 34171,
+  "sha256": "8cc35ad501391ec7ab7f85da524045f77efb866645781ba726a29683e799427d",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   9,
+   35,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 19,
+  "durations_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   180
+  ],
+  "total_ms": 1800,
+  "loop": "infinite",
+  "changed_pixels": [
+   6,
+   77,
+   124,
+   124,
+   124,
+   124,
+   161,
+   240,
+   248,
+   192,
+   56,
+   24,
+   13,
+   13,
+   24,
+   56,
+   184,
+   111,
+   19
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/029.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/029.txt"
+ },
+ "palette": [
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "teleport",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/029.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/029-teleport.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/29"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 541,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L541"
+ }
+}

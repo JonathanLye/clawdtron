@@ -1,0 +1,173 @@
+{
+ "n": 217,
+ "slug": "dev_cursor_chase",
+ "name": {
+  "zh": "追鼠标",
+  "en": "Chasing the cursor"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/217_dev_cursor_chase.gif",
+  "file": "217_dev_cursor_chase.gif",
+  "zh_file": "追鼠标.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 106784,
+  "sha256": "e8d2288a5d5931c40ef17cd0a9eb871004d3dcb311200ff30516d7df478ee448",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 36,
+  "durations_ms": [
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   70,
+   90,
+   90,
+   90,
+   70,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90,
+   70,
+   90,
+   90,
+   90,
+   70,
+   90,
+   90,
+   90,
+   90,
+   90,
+   90
+  ],
+  "total_ms": 3160,
+  "loop": "infinite",
+  "changed_pixels": [
+   160,
+   188,
+   203,
+   202,
+   195,
+   191,
+   189,
+   153,
+   181,
+   249,
+   239,
+   135,
+   156,
+   130,
+   168,
+   106,
+   151,
+   195,
+   157,
+   203,
+   207,
+   190,
+   205,
+   183,
+   174,
+   134,
+   203,
+   241,
+   239,
+   135,
+   155,
+   103,
+   147,
+   104,
+   143,
+   187
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/217.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/217.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "chase",
+  "clawd",
+  "cursor",
+  "dev",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/217.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/217-dev_cursor_chase.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/217"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1993,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1993"
+ }
+}

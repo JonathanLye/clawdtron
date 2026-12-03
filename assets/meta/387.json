@@ -1,0 +1,170 @@
+{
+ "n": 387,
+ "slug": "sea_butterfly_chase",
+ "name": {
+  "zh": "扑蝴蝶",
+  "en": "Chasing a butterfly"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/387_sea_butterfly_chase.gif",
+  "file": "387_sea_butterfly_chase.gif",
+  "zh_file": "扑蝴蝶.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 77159,
+  "sha256": "b069d68977adc25c6f77a1bb4b2d97d69665adf3a6c45d5e371324f82e15024b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   1,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "total_ms": 2400,
+  "loop": "infinite",
+  "changed_pixels": [
+   133,
+   196,
+   197,
+   207,
+   197,
+   215,
+   178,
+   127,
+   161,
+   88,
+   153,
+   147,
+   155,
+   203,
+   210,
+   201,
+   204,
+   240,
+   219,
+   143,
+   191,
+   82,
+   133,
+   124
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/387.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/387.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "butterfly",
+  "chase",
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/387.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/387-sea_butterfly_chase.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/387"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1522,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1522"
+ }
+}

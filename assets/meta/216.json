@@ -1,0 +1,169 @@
+{
+ "n": 216,
+ "slug": "dev_key_hop",
+ "name": {
+  "zh": "跳键盘",
+  "en": "Hopping on giant keys"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/216_dev_key_hop.gif",
+  "file": "216_dev_key_hop.gif",
+  "zh_file": "跳键盘.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 149575,
+  "sha256": "eab98907751a067824599bc167c3ac9cbc4fe0ba1f6a0b5f38271009e4994db3",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   135,
+   119,
+   46,
+   89,
+   15,
+   255,
+   193,
+   224,
+   15,
+   347,
+   213,
+   223,
+   15,
+   348,
+   211,
+   221,
+   15,
+   345,
+   151,
+   181,
+   246,
+   311,
+   358,
+   299
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/216.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/216.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "hop",
+  "key",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/216.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/216-dev_key_hop.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/216"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1992,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1992"
+ }
+}

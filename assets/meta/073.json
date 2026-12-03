@@ -1,0 +1,148 @@
+{
+ "n": 73,
+ "slug": "emo_meditate",
+ "name": {
+  "zh": "冥想平静",
+  "en": "Meditation calm"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/073_emo_meditate.gif",
+  "file": "073_emo_meditate.gif",
+  "zh_file": "冥想平静.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 61964,
+  "sha256": "cbbce19325e99ca701572d595ace4b43a250514fe3bc87dfdc2724cc58311545",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160,
+   160
+  ],
+  "total_ms": 2560,
+  "loop": "infinite",
+  "changed_pixels": [
+   173,
+   154,
+   70,
+   47,
+   160,
+   155,
+   44,
+   79,
+   169,
+   151,
+   68,
+   46,
+   160,
+   157,
+   44,
+   80
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/073.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/073.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "p",
+   "hex": "#cebaee",
+   "name": "lilac"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "meditate",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/073.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/073-emo_meditate.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/73"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1546,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1546"
+ }
+}

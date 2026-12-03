@@ -1,0 +1,153 @@
+{
+ "n": 147,
+ "slug": "life_bed_sleep",
+ "name": {
+  "zh": "盖被子睡觉",
+  "en": "Tucked in bed"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/147_life_bed_sleep.gif",
+  "file": "147_life_bed_sleep.gif",
+  "zh_file": "盖被子睡觉.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 70899,
+  "sha256": "7e7e7a2c88b95ee2011cc8d145e8731088a4bd80e48745dd734cf42fedb65905",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   0,
+   37,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200,
+   200
+  ],
+  "total_ms": 3200,
+  "loop": "infinite",
+  "changed_pixels": [
+   186,
+   36,
+   188,
+   18,
+   181,
+   25,
+   182,
+   32,
+   206,
+   25,
+   183,
+   28,
+   210,
+   34,
+   175,
+   29
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/147.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/147.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "bed",
+  "clawd",
+  "gif",
+  "life",
+  "pixel-art",
+  "sleep"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/147.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/147-life_bed_sleep.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/147"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2483,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2483"
+ }
+}

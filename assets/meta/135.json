@@ -1,0 +1,153 @@
+{
+ "n": 135,
+ "slug": "life_sweep_floor",
+ "name": {
+  "zh": "扫地",
+  "en": "Sweeping up"
+ },
+ "theme": {
+  "id": "life",
+  "zh": "日常",
+  "en": "Daily life"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/135_life_sweep_floor.gif",
+  "file": "135_life_sweep_floor.gif",
+  "zh_file": "扫地.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 52492,
+  "sha256": "c6b6c657bfa278e7dc2c1141ea55c3aeee44f83d6fb1f0402f8cf33c19c4a1b2",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   21,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 1760,
+  "loop": "infinite",
+  "changed_pixels": [
+   41,
+   39,
+   39,
+   41,
+   41,
+   36,
+   35,
+   36,
+   42,
+   39,
+   39,
+   40,
+   41,
+   37,
+   37,
+   35
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/135.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/135.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "floor",
+  "gif",
+  "life",
+  "pixel-art",
+  "sweep"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/135.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/135-life_sweep_floor.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/135"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/life.py",
+  "line": 2471,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/life.py#L2471"
+ }
+}

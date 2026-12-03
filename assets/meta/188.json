@@ -1,0 +1,140 @@
+{
+ "n": 188,
+ "slug": "dev_404",
+ "name": {
+  "zh": "找不到页面",
+  "en": "404 not found"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/188_dev_404.gif",
+  "file": "188_dev_404.gif",
+  "zh_file": "找不到页面.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 105769,
+  "sha256": "5346c21e25ae30f91bd3c998088c7924fdb83d2c579caabcc07f7b62a995c5a9",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   3,
+   1,
+   37,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 20,
+  "durations_ms": [
+   140,
+   140,
+   280,
+   280,
+   140,
+   140,
+   70,
+   560,
+   70,
+   280,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 3500,
+  "loop": "infinite",
+  "changed_pixels": [
+   164,
+   4,
+   56,
+   56,
+   24,
+   4,
+   95,
+   19,
+   78,
+   35,
+   60,
+   4,
+   195,
+   28,
+   52,
+   28,
+   28,
+   28,
+   28,
+   28
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/188.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/188.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "404",
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/188.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/188-dev_404.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/188"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1960,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1960"
+ }
+}

@@ -1,0 +1,149 @@
+{
+ "n": 98,
+ "slug": "emo_panic_circles",
+ "name": {
+  "zh": "慌得团团转",
+  "en": "Panic circles"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/098_emo_panic_circles.gif",
+  "file": "098_emo_panic_circles.gif",
+  "zh_file": "慌得团团转.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 55915,
+  "sha256": "7329a96c8b6969b22b7682110740d0e6e15594ff2d4696f0c8a9214d7e00dade",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   7,
+   40,
+   39
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70,
+   70
+  ],
+  "total_ms": 1120,
+  "loop": "infinite",
+  "changed_pixels": [
+   184,
+   127,
+   187,
+   193,
+   207,
+   206,
+   219,
+   162,
+   158,
+   187,
+   169,
+   206,
+   198,
+   218,
+   203,
+   180
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/098.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/098.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "circles",
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "panic",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/098.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/098-emo_panic_circles.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/98"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1571,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1571"
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "n": 37,
+ "slug": "idea_ding",
+ "name": {
+  "zh": "灯泡点亮",
+  "en": "Lightbulb ding"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/037_idea_ding.gif",
+  "file": "037_idea_ding.gif",
+  "zh_file": "灯泡点亮.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 29983,
+  "sha256": "9f036f5d60064444f35fa56e6227b8738a05b4d82e52f10654d94252ed242888",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   4,
+   31,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 8,
+  "durations_ms": [
+   650,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 1560,
+  "loop": "infinite",
+  "changed_pixels": [
+   31,
+   99,
+   37,
+   78,
+   73,
+   5,
+   5,
+   61
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/037.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/037.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "y",
+   "hex": "#fad898",
+   "name": "pale yellow"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "ding",
+  "gif",
+  "idea",
+  "pixel-art",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/037.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/037-idea_ding.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/37"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 549,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L549"
+ }
+}

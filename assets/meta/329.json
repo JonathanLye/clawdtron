@@ -1,0 +1,191 @@
+{
+ "n": 329,
+ "slug": "cos_mail_delivery",
+ "name": {
+  "zh": "邮递员送信",
+  "en": "Mail delivery"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/329_cos_mail_delivery.gif",
+  "file": "329_cos_mail_delivery.gif",
+  "zh_file": "邮递员送信.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 84341,
+  "sha256": "fbe1b343f92af52202ea3e0c00870a7fb9fa6aa61b50ed89f8ceaa0d32a2144e",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   11,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 22,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   200,
+   300,
+   70,
+   110,
+   110,
+   110,
+   110,
+   70,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2620,
+  "loop": "infinite",
+  "changed_pixels": [
+   59,
+   57,
+   76,
+   90,
+   128,
+   176,
+   199,
+   4,
+   35,
+   30,
+   30,
+   57,
+   4,
+   21,
+   5,
+   5,
+   5,
+   175,
+   175,
+   240,
+   181,
+   133
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/329.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/329.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "V",
+   "hex": "#2c5896",
+   "name": "headphone navy"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "delivery",
+  "gif",
+  "mail",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/329.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/329-cos_mail_delivery.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/329"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 1448,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L1448"
+ }
+}

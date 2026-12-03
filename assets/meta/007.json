@@ -1,0 +1,117 @@
+{
+ "n": 7,
+ "slug": "vibe_nod",
+ "name": {
+  "zh": "戴耳机点头",
+  "en": "Headphone nod"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/007_vibe_nod.gif",
+  "file": "007_vibe_nod.gif",
+  "zh_file": "戴耳机点头.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 25080,
+  "sha256": "7b6461845498de9385060df47395fb1d6cf7404c28f61fb87360d64393f3e039",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   3,
+   32,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 8,
+  "durations_ms": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 1200,
+  "loop": "infinite",
+  "changed_pixels": [
+   136,
+   32,
+   110,
+   32,
+   136,
+   36,
+   114,
+   34
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/007.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/007.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "V",
+   "hex": "#2c5896",
+   "name": "headphone navy"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "nod",
+  "pixel-art",
+  "vibe",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/007.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/007-vibe_nod.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/7"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 519,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L519"
+ }
+}

@@ -1,0 +1,157 @@
+{
+ "n": 109,
+ "slug": "emo_yawn",
+ "name": {
+  "zh": "打哈欠",
+  "en": "Big yawn"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/109_emo_yawn.gif",
+  "file": "109_emo_yawn.gif",
+  "zh_file": "打哈欠.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 62010,
+  "sha256": "b38d1bd41a9ffd800e4111bd2fb6e911b7501d1837e62460ca78ed8b8c0d6c17",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   2,
+   38,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 23,
+  "durations_ms": [
+   420,
+   140,
+   140,
+   140,
+   140,
+   140,
+   280,
+   70,
+   280,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   70,
+   350,
+   280,
+   140
+  ],
+  "total_ms": 3990,
+  "loop": "infinite",
+  "changed_pixels": [
+   0,
+   34,
+   119,
+   109,
+   52,
+   48,
+   113,
+   92,
+   113,
+   114,
+   36,
+   90,
+   28,
+   98,
+   32,
+   92,
+   86,
+   22,
+   68,
+   200,
+   170,
+   134,
+   4
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/109.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/109.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "yawn"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/109.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/109-emo_yawn.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/109"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1582,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1582"
+ }
+}

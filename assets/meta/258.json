@@ -1,0 +1,158 @@
+{
+ "n": 258,
+ "slug": "sport_treadmill",
+ "name": {
+  "zh": "跑步机",
+  "en": "Treadmill"
+ },
+ "theme": {
+  "id": "sports",
+  "zh": "运动",
+  "en": "Sports"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/258_sport_treadmill.gif",
+  "file": "258_sport_treadmill.gif",
+  "zh_file": "跑步机.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 64567,
+  "sha256": "bc4ac9d23a31d8246b8c46ecaea3a35c0f94ec74f8d89e84053c0af99320cdd4",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   12,
+   37,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80,
+   80
+  ],
+  "total_ms": 1280,
+  "loop": "infinite",
+  "changed_pixels": [
+   130,
+   132,
+   154,
+   134,
+   152,
+   129,
+   147,
+   127,
+   136,
+   122,
+   140,
+   118,
+   137,
+   141,
+   167,
+   156
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/258.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/258.txt"
+ },
+ "palette": [
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sport",
+  "sports",
+  "treadmill"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/258.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/258-sport_treadmill.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/258"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/sports.py",
+  "line": 2484,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/sports.py#L2484"
+ }
+}
