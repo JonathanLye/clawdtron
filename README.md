@@ -6,6 +6,8 @@ A pixel shader that turns Windows Terminal into a beige CRT monitor from the lat
 
 I spent most of my time on two things. The first was keeping text readable, Chinese included. The usual CRT recipe makes CJK characters mushy: scanlines cut through thin strokes and the glow fills in the gaps. Here the scanlines sit on whole pixel rows and go easy on bright pixels, and the glow is capped, so strokes stay sharp while the background still looks like a tube. The second was making the case look like actual plastic instead of a flat frame. There's a pebbled texture, light from the screen falls onto the bezel, and the chin has a nameplate, louvers, thumbwheels and two LEDs.
 
+![the chin up close](docs/screenshots/chin.png)
+
 ## What's in the repo
 
 - `shaders/clawdtron.hlsl` + `shaders/clawdtron-atlas.png`: the full monitor (glass, bezel, chin, Clawd).
