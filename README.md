@@ -4,7 +4,7 @@ A pixel shader that turns Windows Terminal into a beige CRT monitor from the lat
 
 ![clawdtron in Windows Terminal, running inside tmux](docs/screenshots/hero.png)
 
-I spent most of my time on two things. The first was keeping text readable, Chinese included. Most CRT shaders I tried made CJK characters mushy, because the scanlines cut through thin strokes and the glow fills in the gaps. Here the scanlines sit on whole pixel rows and go easy on bright pixels, and the glow is capped, so strokes stay sharp while the background still looks like a tube. The second was making the case look like actual plastic instead of a flat frame. There's a pebbled texture, light from the screen falls onto the bezel, and the chin has a nameplate, louvers, thumbwheels and two LEDs.
+I spent most of my time on two things. The first was keeping text readable, Chinese included. The usual CRT recipe makes CJK characters mushy: scanlines cut through thin strokes and the glow fills in the gaps. Here the scanlines sit on whole pixel rows and go easy on bright pixels, and the glow is capped, so strokes stay sharp while the background still looks like a tube. The second was making the case look like actual plastic instead of a flat frame. There's a pebbled texture, light from the screen falls onto the bezel, and the chin has a nameplate, louvers, thumbwheels and two LEDs.
 
 ## What's in the repo
 
@@ -58,7 +58,7 @@ tmux -f /path/to/clawdtron/tmux/clawdtron.tmux.conf
 source-file /path/to/clawdtron/tmux/clawdtron.tmux.conf
 ```
 
-The config also turns tmux mouse mode off and disables the alternate screen (`smcup@`). That way Windows Terminal keeps native selection, and its scrollback keeps working with the wheel. If you depend on tmux's own mouse handling, this config will feel odd.
+The config also turns tmux mouse mode off and disables the alternate screen (`smcup@`). The idea is that Windows Terminal keeps native selection and its own scrollback: without the alternate screen, lines that scroll off end up in the terminal's history. I haven't tested wheel scrolling and IME input inside tmux much yet. If you depend on tmux's own mouse handling, this config will feel odd.
 
 ## Clawd and Claude Code
 
@@ -112,7 +112,8 @@ The font is only used to bake the labels on the nameplate and the controls. It i
 - The curve moves things, but only on screen. Where you click and where the IME candidate box opens follow the unwarped grid: about one row off near the prompt in tmux mode, up to five columns off near the left and right edges, and around five rows off at the bottom without tmux. Windows Terminal has no way for a shader to remap input ([microsoft/terminal#20419](https://github.com/microsoft/terminal/issues/20419)).
 - The five tmux rows assume about 25 px per row (default font size at 125% scaling). With a much smaller font, raise `status` in the tmux config, or the chin will cover your last line.
 - A plain PowerShell tab has the chin and the idle Clawd, but no Claude states (no tmux).
-- I use this daily on one machine (1920×1080, 125%, WSL Ubuntu). Other DPI settings are covered by the layout tests but not by much real use.
+- After you approve a permission prompt, Clawd stays on "wait" until that tool finishes; the hook has no event for "permission granted".
+- I've only run this on one machine (1920×1080, 125%, WSL Ubuntu). The layout tests cover other DPI settings, but real use elsewhere hasn't happened yet.
 
 ## Credits
 

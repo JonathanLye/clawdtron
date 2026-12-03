@@ -115,6 +115,10 @@ if (-not $Remove) {
         $toggleNote = "Shift+F10 is taken, so no toggle key was added (add a toggleShaderEffects action yourself)."
     }
 
+    if ($defaults['padding'] -notin @('0', 0) -or $defaults['scrollbarState'] -ne 'hidden') {
+        Write-Host 'Tip: set "padding": "0" and "scrollbarState": "hidden" in profiles.defaults, or a strip of plain background shows around the case.'
+    }
+
     # A profile with its own pixelShaderPath wins over defaults.
     $own = @($settings['profiles']['list'] | Where-Object { $_ -and $_.Contains('experimental.pixelShaderPath') })
     foreach ($p in $own) { Write-Host "Note: profile '$($p['name'])' sets its own pixelShaderPath, so it won't show clawdtron." }
