@@ -1,0 +1,176 @@
+{
+ "n": 196,
+ "slug": "dev_ship_it",
+ "name": {
+  "zh": "打包发货",
+  "en": "Ship it!"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/196_dev_ship_it.gif",
+  "file": "196_dev_ship_it.gif",
+  "zh_file": "打包发货.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 84217,
+  "sha256": "173b62d03013075e82e68dfe40843b6c69d19b7a80ae5b555cf1513b45884f6b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 25,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70
+  ],
+  "total_ms": 2780,
+  "loop": "infinite",
+  "changed_pixels": [
+   173,
+   153,
+   287,
+   321,
+   407,
+   72,
+   33,
+   13,
+   8,
+   48,
+   37,
+   127,
+   309,
+   275,
+   261,
+   230,
+   223,
+   165,
+   128,
+   202,
+   209,
+   206,
+   209,
+   195,
+   92
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/196.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/196.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "T",
+   "hex": "#f0e0be",
+   "name": "cream"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "it",
+  "pixel-art",
+  "ship"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/196.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/196-dev_ship_it.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/196"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1968,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1968"
+ }
+}

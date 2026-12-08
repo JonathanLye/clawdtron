@@ -1,0 +1,168 @@
+{
+ "n": 366,
+ "slug": "sea_fireworks_watch",
+ "name": {
+  "zh": "看烟花",
+  "en": "Watching fireworks"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/366_sea_fireworks_watch.gif",
+  "file": "366_sea_fireworks_watch.gif",
+  "zh_file": "看烟花.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 90419,
+  "sha256": "993d4ebf0f561f455f2c784b18ceb037e9b57cbb67766eb2466e403bec5e860c",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   39,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 28,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70,
+   70,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   70,
+   70,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2920,
+  "loop": "infinite",
+  "changed_pixels": [
+   37,
+   54,
+   58,
+   41,
+   36,
+   52,
+   57,
+   45,
+   35,
+   54,
+   58,
+   117,
+   155,
+   51,
+   120,
+   52,
+   58,
+   41,
+   120,
+   51,
+   164,
+   117,
+   57,
+   45,
+   35,
+   54,
+   58,
+   43
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/366.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/366.txt"
+ },
+ "palette": [
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "y",
+   "hex": "#fad898",
+   "name": "pale yellow"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "fireworks",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "watch"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/366.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/366-sea_fireworks_watch.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/366"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1104,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1104"
+ }
+}

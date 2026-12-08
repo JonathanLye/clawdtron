@@ -1,0 +1,153 @@
+{
+ "n": 369,
+ "slug": "sea_red_envelope",
+ "name": {
+  "zh": "收红包",
+  "en": "Red envelope"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/369_sea_red_envelope.gif",
+  "file": "369_sea_red_envelope.gif",
+  "zh_file": "收红包.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 49296,
+  "sha256": "b2e2cfc8d020943eef571be6210bdee593de8c82fc835f3bb41a3b7c8eb4dea4",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   0,
+   39,
+   39
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 18,
+  "durations_ms": [
+   130,
+   260,
+   130,
+   130,
+   130,
+   130,
+   130,
+   70,
+   130,
+   70,
+   390,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   260
+  ],
+  "total_ms": 2740,
+  "loop": "infinite",
+  "changed_pixels": [
+   131,
+   126,
+   126,
+   37,
+   95,
+   125,
+   109,
+   72,
+   126,
+   122,
+   168,
+   21,
+   32,
+   28,
+   23,
+   40,
+   32,
+   207
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/369.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/369.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "M",
+   "hex": "#562731",
+   "name": "maroon"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "envelope",
+  "gif",
+  "pixel-art",
+  "red",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/369.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/369-sea_red_envelope.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/369"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1107,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1107"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "n": 355,
+ "slug": "sea_skeleton_dance",
+ "name": {
+  "zh": "和骷髅跳舞",
+  "en": "Dancing with a skeleton"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/355_sea_skeleton_dance.gif",
+  "file": "355_sea_skeleton_dance.gif",
+  "zh_file": "和骷髅跳舞.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 53849,
+  "sha256": "995d8687727ab2da3d728d92a7363954ce707a3a56423055b6e76b85e70f8f60",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   2,
+   2,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 12,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 1560,
+  "loop": "infinite",
+  "changed_pixels": [
+   238,
+   198,
+   238,
+   190,
+   232,
+   178,
+   234,
+   184,
+   232,
+   186,
+   232,
+   182
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/355.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/355.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dance",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "skeleton"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/355.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/355-sea_skeleton_dance.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/355"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 619,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L619"
+ }
+}

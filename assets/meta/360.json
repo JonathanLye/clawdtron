@@ -1,0 +1,143 @@
+{
+ "n": 360,
+ "slug": "sea_reindeer_bells",
+ "name": {
+  "zh": "驯鹿摇铃铛",
+  "en": "Reindeer jingle bells"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/360_sea_reindeer_bells.gif",
+  "file": "360_sea_reindeer_bells.gif",
+  "zh_file": "驯鹿摇铃铛.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 33321,
+  "sha256": "248b10c1b0b52069a005ddff1ecc96b8513cd3d9f77d3c4d6abc9f5a82f5afdc",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 8,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 1040,
+  "loop": "infinite",
+  "changed_pixels": [
+   268,
+   296,
+   199,
+   253,
+   253,
+   301,
+   212,
+   265
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/360.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/360.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  }
+ ],
+ "keywords": [
+  "bells",
+  "clawd",
+  "gif",
+  "pixel-art",
+  "reindeer",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/360.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/360-sea_reindeer_bells.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/360"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 624,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L624"
+ }
+}

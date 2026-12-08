@@ -1,0 +1,173 @@
+{
+ "n": 361,
+ "slug": "sea_fireplace",
+ "name": {
+  "zh": "壁炉挂袜子",
+  "en": "Stockings by the fire"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/361_sea_fireplace.gif",
+  "file": "361_sea_fireplace.gif",
+  "zh_file": "壁炉挂袜子.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 98228,
+  "sha256": "9a6edb829307074bb123c583696c793669aed82891e1c9da09ba4e05318a2902",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   14,
+   40,
+   38
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 2400,
+  "loop": "infinite",
+  "changed_pixels": [
+   49,
+   39,
+   79,
+   38,
+   81,
+   40,
+   87,
+   38,
+   86,
+   95,
+   83,
+   38,
+   80,
+   94,
+   87,
+   40
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/361.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/361.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "fireplace",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/361.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/361-sea_fireplace.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/361"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 625,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L625"
+ }
+}

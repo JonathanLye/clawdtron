@@ -1,0 +1,124 @@
+{
+ "n": 22,
+ "slug": "read_glasses",
+ "name": {
+  "zh": "戴眼镜看书",
+  "en": "Reading with glasses"
+ },
+ "theme": {
+  "id": "video",
+  "zh": "视频重现",
+  "en": "Video loops"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/022_read_glasses.gif",
+  "file": "022_read_glasses.gif",
+  "zh_file": "戴眼镜看书.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 25037,
+  "sha256": "67c3ee6e8d312b02a3e2bc56aa6353e4a938c99bcd301fd434af532a1d40c32c",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   8,
+   21,
+   37,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 9,
+  "durations_ms": [
+   340,
+   340,
+   340,
+   340,
+   340,
+   340,
+   170,
+   170,
+   340
+  ],
+  "total_ms": 2720,
+  "loop": "infinite",
+  "changed_pixels": [
+   6,
+   6,
+   14,
+   6,
+   6,
+   15,
+   23,
+   4,
+   10
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/022.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/022.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "m",
+   "hex": "#8c1e2d",
+   "name": "crimson (reading glasses)"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "glasses",
+  "pixel-art",
+  "read",
+  "video"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/022.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/022-read_glasses.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/22"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/video.py",
+  "line": 534,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/video.py#L534"
+ }
+}

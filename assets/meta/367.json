@@ -1,0 +1,159 @@
+{
+ "n": 367,
+ "slug": "sea_party_popper",
+ "name": {
+  "zh": "拉礼花筒",
+  "en": "Party popper"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/367_sea_party_popper.gif",
+  "file": "367_sea_party_popper.gif",
+  "zh_file": "拉礼花筒.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 49516,
+  "sha256": "051ea1a35d39c51cae50aff733931b2c032895d0ef847ac0aa5f5caf34af5602",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   2,
+   7,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 1760,
+  "loop": "infinite",
+  "changed_pixels": [
+   6,
+   80,
+   80,
+   81,
+   156,
+   113,
+   47,
+   43,
+   36,
+   28,
+   25,
+   24,
+   25,
+   20,
+   19,
+   14
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/367.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/367.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "party",
+  "pixel-art",
+  "popper",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/367.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/367-sea_party_popper.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/367"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1105,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1105"
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "n": 365,
+ "slug": "sea_countdown",
+ "name": {
+  "zh": "新年倒计时",
+  "en": "New Year countdown"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/365_sea_countdown.gif",
+  "file": "365_sea_countdown.gif",
+  "zh_file": "新年倒计时.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 72353,
+  "sha256": "6871dd354af1c63627b57ee91495d17857a214c4c5eecc1c8abe4651a6a7ad7a",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   150,
+   450,
+   150,
+   450,
+   150,
+   450,
+   70,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   70
+  ],
+  "total_ms": 3140,
+  "loop": "infinite",
+  "changed_pixels": [
+   336,
+   148,
+   166,
+   148,
+   170,
+   136,
+   80,
+   220,
+   361,
+   365,
+   355,
+   351,
+   356,
+   364,
+   350,
+   173
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/365.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/365.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "countdown",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/365.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/365-sea_countdown.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/365"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1103,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1103"
+ }
+}

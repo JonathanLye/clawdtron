@@ -1,0 +1,136 @@
+{
+ "n": 87,
+ "slug": "emo_pretty_please",
+ "name": {
+  "zh": "可怜巴巴",
+  "en": "Pretty please"
+ },
+ "theme": {
+  "id": "emotions",
+  "zh": "情绪",
+  "en": "Feelings"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/087_emo_pretty_please.gif",
+  "file": "087_emo_pretty_please.gif",
+  "zh_file": "可怜巴巴.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 42677,
+  "sha256": "86de179b3edafa8af9e0ac041302c87d90649f0e07e465f639238e29ed7f3bf2",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   7,
+   7,
+   34,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 12,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 1560,
+  "loop": "infinite",
+  "changed_pixels": [
+   137,
+   31,
+   32,
+   130,
+   135,
+   28,
+   40,
+   129,
+   134,
+   30,
+   40,
+   119
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/087.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/087.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "emo",
+  "emotions",
+  "gif",
+  "pixel-art",
+  "please",
+  "pretty"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/087.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/087-emo_pretty_please.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/87"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/emotions.py",
+  "line": 1560,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/emotions.py#L1560"
+ }
+}

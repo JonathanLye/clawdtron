@@ -1,0 +1,168 @@
+{
+ "n": 209,
+ "slug": "dev_robot_arm",
+ "name": {
+  "zh": "操控机械臂",
+  "en": "Robot arm"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/209_dev_robot_arm.gif",
+  "file": "209_dev_robot_arm.gif",
+  "zh_file": "操控机械臂.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 83958,
+  "sha256": "b964efac7c14859ff4c83a8290da75a9feae429ccc58e9faa993238b078ab03b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   14,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 21,
+  "durations_ms": [
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   220
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   20,
+   16,
+   93,
+   125,
+   110,
+   99,
+   71,
+   89,
+   80,
+   92,
+   77,
+   29,
+   73,
+   79,
+   72,
+   80,
+   68,
+   78,
+   84,
+   85,
+   78
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/209.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/209.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "arm",
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "robot"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/209.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/209-dev_robot_arm.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/209"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1983,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1983"
+ }
+}

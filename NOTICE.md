@@ -7,6 +7,11 @@
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: frames were cropped from the
 original GIFs into sprite sheets, re-timed into a schedule, and packed into a texture atlas.
 
+Clips added for the v2 live-chin pools (Clawd 400 numbers): 022 024 056 087 175 181 182 183 192 194
+196 197 204 209 214 218 222 224 225 226 228 232 297 302 321 338 339 349 350 351 352 353 354 355 356
+357 358 359 360 361 363 364 365 366 367 368 369 370 371 372 373 374, converted from the original
+GIFs by `build/gif2sheet.py` (nearest-neighbour 12x downsample, no other change to the art).
+
 > Clawd 400 by 风花叶 — CC BY 4.0 — https://github.com/khiqwq/clawd-400
 
 Upstream notice: unofficial fan art. Claude, Claude Code and the Clawd character are trademarks of

@@ -1,0 +1,151 @@
+{
+ "n": 370,
+ "slug": "sea_sky_lantern",
+ "name": {
+  "zh": "放孔明灯",
+  "en": "Releasing a sky lantern"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/370_sea_sky_lantern.gif",
+  "file": "370_sea_sky_lantern.gif",
+  "zh_file": "放孔明灯.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 67676,
+  "sha256": "06d795b3a5afe8c39b843323851dfe57bf541ea89c1e980576e263898378d9b0",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   7,
+   0,
+   36,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 22,
+  "durations_ms": [
+   150,
+   150,
+   150,
+   150,
+   150,
+   70,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   150,
+   70,
+   150,
+   150,
+   150,
+   150
+  ],
+  "total_ms": 3140,
+  "loop": "infinite",
+  "changed_pixels": [
+   16,
+   19,
+   20,
+   19,
+   68,
+   50,
+   108,
+   70,
+   108,
+   52,
+   25,
+   24,
+   18,
+   54,
+   15,
+   134,
+   97,
+   64,
+   99,
+   59,
+   18,
+   15
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/370.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/370.txt"
+ },
+ "palette": [
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "y",
+   "hex": "#fad898",
+   "name": "pale yellow"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "lantern",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "sky"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/370.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/370-sea_sky_lantern.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/370"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1108,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1108"
+ }
+}

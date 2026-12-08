@@ -1,0 +1,164 @@
+{
+ "n": 374,
+ "slug": "sea_mooncake_moon",
+ "name": {
+  "zh": "中秋赏月",
+  "en": "Mooncake under the moon"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/374_sea_mooncake_moon.gif",
+  "file": "374_sea_mooncake_moon.gif",
+  "zh_file": "中秋赏月.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 84867,
+  "sha256": "3459e63c4e26d2efee1bcff39907299cddc9ea05adbfdf9f7d10a9033cc9c1a6",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170,
+   170
+  ],
+  "total_ms": 2720,
+  "loop": "infinite",
+  "changed_pixels": [
+   50,
+   5,
+   14,
+   46,
+   20,
+   12,
+   147,
+   6,
+   25,
+   43,
+   25,
+   11,
+   150,
+   11,
+   16,
+   42
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/374.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/374.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "y",
+   "hex": "#fad898",
+   "name": "pale yellow"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "moon",
+  "mooncake",
+  "pixel-art",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/374.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/374-sea_mooncake_moon.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/374"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1113,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1113"
+ }
+}

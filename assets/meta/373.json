@@ -1,0 +1,147 @@
+{
+ "n": 373,
+ "slug": "sea_fu_upside",
+ "name": {
+  "zh": "福倒了",
+  "en": "Fu turned upside down"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/373_sea_fu_upside.gif",
+  "file": "373_sea_fu_upside.gif",
+  "zh_file": "福倒了.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 73531,
+  "sha256": "9c9c0fd3ad14a252145bc5f1163d9bd1d5095a10e4a9650de1c29e9a70aeab90",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 15,
+  "durations_ms": [
+   280,
+   70,
+   280,
+   140,
+   140,
+   70,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   280
+  ],
+  "total_ms": 2380,
+  "loop": "infinite",
+  "changed_pixels": [
+   89,
+   4,
+   22,
+   78,
+   68,
+   93,
+   42,
+   114,
+   112,
+   114,
+   113,
+   114,
+   188,
+   64,
+   93
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/373.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/373.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "fu",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "upside"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/373.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/373-sea_fu_upside.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/373"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 1111,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L1111"
+ }
+}

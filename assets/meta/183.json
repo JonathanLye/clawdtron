@@ -1,0 +1,196 @@
+{
+ "n": 183,
+ "slug": "dev_refactor",
+ "name": {
+  "zh": "整理缩进",
+  "en": "Refactor indentation"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/183_dev_refactor.gif",
+  "file": "183_dev_refactor.gif",
+  "zh_file": "整理缩进.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 133503,
+  "sha256": "81d57a7a72575990949b3d0f234ba7f67f175c75aed71079317c6cc194af23a7",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 23,
+  "durations_ms": [
+   260,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   70,
+   260,
+   70,
+   260
+  ],
+  "total_ms": 3260,
+  "loop": "infinite",
+  "changed_pixels": [
+   24,
+   60,
+   20,
+   74,
+   184,
+   8,
+   72,
+   186,
+   14,
+   74,
+   190,
+   16,
+   72,
+   192,
+   16,
+   74,
+   178,
+   16,
+   72,
+   16,
+   137,
+   24,
+   177
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/183.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/183.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "b",
+   "hex": "#383e81",
+   "name": "navy"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "refactor"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/183.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/183-dev_refactor.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/183"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1953,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1953"
+ }
+}

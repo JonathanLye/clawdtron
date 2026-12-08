@@ -1,0 +1,173 @@
+{
+ "n": 321,
+ "slug": "cos_magician_hat",
+ "name": {
+  "zh": "帽子变出小Clawd",
+  "en": "Mini out of the hat"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/321_cos_magician_hat.gif",
+  "file": "321_cos_magician_hat.gif",
+  "zh_file": "帽子变出小Clawd.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 73789,
+  "sha256": "3bf62bb40776a5eba1720ce2c010dc394b733b70a7ac72c177bfce009bbc73e6",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   9,
+   39,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 18,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   70,
+   120,
+   120,
+   120,
+   120,
+   120,
+   70,
+   120,
+   600
+  ],
+  "total_ms": 2540,
+  "loop": "infinite",
+  "changed_pixels": [
+   27,
+   20,
+   20,
+   20,
+   29,
+   72,
+   99,
+   28,
+   38,
+   46,
+   71,
+   14,
+   23,
+   21,
+   23,
+   46,
+   79,
+   40
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/321.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/321.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "gif",
+  "hat",
+  "magician",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/321.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/321-cos_magician_hat.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/321"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 1115,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L1115"
+ }
+}

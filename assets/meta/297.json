@@ -1,0 +1,169 @@
+{
+ "n": 297,
+ "slug": "cos_pirate_spyglass",
+ "name": {
+  "zh": "海盗望远镜",
+  "en": "Pirate spyglass"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/297_cos_pirate_spyglass.gif",
+  "file": "297_cos_pirate_spyglass.gif",
+  "zh_file": "海盗望远镜.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 91562,
+  "sha256": "19098e3576d33f8d46ec2d39f1120ae52ccf3a8f7390858efc78e4bee024b93b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   6,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 2240,
+  "loop": "infinite",
+  "changed_pixels": [
+   352,
+   31,
+   339,
+   43,
+   32,
+   353,
+   54,
+   569,
+   433,
+   26,
+   408,
+   244,
+   59,
+   323,
+   54,
+   371
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/297.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/297.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "S",
+   "hex": "#b0d4f0",
+   "name": "sky / ice"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "gif",
+  "pirate",
+  "pixel-art",
+  "spyglass"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/297.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/297-cos_pirate_spyglass.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/297"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 444,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L444"
+ }
+}

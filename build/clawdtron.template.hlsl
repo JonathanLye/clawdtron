@@ -5,8 +5,8 @@
 // https://github.com/JonathanLye/clawdtron
 //
 // Talking to tmux (optional, see tmux/clawdtron.tmux.conf):
-//   marker cell -> the bottom rows are empty, so the chin covers them instead of squeezing the glass
-//   state cell  -> what Claude Code is doing in this tab (hooks/clawd-state.sh)
+//   marker cells -> the bottom rows are empty, so the chin covers them instead of squeezing the glass
+//   data groups  -> scene, random seed, playhead, hardware LEDs, team, meter (build/protocol.py)
 //
 // Credits
 //   Glass optics build on Hammster/windows-terminal-shaders crt.hlsl (commit 2f569293, CC0 1.0)
@@ -55,8 +55,7 @@ cbuffer PixelShaderSettings : register(b0) {
 #define GLOW_STRENGTH           0.42
 #define GLOW_CAP                0.20
 #define GLOW_SPREAD             1.25
-#define GLOW_SIGMA_TAPS         1.10
-#define GLOW_TAPS               5
+// Glow kernel shape (5x5 Gaussian, sigma 1.10 steps) lives in build/glowkernel.py -> GLOW_TAP.
 #define CURVE_INTENSITY         0.60
 #define CURVE_ZOOM              4.04
 #define OVERSCAN_PERCENTAGE     0.022
@@ -80,11 +79,11 @@ cbuffer PixelShaderSettings : register(b0) {
 #define CASING_BASE_RGB         float3(0.570, 0.530, 0.468)
 #define CHIN_DEBUG              0
 
-// --- Tmux marker & Claude state protocol (must match tmux/clawdtron.tmux.conf and hooks/clawd-state.sh) ---
-#define MARK_RGB                float3(10.0, 6.0, 3.0)
-#define MARK_X_DIP              4.0
-#define STATE_RG                float2(11.0, 6.0)
-#define STATE_X_DIP             48.0
+// Tmux channel constants (MARK_*, CHANNEL_TOL, GRP_*, SIG_*, DFLT_*) are generated from build/protocol.py.
+
+// exp(-(x/a)^2) == exp2(-x*x*k) with k = 1/(a*a*ln2); the chin/bezel falloffs use these
+#define GAUSS_K_085             1.99680975  // a = 0.85
+#define GAUSS_K_024             25.0467889  // a = 0.24
 
 // --- Modular Chin Layout & Clawd ---
 #define BADGE_X_DIP             28.0
@@ -98,11 +97,24 @@ cbuffer PixelShaderSettings : register(b0) {
 #define LANE_MIN_SPRITE_PX      24.0
 #define CLAWD_CONTACT_SHADOW    0.52
 #define CLAWD_AO_SHADOW         0.24
+#define HELPER_GAP_DIP          6.0
 #define STAR_NEAR_DIP           80.0
 #define STICKER_DIP             24.0
 #define STICKER1_ANGLE          -0.24
 #define STAR_DIP                21.0
 #define LED_GLOW                1.05
+#define LED_AMBER               float3(1.00, 0.58, 0.14)
+#define LED_GREEN               float3(0.22, 0.94, 0.42)
+#define LED_RED                 float3(1.0, 0.16, 0.10)
+// Backlit louver meter (context use, M group): band colour switches at these levels, soft
+// leading edge in louver px, faint glow while tmux runs and the meter is empty, overall gain,
+// gain of the light landing on the plastic below the slots (tinted by the plastic)
+#define METER_AMBER_AT          0.60
+#define METER_RED_AT            0.85
+#define METER_EDGE_PX           2.0
+#define METER_BASE              0.14
+#define METER_GAIN              0.95
+#define METER_SPILL             2.2
 
 // ===================== Generated atlas data =====================
 //@@GENERATED@@
@@ -138,20 +150,14 @@ float2 transformCurve(float2 uv) {
 #endif
 
 #if ENABLE_GLOW
+// GLOW_TAP (generated): bilinear taps fitted to the 5x5 Gaussian glow, weights sum to 1.
 float3 glow(float2 uv) {
   float2 stepUv = GLOW_SPREAD * Scale / Resolution;
   float3 acc = float3(0, 0, 0);
-  float wsum = 0;
-  float mid = (GLOW_TAPS - 1) * 0.5;
-  [unroll] for (int i = 0; i < GLOW_TAPS; i++) {
-    [unroll] for (int j = 0; j < GLOW_TAPS; j++) {
-      float2 o = float2(i - mid, j - mid);
-      float w = exp(-0.5 * dot(o, o) / (GLOW_SIGMA_TAPS * GLOW_SIGMA_TAPS));
-      acc += shaderTexture.SampleLevel(samplerState, uv + o * stepUv, 0).rgb * w;
-      wsum += w;
-    }
+  [unroll] for (int k = 0; k < GLOW_NTAPS; k++) {
+    acc += shaderTexture.SampleLevel(samplerState, uv + GLOW_TAP[k].xy * stepUv, 0).rgb * GLOW_TAP[k].z;
   }
-  float3 g = acc / wsum * GLOW_STRENGTH;
+  float3 g = acc * GLOW_STRENGTH;
   float m = peak(g);
   return g * min(1.0, GLOW_CAP / max(m, 0.0001));
 }
@@ -291,7 +297,8 @@ float3 renderBezelSurface(float2 pos, float2 uvGlass, float sdDip, float2 grad, 
   }
 
   float3 col = shadeBeigePlastic(pos, surfN, peb, ao, glossBoost);
-  float crease = exp(-pow((sdDip - BEZEL_RIDGE_DIP - 1.5) / 0.85, 2.0));
+  float creaseD = sdDip - BEZEL_RIDGE_DIP - 1.5;
+  float crease = exp2(-creaseD * creaseD * GAUSS_K_085);
   col *= 1.0 - 0.07 * crease;
 
   // Anti-aliased dark rubber/graphite tube gasket blend over inner 2.4 DIP
@@ -314,6 +321,12 @@ float3 renderBezelSurface(float2 pos, float2 uvGlass, float sdDip, float2 grad, 
 
   return saturate(col);
 }
+
+// What tmux tells the shader (readChannel below; fields in build/protocol.py order).
+struct Channel {
+  float found; float cellW; float scene; float seed; float member; float frame; float wobble;
+  float pwr; float act; float sw; float effort; float team; float leaving; float teamFrame; float meter;
+};
 
 // ---------- Clawd & Chin Layout ----------
 struct ChinLayout {
@@ -375,9 +388,50 @@ struct Clawd {
   float walks;
   float px;
   float2 org;
+  float member;   // pools: MEMBER row
+  float frame;    // pools: playhead frame, 63 = play by time
+  float mir;      // 1 = draw the cell mirrored the other way (helpers)
 };
 
-Clawd clawdState(float2 chin, ChinLayout L, float state) {
+// Pools (build/pools.py). Integer hash, so build/tests/test_simshader.py mirrors it exactly.
+uint memberHash(uint a, uint b) {
+  uint h = (a * 0x9E3779B1u) ^ (b * 0x85EBCA77u);
+  h ^= h >> 15;
+  h *= 0x2C1B3C6Du;
+  h ^= h >> 12;
+  h *= 0x297A2D39u;
+  h ^= h >> 15;
+  return h;
+}
+
+// Loop pools: the member (MEMBER row) for rotation slot floor(t / rotate_s) and this seed.
+float poolMember(float pool, float seed, float t) {
+  float4 pl = POOL[uint(pool)];
+  float slot = floor(t / pl.z);
+  uint k = memberHash(uint(seed), uint(slot)) % uint(max(pl.y, 1.0));
+  return pl.x + float(k);
+}
+
+// float2(frame index in the member, cell * 2 + mirror): the playhead frame when frame < 62.5
+// (held on the last frame past the end), else the member looped by t (seconds from its start).
+float2 memberFrame(float member, float t, float frame) {
+  float4 mb = MEMBER[uint(member)];
+  uint i;
+  [branch] if (frame < 62.5) {
+    i = uint(mb.x + min(frame, mb.y - 1.0));
+  } else {
+    float at = mb.z + fmod(t, mb.w);
+    uint lo = 0, hi = NMFR - 1;
+    [unroll] for (int j = 0; j < MFR_BITS; j++) {
+      uint mid = (lo + hi) >> 1;
+      if (MFR[mid].x > at) hi = mid; else lo = mid + 1;
+    }
+    i = clamp(lo, uint(mb.x), uint(mb.x + mb.y - 1.0));
+  }
+  return float2(float(i) - mb.x, MFR[i].y);
+}
+
+Clawd clawdState(float2 chin, ChinLayout L, float state, Channel ch) {
   Clawd c;
   c.t = fmod(Time * CLAWD_SPEED, CLAWD_CYCLE_S);
   uint lo = 0, hi = CLAWD_SEGS - 1;
@@ -392,10 +446,27 @@ Clawd clawdState(float2 chin, ChinLayout L, float state) {
   c.flag = sg.w;
   c.left = step(sg.z, sg.y - 0.0001);
   c.st = 0.0;
-  if (state > 0.5 && state < CLAWD_STATES + 0.5) {
-    float3 st = CLAWD_ST[uint(state) - 1];
-    c.t = st.x + fmod(Time * CLAWD_SPEED, st.y);
-    c.flag = st.z;
+  c.member = 0.0;
+  c.frame = 63.0;
+  c.mir = 0.0;
+  // Pools (build/pools.py): scene = pool id; 0 (or an unknown id) = the day timeline above.
+  // Clawd stands at home and plays the pool's member.
+  if (state > 0.5 && state < NPOOLS - 0.5) {
+    uint ip = uint(state + 0.5);
+    float4 pl = POOL[ip];
+    float T = Time * CLAWD_SPEED;
+    if (POOL_ONESHOT[ip] > 0.5) {
+      // Oneshot: the hook picks the member (R.B) and steps its frames (P.G); with no
+      // playhead (before the stepper's first write, after it hands back) it loops by time.
+      c.member = pl.x + min(ch.member, pl.y - 1.0);
+      c.t = T;
+      c.frame = ch.frame;
+    } else {
+      // Loop: a member per rotation slot, each slot starting it from frame 0.
+      c.member = poolMember(state, ch.seed, T);
+      c.t = T - floor(T / pl.z) * pl.z;
+    }
+    c.flag = pl.w;
     c.left = 0.0;
     c.st = state;
     f = 0.5;
@@ -420,12 +491,7 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
   if (q.x < 0 || q.y < 0 || q.x >= 40 || q.y >= 40) return float4(0, 0, 0, 0);
   float code;
   if (c.st > 0.5) {
-    uint slo = 0, shi = CLAWD_SFRS - 1;
-    [unroll] for (int j = 0; j < CLAWD_SFR_BITS; j++) {
-      uint smid = (slo + shi) >> 1;
-      if (CLAWD_SFR[smid].x > c.t) shi = smid; else slo = smid + 1;
-    }
-    code = CLAWD_SFR[min(slo, CLAWD_SFRS - 1)].y;
+    code = memberFrame(c.member, c.t, c.frame).y;
   } else if (c.flag < 0.5) {
     if (c.walks > 0.5) {
       float ph = fmod(floor(c.sx / CLAWD_WALK_STEP), 2.0);
@@ -442,7 +508,7 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
     code = CLAWD_FR[min(lo, CLAWD_FRS - 1)].y;
   }
   uint cell = uint(code * 0.5);
-  if (code - cell * 2.0 > 0.5) q.x = 39.0 - q.x;
+  if (abs(code - cell * 2.0 - c.mir) > 0.5) q.x = 39.0 - q.x;
   int2 base = int2((cell % (uint)ATLAS_COLS) * 40, (cell / (uint)ATLAS_COLS) * 40);
   float4 sp = atlasTexel(base + int2(q));
   // Subtle top-rim screen-glow bounce so Clawd sits physically in the monitor's light
@@ -453,10 +519,158 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
   return sp;
 }
 
+// ---------- Helper Clawds (T group: one per running subagent) ----------
+// In a pool scene the main Clawd stands at home (L.laneMid). Helper k = 1..team stands beside
+// him, odd k to the right and even k to the left, in slot j = ceil(k/2) of its side, boxes
+// HELPER_GAP_DIP apart. Helpers keep the main pixel size when all of them fit in the lane,
+// else they shrink to 2 px; if even that is too many, the outermost slot shows a "+N" tag for
+// the helpers not drawn. With no room for even one 2 px helper, the tag alone stands to the
+// right of the main Clawd ("+team"), when it fits. Each pixel maps straight to its slot, so it costs one helper (or the
+// tag), not a loop over all of them. build/tests/test_shader.py mirrors this layout.
+struct Helpers {
+  float px;      // helper pixel size
+  float pitch;   // helper box + gap
+  float shown;   // helpers drawn: 1..shown
+  float tagN;    // > 0: slot shown + 1 shows "+tagN"
+  float tagSpan; // width the tag is centred in, from that slot's inner edge
+  float mainL;   // the main Clawd's box
+  float mainR;
+  float orgY;    // helper box top: feet on the main Clawd's foot line
+};
+
+struct HelperHit {
+  float k;       // helper (slot) number
+  float right;   // 1 = right of the main Clawd
+  float2 org;    // its box
+  float inBox;   // 1 = a drawn helper's box holds the pixel
+  float isTag;   // 1 = the box of the slot showing the "+N" tag holds it
+};
+
+Helpers helperLayout(ChinLayout L, Clawd cl, float team) {
+  Helpers h;
+  float gap = floor(HELPER_GAP_DIP * Scale);
+  float cwMain = 40.0 * cl.px;
+  h.mainL = cl.org.x;
+  h.mainR = cl.org.x + cwMain;
+  float room = min(L.laneR - h.mainR, h.mainL - L.laneL);
+  float perSide = floor(room / (cwMain + gap));
+  h.px = cl.px;
+  if (team > 2.0 * perSide) {
+    h.px = 2.0;
+    perSide = floor(room / (80.0 + gap));
+  }
+  h.pitch = 40.0 * h.px + gap;
+  float cap = 2.0 * perSide;
+  h.shown = team <= cap ? team : max(cap - 1.0, 0.0);
+  h.tagN = (team > cap && (cap > 0.5 || room >= TAG_W + gap)) ? team - h.shown : 0.0;
+  h.tagSpan = cap > 0.5 ? h.pitch - gap : room - gap;
+  h.orgY = cl.org.y + 36.0 * (cl.px - h.px);
+  return h;
+}
+
+HelperHit helperAt(float2 p, Helpers h) {
+  HelperHit hit;
+  float right = step(h.mainR, p.x);
+  float d = right > 0.5 ? p.x - h.mainR : h.mainL - p.x;
+  float cw = 40.0 * h.px;
+  float j = floor(d / h.pitch) + 1.0;
+  hit.right = right;
+  hit.k = right > 0.5 ? 2.0 * j - 1.0 : 2.0 * j;
+  hit.org = float2(right > 0.5 ? h.mainR + j * h.pitch - cw : h.mainL - j * h.pitch, h.orgY);
+  float2 q = floor((p - hit.org) / h.px);
+  float inBox = (d >= 0.0 && all(q >= 0.0) && all(q < 40.0)) ? 1.0 : 0.0;
+  hit.inBox = inBox * step(hit.k, h.shown + 0.5);
+  hit.isTag = (inBox > 0.5 && h.tagN > 0.5 && abs(hit.k - h.shown - 1.0) < 0.5) ? 1.0 : 0.0;
+  return hit;
+}
+
+// "+N" tag texel at tag pixel q: the atlas holds one baked tag per N (TAG_N0..TAG_N1).
+float4 plusNTag(int2 q, float n) {
+  if (any(q < 0) || q.x >= TAG_W || q.y >= TAG_H) return float4(0, 0, 0, 0);
+  int i = int(clamp(n, TAG_N0, TAG_N1) + 0.5) - TAG_N0;
+  return atlasTexel(int2(TAG_X + i * TAG_W, TAG_Y) + q);
+}
+
+// The helper whose box helperAt() found, as a Clawd for drawClawd (one sprite path for the
+// main Clawd and the helpers). Helper k loops member (seed + k - 1) % count of pool
+// "helpers", so up to count helpers never share a clip (R17) and the seed rotates who gets
+// which; it faces the way a bit of hash(k, seed) says; the one walking in or out (k == team while T.B < 63)
+// plays start.0 (clip 026, enters from the left) or end.0 (clip 027, leaves to the right) at
+// frame T.B, mirrored so it comes from / goes to the lane edge on its side.
+Clawd helperClawd(Clawd cl, Helpers h, HelperHit hit, Channel ch) {
+  Clawd c = cl;   // keeps st (a pool scene), so drawClawd plays c.member
+  c.px = h.px;
+  c.org = hit.org;
+  uint hh = memberHash(uint(hit.k), uint(ch.seed));
+  float4 pl = POOL[POOL_HELPERS];
+  uint h0 = uint(ch.seed) % uint(pl.y);   // the seed is already random (hook: $RANDOM % 64)
+  c.member = pl.x + float((h0 + uint(hit.k) - 1u) % uint(pl.y));
+  c.mir = float((hh / uint(pl.y)) & 1u);
+  c.frame = 63.0;
+  c.t = Time * CLAWD_SPEED + 0.61 * hit.k;
+  if (abs(hit.k - ch.team) < 0.5 && ch.teamFrame < 62.5) {
+    c.member = ch.leaving > 0.5 ? POOL[POOL_END].x : POOL[POOL_START].x;
+    c.frame = ch.teamFrame;
+    c.mir = abs(hit.right - ch.leaving);
+  }
+  return c;
+}
+
 float4 drawAtlasRect(float2 p, float2 org, int ax, int ay, int aw, int ah) {
   int2 q = int2(floor(p - org));
   if (q.x < 0 || q.y < 0 || q.x >= aw || q.y >= ah) return float4(0, 0, 0, 0);
   return atlasTexel(int2(ax, ay) + q);
+}
+
+#if LOUVER_METER
+// Backlit louver meter, Channel.meter 0..63 = context use. A lit band fills the six slots left to
+// right over METER_X0..METER_X1 (louver px); LED green below 60 %, amber below 85 %, red above.
+float3 meterColour(float lvl) {
+  return lvl < METER_AMBER_AT ? LED_GREEN : (lvl < METER_RED_AT ? LED_AMBER : LED_RED);
+}
+
+float meterBright(float lvl, float x) {
+  float edge = METER_X0 + lvl * (METER_X1 - METER_X0);
+  float fill = saturate((edge - x) / METER_EDGE_PX + 0.5);
+  return (METER_BASE + (1.0 - METER_BASE) * fill) * METER_GAIN;
+}
+
+// s = premultiplied louver texel at louver pixel q. The glow mask's R is light through the mesh
+// (scaled by alpha like any premultiplied colour), G is light on the plastic below the slots,
+// tinted by the plastic itself (s.rgb is already premultiplied); clamped to alpha like the
+// designer's saturate on straight colour.
+float4 louverMeter(float4 s, int2 q, float meter) {
+  float2 g = atlasTexel(int2(LOUVER_GLOW_X, LOUVER_GLOW_Y) + q).rg;
+  float lvl = saturate(meter / 63.0);
+  float3 lc = meterColour(lvl) * meterBright(lvl, float(q.x) + 0.5);
+  s.rgb = min(s.rgb + lc * (g.r * s.a + g.g * METER_SPILL * s.rgb), s.a);
+  return s;
+}
+#endif
+
+// Atlas texel for ctrl_core pixel q. A live variant replaces its whole rect of ctrl_core (the rects
+// carry partial-alpha fringes, so they are drawn instead of the baked texels, never over them):
+// effort 1..5 turns the brightness wheel (0 = unknown keeps the baked wheel, position 3), degauss
+// is held down while the screen wobbles, the power switch is in while a session runs.
+int2 ctrlSource(int2 q, Channel ch) {
+  int2 src = int2(CTRL_X, CTRL_Y) + q;
+  int2 w = q - int2(VAR_WHEEL_BRIGHT_DX, VAR_WHEEL_BRIGHT_DY);
+  int2 g = q - int2(VAR_DEGAUSS_DX, VAR_DEGAUSS_DY);
+  int2 s = q - int2(VAR_POWER_DX, VAR_POWER_DY);
+  if (ch.effort > 0.5 && all(w >= 0) && all(w < int2(VAR_WHEEL_BRIGHT_W, VAR_WHEEL_BRIGHT_H))) {
+    float e = min(ch.effort, 5.0);
+    int2 o = e < 1.5 ? int2(VAR_WHEEL_BRIGHT_0_X, VAR_WHEEL_BRIGHT_0_Y)
+           : e < 2.5 ? int2(VAR_WHEEL_BRIGHT_1_X, VAR_WHEEL_BRIGHT_1_Y)
+           : e < 3.5 ? int2(VAR_WHEEL_BRIGHT_2_X, VAR_WHEEL_BRIGHT_2_Y)
+           : e < 4.5 ? int2(VAR_WHEEL_BRIGHT_3_X, VAR_WHEEL_BRIGHT_3_Y)
+           : int2(VAR_WHEEL_BRIGHT_4_X, VAR_WHEEL_BRIGHT_4_Y);
+    src = o + w;
+  } else if (ch.wobble > 0.5 && all(g >= 0) && all(g < int2(VAR_DEGAUSS_W, VAR_DEGAUSS_H))) {
+    src = int2(VAR_DEGAUSS_1_X, VAR_DEGAUSS_1_Y) + g;
+  } else if (ch.sw > 0.5 && all(s >= 0) && all(s < int2(VAR_POWER_W, VAR_POWER_H))) {
+    src = int2(VAR_POWER_1_X, VAR_POWER_1_Y) + s;
+  }
+  return src;
 }
 
 // Recessed circular glass-dome LED with pinpoint specular and diffuse beige plastic light spill.
@@ -491,8 +705,12 @@ float3 applyDomeLed(float3 bg, float2 p, float2 center, float3 col, float on) {
 // Vinyl decal sticker with contact shadow and subtle curved glossy specular sheen.
 float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
   float size = sizeDip * Scale;
-  float cs = cos(ang), sn = sin(ang);
   float4 acc = float4(0, 0, 0, 0);
+  // Cull: the rotated square reaches at most 0.7071 * size from c, the shadow layer is shifted
+  // by <= 1.8 DIP per axis, so a pixel farther than that (Chebyshev) is transparent in both layers.
+  float2 dc = abs(p - c);
+  if (max(dc.x, dc.y) > size * 0.7072 + 2.0 * Scale) return acc;
+  float cs = cos(ang), sn = sin(ang);
   [unroll] for (int layer = 0; layer < 2; layer++) {
     float2 off = layer == 0 ? float2(1.2, 1.8) * Scale : float2(0, 0);
     float2 d = p - c - off;
@@ -505,7 +723,8 @@ float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
         acc = float4(0, 0, 0, s.a * 0.48);
       } else {
         // Subtle glossy diagonal vinyl sheen across sticker top-left
-        float sheen = exp(-pow((r.x + r.y - 0.62) / 0.24, 2.0)) * 0.085;
+        float sheenD = r.x + r.y - 0.62;
+        float sheen = exp2(-sheenD * sheenD * GAUSS_K_024) * 0.085;
         s.rgb = saturate(s.rgb + float3(1.0, 0.98, 0.94) * sheen * s.a);
         acc = over(s, acc);
       }
@@ -514,7 +733,7 @@ float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
   return acc;
 }
 
-float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, float glassH, float H, float rowsFree, float state) {
+float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, float glassH, float H, float rowsFree, float state, Channel ch) {
   #if CHIN_DEBUG
   return float4(1, 0, 1, 1);
   #endif
@@ -524,8 +743,9 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
   // Subtle horizontal molded fascia beltline groove across the chin (below the curved glass lip)
   float beltY = 12.0 * Scale;
   float beltDy = (p.y - beltY) / Scale;
-  float grooveDark = exp(-pow(beltDy / 0.85, 2.0));
-  float grooveLit  = exp(-pow((beltDy - 1.35) / 0.85, 2.0));
+  float grooveLitD = beltDy - 1.35;
+  float grooveDark = exp2(-beltDy * beltDy * GAUSS_K_085);
+  float grooveLit  = exp2(-grooveLitD * grooveLitD * GAUSS_K_085);
   col.rgb *= 1.0 - 0.16 * grooveDark;
   col.rgb += float3(0.065, 0.060, 0.052) * grooveLit;
 
@@ -550,25 +770,34 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     col = over(stickerVinyl(p, cherryC, STICKER1_ANGLE, STICKER_DIP, 0), col);
   }
 
-  // Right: modular speaker louvers (wide windows) + core tactile hardware controls
+  // Right: modular speaker louvers (wide windows) + core tactile hardware controls. With tmux the
+  // louvers are backlit as the context meter; without it they are exactly the baked sprite.
   if (L.showLouver > 0.5) {
-    col = over(drawAtlasRect(p, L.louverOrg, LOUVER_X, LOUVER_Y, LOUVER_W, LOUVER_H), col);
+    float4 lv = drawAtlasRect(p, L.louverOrg, LOUVER_X, LOUVER_Y, LOUVER_W, LOUVER_H);
+    #if LOUVER_METER
+    [branch] if (ch.found > 0.5 && lv.a > 0.0) lv = louverMeter(lv, int2(floor(p - L.louverOrg)), ch.meter);
+    #endif
+    col = over(lv, col);
   }
-  col = over(drawAtlasRect(p, L.ctrlOrg, CTRL_X, CTRL_Y, CTRL_W, CTRL_H), col);
+  int2 qc = int2(floor(p - L.ctrlOrg));
+  if (all(qc >= 0) && all(qc < int2(CTRL_W, CTRL_H))) {
+    col = over(atlasTexel(ctrlSource(qc, ch)), col);
+  }
 
-  // Clawd state & dynamic LED activity
-  Clawd cl = clawdState(chin, L, state);
-  float busy = step(1.5, cl.flag) * step(cl.flag, 2.5);
-  float asleep = step(2.5, cl.flag);
-  float act = lerp(step(0.62, hash21(float2(floor(Time * 7.0), 3.1))) * step(0.35, frac(Time * 0.21)),
-                   step(0.40, hash21(float2(floor(Time * 13.0), 5.7))), busy);
-  float pwr = lerp(0.86 + 0.14 * sin(Time * 1.7), 0.44 + 0.28 * sin(Time * 1.1), asleep);
+  Clawd cl = clawdState(chin, L, state, ch);
 
-  // Live domed glass LEDs seated directly in ctrl_core's metallic sockets
+  // Live LEDs (spec section 6, H group). PWR: 0 standby amber (also no tmux), 1 session green,
+  // 2 needs-you amber blinking at 4 Hz. ACT: 0 off, 1 tool running (hard-disk flicker), 2 failed red.
+  float pwrOn = ch.pwr > 1.5 ? step(0.5, frac(Time * 4.0)) : 0.86 + 0.14 * sin(Time * 1.7);
+  float3 pwrCol = (ch.pwr > 0.5 && ch.pwr < 1.5) ? LED_GREEN : LED_AMBER;
+  float actOn = ch.act > 1.5 ? 1.0 : (ch.act > 0.5 ? step(0.40, hash21(float2(floor(Time * 13.0), 5.7))) : 0.0);
+  float3 actCol = ch.act > 1.5 ? LED_RED : LED_AMBER;
+
+  // Domed glass LEDs seated directly in ctrl_core's metallic sockets
   float2 actC = L.ctrlOrg + float2(LED_ACT_DX, LED_ACT_DY);
   float2 pwrC = L.ctrlOrg + float2(LED_PWR_DX, LED_PWR_DY);
-  col.rgb = applyDomeLed(col.rgb, p, actC, float3(1.00, 0.58, 0.14), act);
-  col.rgb = applyDomeLed(col.rgb, p, pwrC, float3(0.22, 0.94, 0.42), pwr);
+  col.rgb = applyDomeLed(col.rgb, p, actC, actCol, actOn);
+  col.rgb = applyDomeLed(col.rgb, p, pwrC, pwrCol, pwrOn);
 
   // Twinkling star vinyl decal near Clawd's home (hidden on narrow lanes)
   float clawdX = cl.org.x + 20.0 * cl.px;
@@ -581,17 +810,17 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     col = over(stickerVinyl(p, starC, wob, STAR_DIP * tw, 1), col);
   }
 
+  // Helper Clawds beside the main one (T group): with tmux, >= 1 subagent, Clawd home in a pool scene
+  float helpersOn = ch.found * step(0.5, ch.team) * step(0.5, cl.st) * L.showClawd;
+  Helpers hl = (Helpers)0;
+  HelperHit hit = (HelperHit)0;
+  [branch] if (helpersOn > 0.5) {
+    hl = helperLayout(L, cl, ch.team);
+    hit = helperAt(p, hl);
+  }
+
   // Clawd + foot-anchored dual-layer shadow (hidden on ultra-narrow panes where laneW < cw)
   if (L.showClawd > 0.5) {
-    // Sample terminal screen directly above Clawd for soft live ambient bounce
-    float sampleY = (rowsFree > 0.5 ? glassH / H : 1.0) * 0.94;
-    float cxUv = saturate(clawdX / max(chin.x, 1.0));
-    float3 scrBounce = (
-        shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv - 0.03), sampleY), 0).rgb +
-        shaderTexture.SampleLevel(samplerState, float2(cxUv, sampleY), 0).rgb +
-        shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv + 0.03), sampleY), 0).rgb
-    ) * 0.3333;
-
     // Dual-layer realistic foot shadow anchored directly under Clawd's feet (sprite row 36.2)
     float footScale = cl.px / 3.0;
     float2 sc = float2(clawdX, cl.org.y + 36.2 * cl.px);
@@ -601,10 +830,112 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     float shAo      = CLAWD_AO_SHADOW * saturate(1.0 - dot(dAo, dAo));
     col.rgb *= 1.0 - saturate(shContact + shAo * (1.0 - shContact));
 
+    // Inside a helper's box, that helper takes the main Clawd's place for the sprite and the
+    // bounce below (the boxes never overlap), with its own foot shadow kept inside the box.
+    [branch] if (hit.inBox > 0.5) {
+      cl = helperClawd(cl, hl, hit, ch);
+      float hfs = cl.px / 3.0;
+      float2 hsc = float2(cl.org.x + 20.0 * cl.px, cl.org.y + 36.2 * cl.px);
+      float2 hdC = (p - hsc) / (float2(20.0, 2.6) * Scale * hfs);
+      float2 hdA = (p - hsc) / float2(min(36.0 * Scale * hfs, 20.0 * cl.px), 5.5 * Scale * hfs);
+      float hsC = CLAWD_CONTACT_SHADOW * saturate(1.0 - dot(hdC, hdC));
+      float hsA = CLAWD_AO_SHADOW * saturate(1.0 - dot(hdA, hdA));
+      col.rgb *= 1.0 - saturate(hsC + hsA * (1.0 - hsC));
+    }
+
+    // Sample terminal screen directly above Clawd for soft live ambient bounce.
+    // Only pixels inside the sprite box can show it (drawClawd is transparent elsewhere), so the taps stay inside the test.
+    float2 qBox = floor((p - cl.org) / cl.px);
+    float3 scrBounce = float3(0.0, 0.0, 0.0);
+    [branch] if (all(qBox >= 0.0) && all(qBox < 40.0)) {
+      float sampleY = (rowsFree > 0.5 ? glassH / H : 1.0) * 0.94;
+      float cxUv = saturate((cl.org.x + 20.0 * cl.px) / max(chin.x, 1.0));
+      scrBounce = (
+          shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv - 0.03), sampleY), 0).rgb +
+          shaderTexture.SampleLevel(samplerState, float2(cxUv, sampleY), 0).rgb +
+          shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv + 0.03), sampleY), 0).rgb
+      ) * 0.3333;
+    }
     col = over(drawClawd(p, cl, scrBounce), col);
+
+    // "+N" tag in the outermost helper slot when not every helper fits
+    [branch] if (hit.isTag > 0.5) {
+      float2 tagOrg = float2(hit.org.x + floor(0.5 * (hl.tagSpan - TAG_W)), hit.org.y + 37.0 * hl.px - TAG_H);
+      col = over(plusNTag(int2(floor(p - tagOrg)), hl.tagN), col);
+    }
   }
   col.a = 1.0;
   return col;
+}
+
+// ---------- tmux channel v2 (build/protocol.py) ----------
+// struct Channel is declared above the chin code.
+
+// The marker colour, +-1 per channel (no data signature comes near its R).
+bool isMarker(float4 m) {
+  float3 dm = abs(m.rgb * 255.0 - MARK_RGB);
+  return max(dm.r, max(dm.g, dm.b)) < CHANNEL_TOL && m.a > 0.9;
+}
+
+// Scans the bottom rows for the tmux marker. Returns 1.0 on the first hit (the loop breaks)
+// and writes that row's y to markY.
+float findMarkerRow(float W, float H, out int markY) {
+  int markX = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
+  float found = 0.0;
+  markY = 0;
+  [loop] for (int mk = 0; mk < 7; mk++) {
+    int my = clamp(int(H) - 4 - mk * 8, 0, int(H) - 1);
+    if (isMarker(shaderTexture.Load(int3(markX, my, 0)))) {
+      found = 1.0;
+      markY = my;
+      break;
+    }
+  }
+  return found;
+}
+
+// Group k's (G, B) values 0..63, read at the centre of its cells; dflt if its signature is not there.
+float2 readGroup(int k, float sig, float cellW, int y, float W, float2 dflt) {
+  int x = clamp(int(float(MARK_CELLS + GROUP_CELLS * k + GROUP_CELLS / 2) * cellW), 0, int(W) - 1);
+  float4 c = shaderTexture.Load(int3(x, y, 0));
+  return (abs(c.r * 255.0 - sig) < CHANNEL_TOL && c.a > 0.9) ? floor(c.gb * (255.0 / 4.0) + 0.01) : dflt;
+}
+
+// Everything tmux tells the shader. Without a marker row: the "no tmux" defaults and no more Loads.
+Channel readChannel(float W, float H) {
+  Channel ch;
+  ch.cellW = 0.0; ch.scene = 0.0; ch.seed = 0.0; ch.member = 0.0; ch.frame = 63.0; ch.wobble = 0.0;
+  ch.pwr = 0.0; ch.act = 0.0; ch.sw = 0.0; ch.effort = 0.0;
+  ch.team = 0.0; ch.leaving = 0.0; ch.teamFrame = 63.0; ch.meter = 0.0;
+  int markY;
+  ch.found = findMarkerRow(W, H, markY);
+  [branch] if (ch.found > 0.5) {
+    // Cell width: bisect for the first pixel right of the marker (it starts at x = 0, MARK_CELLS wide).
+    int lo = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
+    int hi = clamp(int(CELLW_SEARCH_DIP * Scale), lo, int(W) - 1);
+    [loop] for (int i = 0; i < CELLW_SEARCH_STEPS; i++) {
+      if (hi - lo <= 1) break;
+      int mid = (lo + hi) / 2;
+      if (isMarker(shaderTexture.Load(int3(mid, markY, 0)))) lo = mid; else hi = mid;
+    }
+    ch.cellW = float(hi) / float(MARK_CELLS);
+
+    float2 v = readGroup(GRP_SCENE, SIG_SCENE, ch.cellW, markY, W, DFLT_SCENE);
+    ch.scene = v.x * 64.0 + v.y;
+    v = readGroup(GRP_RAND, SIG_RAND, ch.cellW, markY, W, DFLT_RAND);
+    ch.seed = v.x; ch.member = v.y;
+    v = readGroup(GRP_PLAY, SIG_PLAY, ch.cellW, markY, W, DFLT_PLAY);
+    ch.frame = v.x; ch.wobble = v.y;
+    v = readGroup(GRP_HW, SIG_HW, ch.cellW, markY, W, DFLT_HW);
+    uint hw = uint(v.x);
+    ch.pwr = float(hw & 3u); ch.act = float((hw >> 2) & 3u); ch.sw = float((hw >> 4) & 1u); ch.effort = v.y;
+    v = readGroup(GRP_TEAM, SIG_TEAM, ch.cellW, markY, W, DFLT_TEAM);
+    uint tm = uint(v.x);
+    ch.team = float(tm & 31u); ch.leaving = float(tm >> 5); ch.teamFrame = v.y;
+    v = readGroup(GRP_METER, SIG_METER, ch.cellW, markY, W, DFLT_METER);
+    ch.meter = v.x;
+  }
+  return ch;
 }
 
 // ---------- Main ----------
@@ -615,21 +946,9 @@ float4 main(PSInput pin) : SV_TARGET {
   float chinH = floor(CHIN_DIP * Scale);
   float glassH = max(H - chinH, 1.0);
 
-  // Read tmux marker cell and Claude Code state cell from bottom rows
-  float rowsFree = 0.0, state = 0.0;
-  int markX = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
-  int stateX = clamp(int(STATE_X_DIP * Scale), 0, int(W) - 1);
-  [unroll] for (int mk = 0; mk < 7; mk++) {
-    int my = clamp(int(H) - 4 - mk * 8, 0, int(H) - 1);
-    float4 m = shaderTexture.Load(int3(markX, my, 0));
-    float3 dm = abs(m.rgb * 255.0 - MARK_RGB);
-    if (max(dm.r, max(dm.g, dm.b)) < 1.6 && m.a > 0.9) {
-      rowsFree = 1.0;
-      float4 sc = shaderTexture.Load(int3(stateX, my, 0));
-      float2 ds = abs(sc.rg * 255.0 - STATE_RG);
-      if (max(ds.r, ds.g) < 1.6 && sc.a > 0.9) state = floor(sc.b * 255.0 / 4.0 + 0.01);
-    }
-  }
+  // tmux channel: once per pixel, before the branch (the glass path uses it for the degauss wobble)
+  Channel ch = readChannel(W, H);
+  float rowsFree = ch.found;
 
   // Curved glass coordinates & pixel-space rounded-rect SDF (in DIPs)
   float2 uvRaw = float2(pin.uv.x, pos.y / glassH);
@@ -656,7 +975,8 @@ float4 main(PSInput pin) : SV_TARGET {
     float effSd = max(sdDip, 0.0);
     float3 basePlastic = renderBezelSurface(pos.xy, uvGlass, effSd, grad, glassH, H, rowsFree);
     [branch] if (pos.y >= glassH) {
-      return drawChinContent(basePlastic, pos.xy, float2(pos.x, pos.y - glassH), float2(W, chinH), glassH, H, rowsFree, state);
+      float state = ch.scene;   // scene number = pool id (build/pools.py)
+      return drawChinContent(basePlastic, pos.xy, float2(pos.x, pos.y - glassH), float2(W, chinH), glassH, H, rowsFree, state, ch);
     }
     return float4(basePlastic, 1.0);
   }
@@ -668,6 +988,16 @@ float4 main(PSInput pin) : SV_TARGET {
   uv = (uv - 0.5) / (1.0 - OVERSCAN_PERCENTAGE) + 0.5;
   #endif
 
+  // Degauss wobble (P.B, stepped down by the hook): the picture sways sideways, up to 3 px at
+  // full strength, in a wave rolling down the tube. Only the sample moves - the bezel, the
+  // vignette and the glare stay put - and with P.B = 0 nothing here changes a bit.
+  float wobX = 0.0;
+  [branch] if (ch.wobble > 0.5) {
+    float wobAmp = ch.wobble * (3.0 / 63.0) * Scale / W;
+    wobX = wobAmp * sin(pos.y * (0.045 / max(Scale, 0.25)) - Time * 31.0);
+  }
+  uv.x += wobX;
+
   float2 tuv = uv;
   if (rowsFree > 0.5) tuv.y = uv.y * glassH / H;
 
@@ -676,6 +1006,11 @@ float4 main(PSInput pin) : SV_TARGET {
     color = saturate(float4(Background.rgb * 0.12, 0.0));
   } else {
     color = shaderTexture.Sample(samplerState, tuv);
+    [branch] if (ch.wobble > 0.5) {
+      float fr = ch.wobble * (1.0 / 63.0) * Scale / W;   // slight R/B misconvergence, <= 1 px
+      color.r = shaderTexture.SampleLevel(samplerState, tuv + float2(fr, 0.0), 0).r;
+      color.b = shaderTexture.SampleLevel(samplerState, tuv - float2(fr, 0.0), 0).b;
+    }
   }
 
   float sharp = peak(color.rgb);

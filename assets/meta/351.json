@@ -1,0 +1,174 @@
+{
+ "n": 351,
+ "slug": "sea_trick_treat",
+ "name": {
+  "zh": "不给糖就捣蛋",
+  "en": "Trick-or-treat haul"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/351_sea_trick_treat.gif",
+  "file": "351_sea_trick_treat.gif",
+  "zh_file": "不给糖就捣蛋.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 59384,
+  "sha256": "3137ac82d5b28ac37c51fc1e0bc5715205bf9d2b0ebc40b7b30b761b11bd0f81",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   1,
+   0,
+   38,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 1920,
+  "loop": "infinite",
+  "changed_pixels": [
+   356,
+   19,
+   22,
+   371,
+   130,
+   19,
+   20,
+   143,
+   129,
+   20,
+   24,
+   145,
+   129,
+   19,
+   22,
+   144
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/351.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/351.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "d",
+   "hex": "#a05434",
+   "name": "deep shade"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "treat",
+  "trick"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/351.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/351-sea_trick_treat.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/351"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 615,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L615"
+ }
+}

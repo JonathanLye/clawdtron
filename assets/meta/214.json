@@ -1,0 +1,178 @@
+{
+ "n": 214,
+ "slug": "dev_kanban",
+ "name": {
+  "zh": "看板挪卡片",
+  "en": "Kanban board"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/214_dev_kanban.gif",
+  "file": "214_dev_kanban.gif",
+  "zh_file": "看板挪卡片.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 132108,
+  "sha256": "06d9a56d8561a2cd08d034761273d4daa343c7ddf0ad53ab1cc3ece81713b78f",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 3120,
+  "loop": "infinite",
+  "changed_pixels": [
+   228,
+   222,
+   215,
+   277,
+   240,
+   228,
+   552,
+   222,
+   215,
+   277,
+   240,
+   228,
+   552,
+   222,
+   215,
+   277,
+   240,
+   228,
+   358,
+   15,
+   95,
+   15,
+   296,
+   106
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/214.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/214.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "P",
+   "hex": "#9670c8",
+   "name": "purple"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "kanban",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/214.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/214-dev_kanban.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/214"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1990,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1990"
+ }
+}

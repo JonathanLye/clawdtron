@@ -5,8 +5,8 @@
 // https://github.com/JonathanLye/clawdtron
 //
 // Talking to tmux (optional, see tmux/clawdtron.tmux.conf):
-//   marker cell -> the bottom rows are empty, so the chin covers them instead of squeezing the glass
-//   state cell  -> what Claude Code is doing in this tab (hooks/clawd-state.sh)
+//   marker cells -> the bottom rows are empty, so the chin covers them instead of squeezing the glass
+//   data groups  -> scene, random seed, playhead, hardware LEDs, team, meter (build/protocol.py)
 //
 // Credits
 //   Glass optics build on Hammster/windows-terminal-shaders crt.hlsl (commit 2f569293, CC0 1.0)
@@ -55,8 +55,7 @@ cbuffer PixelShaderSettings : register(b0) {
 #define GLOW_STRENGTH           0.42
 #define GLOW_CAP                0.20
 #define GLOW_SPREAD             1.25
-#define GLOW_SIGMA_TAPS         1.10
-#define GLOW_TAPS               5
+// Glow kernel shape (5x5 Gaussian, sigma 1.10 steps) lives in build/glowkernel.py -> GLOW_TAP.
 #define CURVE_INTENSITY         0.60
 #define CURVE_ZOOM              4.04
 #define OVERSCAN_PERCENTAGE     0.022
@@ -80,11 +79,11 @@ cbuffer PixelShaderSettings : register(b0) {
 #define CASING_BASE_RGB         float3(0.570, 0.530, 0.468)
 #define CHIN_DEBUG              0
 
-// --- Tmux marker & Claude state protocol (must match tmux/clawdtron.tmux.conf and hooks/clawd-state.sh) ---
-#define MARK_RGB                float3(10.0, 6.0, 3.0)
-#define MARK_X_DIP              4.0
-#define STATE_RG                float2(11.0, 6.0)
-#define STATE_X_DIP             48.0
+// Tmux channel constants (MARK_*, CHANNEL_TOL, GRP_*, SIG_*, DFLT_*) are generated from build/protocol.py.
+
+// exp(-(x/a)^2) == exp2(-x*x*k) with k = 1/(a*a*ln2); the chin/bezel falloffs use these
+#define GAUSS_K_085             1.99680975  // a = 0.85
+#define GAUSS_K_024             25.0467889  // a = 0.24
 
 // --- Modular Chin Layout & Clawd ---
 #define BADGE_X_DIP             28.0
@@ -98,16 +97,29 @@ cbuffer PixelShaderSettings : register(b0) {
 #define LANE_MIN_SPRITE_PX      24.0
 #define CLAWD_CONTACT_SHADOW    0.52
 #define CLAWD_AO_SHADOW         0.24
+#define HELPER_GAP_DIP          6.0
 #define STAR_NEAR_DIP           80.0
 #define STICKER_DIP             24.0
 #define STICKER1_ANGLE          -0.24
 #define STAR_DIP                21.0
 #define LED_GLOW                1.05
+#define LED_AMBER               float3(1.00, 0.58, 0.14)
+#define LED_GREEN               float3(0.22, 0.94, 0.42)
+#define LED_RED                 float3(1.0, 0.16, 0.10)
+// Backlit louver meter (context use, M group): band colour switches at these levels, soft
+// leading edge in louver px, faint glow while tmux runs and the meter is empty, overall gain,
+// gain of the light landing on the plastic below the slots (tinted by the plastic)
+#define METER_AMBER_AT          0.60
+#define METER_RED_AT            0.85
+#define METER_EDGE_PX           2.0
+#define METER_BASE              0.14
+#define METER_GAIN              0.95
+#define METER_SPILL             2.2
 
 // ===================== Generated atlas data =====================
-// atlas: clawdtron-atlas.png 1280x824, 419 Clawd cells; timeline 66 segments, 992 frames, 245565 ms
+// atlas: clawdtron-atlas.png 1280x2246, 1553 Clawd cells; timeline 66 segments, 992 frames, 245565 ms
 #define ATLAS_W 1280.0
-#define ATLAS_H 824.0
+#define ATLAS_H 2246.0
 #define ATLAS_COLS 32
 #define CLAWD_CYCLE_S 245.565
 #define CLAWD_SEGS 66
@@ -120,18 +132,24 @@ cbuffer PixelShaderSettings : register(b0) {
 #define CLAWD_BLINK 4
 #define CLAWD_WALK_STEP 3.0
 #define PEBBLE_X 2.0
-#define PEBBLE_Y 564.0
+#define PEBBLE_Y 1964.0
 #define PEBBLE_SZ 256.0
 #define BADGE_X 268
-#define BADGE_Y 564
+#define BADGE_Y 1964
 #define BADGE_W 186
 #define BADGE_H 48
 #define LOUVER_X 462
-#define LOUVER_Y 564
+#define LOUVER_Y 1964
 #define LOUVER_W 96
 #define LOUVER_H 48
+// louver meter glow mask (R mesh light, G lit lip), LOUVER_W x LOUVER_H; slot span in louver px
+#define LOUVER_METER 1
+#define LOUVER_GLOW_X 786
+#define LOUVER_GLOW_Y 1964
+#define METER_X0 7.96
+#define METER_X1 88.04
 #define CTRL_X 566
-#define CTRL_Y 564
+#define CTRL_Y 1964
 #define CTRL_W 212
 #define CTRL_H 60
 #define CTRL_SCALE 1.25
@@ -140,7 +158,7 @@ cbuffer PixelShaderSettings : register(b0) {
 #define LED_PWR_DX 143.10
 #define LED_PWR_DY 28.20
 #define STICKER_X0 268.0
-#define STICKER_Y0 636.0
+#define STICKER_Y0 2036.0
 #define STICKER_CELL 96.0
 #define STICKER_PAD 3.0
 // float4(end_s, x0, x1, flag): flag 0 walk, 1 stop, 2 stop+busy, 3 stop+asleep
@@ -332,74 +350,526 @@ static const float2 CLAWD_FR[CLAWD_FRS] = {
   float2(244.215, 38.0), float2(244.415, 40.0), float2(244.615, 42.0), float2(244.815, 44.0), float2(245.015, 46.0), float2(245.235, 6.0),
   float2(245.345, 8.0), float2(245.565, 6.0)
 };
-// Claude states 1..10: 1 think, 2 run, 3 edit, 4 read, 5 web, 6 wait, 7 done, 8 error, 9 team, 10 tidy
-#define CLAWD_STATES 10
-#define CLAWD_SFRS 341
-#define CLAWD_SFR_BITS 9
-// float3(start_s, len_s, flag) per state
-static const float3 CLAWD_ST[CLAWD_STATES] = {
-  float3(0.000, 7.200, 1.0), float3(7.200, 5.240, 2.0), float3(12.440, 5.600, 2.0), float3(18.040, 2.640, 1.0), float3(20.680, 2.880, 2.0), float3(23.560, 6.410, 1.0), float3(29.970, 5.040, 1.0), float3(35.010, 4.780, 1.0), float3(39.790, 1.200, 2.0), float3(40.990, 1.760, 1.0)
+// pools (51): 0 day, 1 start, 2 end, 3 think, 4 plan, 5 bash, 6 bash_test, 7 bash_merge, 8 bash_git, 9 bash_push, 10 bash_prmerge, 11 bash_install, 12 bash_sudo, 13 bash_zip, 14 bash_ping, 15 bash_reboot, 16 edit, 17 read, 18 search, 19 web, 20 mcp, 21 team1, 22 team2, 23 team3, 24 wait, 25 error, 26 error_404, 27 limit, 28 server, 29 compact, 30 tidy, 31 done, 32 after, 33 sleepy, 34 model, 35 helpers, 36 start@xmas, 37 start@newyear, 38 start@spring, 39 start@halloween, 40 start@midautumn, 41 done@xmas, 42 done@newyear, 43 done@spring, 44 done@halloween, 45 done@midautumn, 46 after@xmas, 47 after@newyear, 48 after@spring, 49 after@halloween, 50 after@midautumn
+#define NPOOLS 51
+#define NMEMBERS 199
+#define NMFR 1716
+#define MFR_BITS 11
+// immediate constant slots: 3096 of 4096
+#define POOL_DAY 0
+#define POOL_START 1
+#define POOL_END 2
+#define POOL_THINK 3
+#define POOL_PLAN 4
+#define POOL_BASH 5
+#define POOL_BASH_TEST 6
+#define POOL_BASH_MERGE 7
+#define POOL_BASH_GIT 8
+#define POOL_BASH_PUSH 9
+#define POOL_BASH_PRMERGE 10
+#define POOL_BASH_INSTALL 11
+#define POOL_BASH_SUDO 12
+#define POOL_BASH_ZIP 13
+#define POOL_BASH_PING 14
+#define POOL_BASH_REBOOT 15
+#define POOL_EDIT 16
+#define POOL_READ 17
+#define POOL_SEARCH 18
+#define POOL_WEB 19
+#define POOL_MCP 20
+#define POOL_TEAM1 21
+#define POOL_TEAM2 22
+#define POOL_TEAM3 23
+#define POOL_WAIT 24
+#define POOL_ERROR 25
+#define POOL_ERROR_404 26
+#define POOL_LIMIT 27
+#define POOL_SERVER 28
+#define POOL_COMPACT 29
+#define POOL_TIDY 30
+#define POOL_DONE 31
+#define POOL_AFTER 32
+#define POOL_SLEEPY 33
+#define POOL_MODEL 34
+#define POOL_HELPERS 35
+#define POOL_START_XMAS 36
+#define POOL_START_NEWYEAR 37
+#define POOL_START_SPRING 38
+#define POOL_START_HALLOWEEN 39
+#define POOL_START_MIDAUTUMN 40
+#define POOL_DONE_XMAS 41
+#define POOL_DONE_NEWYEAR 42
+#define POOL_DONE_SPRING 43
+#define POOL_DONE_HALLOWEEN 44
+#define POOL_DONE_MIDAUTUMN 45
+#define POOL_AFTER_XMAS 46
+#define POOL_AFTER_NEWYEAR 47
+#define POOL_AFTER_SPRING 48
+#define POOL_AFTER_HALLOWEEN 49
+#define POOL_AFTER_MIDAUTUMN 50
+// float4(firstMember, memberCount, rotate_s, flag) per pool; pool 0 = day timeline, no members
+static const float4 POOL[NPOOLS] = {
+  float4(0.0, 0.0, 12.000, 1.0), float4(0.0, 3.0, 12.000, 1.0), float4(3.0, 1.0, 12.000, 1.0), float4(4.0, 4.0, 12.000, 1.0),
+  float4(8.0, 2.0, 12.000, 1.0), float4(10.0, 3.0, 12.000, 2.0), float4(13.0, 1.0, 12.000, 2.0), float4(14.0, 1.0, 12.000, 2.0),
+  float4(15.0, 1.0, 12.000, 2.0), float4(16.0, 2.0, 12.000, 2.0), float4(18.0, 1.0, 12.000, 2.0), float4(19.0, 1.0, 12.000, 2.0),
+  float4(20.0, 1.0, 12.000, 2.0), float4(21.0, 1.0, 12.000, 2.0), float4(22.0, 1.0, 12.000, 2.0), float4(23.0, 1.0, 12.000, 2.0),
+  float4(24.0, 5.0, 12.000, 2.0), float4(29.0, 3.0, 12.000, 1.0), float4(32.0, 2.0, 12.000, 1.0), float4(34.0, 2.0, 12.000, 2.0),
+  float4(36.0, 1.0, 12.000, 2.0), float4(37.0, 1.0, 12.000, 2.0), float4(38.0, 1.0, 12.000, 2.0), float4(39.0, 1.0, 12.000, 2.0),
+  float4(40.0, 4.0, 12.000, 1.0), float4(44.0, 4.0, 12.000, 1.0), float4(48.0, 1.0, 12.000, 1.0), float4(49.0, 1.0, 12.000, 1.0),
+  float4(50.0, 1.0, 12.000, 1.0), float4(51.0, 1.0, 12.000, 1.0), float4(52.0, 2.0, 12.000, 1.0), float4(54.0, 4.0, 12.000, 1.0),
+  float4(58.0, 4.0, 20.000, 1.0), float4(62.0, 3.0, 20.000, 3.0), float4(65.0, 1.0, 12.000, 1.0), float4(66.0, 6.0, 12.000, 2.0),
+  float4(72.0, 9.0, 12.000, 1.0), float4(81.0, 7.0, 12.000, 1.0), float4(88.0, 8.0, 12.000, 1.0), float4(96.0, 11.0, 12.000, 1.0),
+  float4(107.0, 4.0, 12.000, 1.0), float4(111.0, 10.0, 12.000, 1.0), float4(121.0, 8.0, 12.000, 1.0), float4(129.0, 9.0, 12.000, 1.0),
+  float4(138.0, 12.0, 12.000, 1.0), float4(150.0, 5.0, 12.000, 1.0), float4(155.0, 10.0, 20.000, 1.0), float4(165.0, 8.0, 20.000, 1.0),
+  float4(173.0, 9.0, 20.000, 1.0), float4(182.0, 12.0, 20.000, 1.0), float4(194.0, 5.0, 20.000, 1.0)
 };
-// float2(end_s, cell * 2 + mirror), all states back to back
-static const float2 CLAWD_SFR[CLAWD_SFRS] = {
-  float2(0.110, 294.0), float2(0.220, 296.0), float2(0.330, 298.0), float2(0.440, 300.0), float2(0.550, 302.0), float2(0.660, 304.0),
-  float2(0.770, 306.0), float2(0.880, 308.0), float2(0.990, 310.0), float2(1.100, 312.0), float2(1.210, 314.0), float2(1.320, 316.0),
-  float2(1.430, 318.0), float2(1.540, 320.0), float2(1.650, 322.0), float2(1.760, 324.0), float2(1.870, 326.0), float2(1.980, 328.0),
-  float2(2.090, 330.0), float2(2.200, 332.0), float2(2.310, 334.0), float2(2.420, 336.0), float2(2.530, 338.0), float2(2.640, 340.0),
-  float2(2.750, 294.0), float2(2.860, 296.0), float2(2.970, 298.0), float2(3.080, 300.0), float2(3.190, 302.0), float2(3.300, 304.0),
-  float2(3.410, 306.0), float2(3.520, 308.0), float2(3.630, 310.0), float2(3.740, 312.0), float2(3.850, 314.0), float2(3.960, 316.0),
-  float2(4.070, 318.0), float2(4.180, 320.0), float2(4.290, 322.0), float2(4.400, 324.0), float2(4.510, 326.0), float2(4.620, 328.0),
-  float2(4.730, 330.0), float2(4.840, 332.0), float2(4.950, 334.0), float2(5.060, 336.0), float2(5.170, 338.0), float2(5.280, 340.0),
-  float2(5.440, 342.0), float2(5.600, 344.0), float2(5.760, 342.0), float2(5.920, 346.0), float2(6.080, 342.0), float2(6.240, 344.0),
-  float2(6.400, 342.0), float2(6.560, 346.0), float2(6.720, 342.0), float2(6.880, 348.0), float2(7.040, 342.0), float2(7.200, 346.0),
-  float2(7.310, 158.0), float2(7.420, 160.0), float2(7.530, 162.0), float2(7.640, 164.0), float2(7.750, 166.0), float2(7.860, 168.0),
-  float2(7.970, 170.0), float2(8.080, 172.0), float2(8.190, 158.0), float2(8.300, 160.0), float2(8.410, 162.0), float2(8.520, 164.0),
-  float2(8.630, 166.0), float2(8.740, 168.0), float2(8.850, 170.0), float2(8.960, 172.0), float2(9.070, 158.0), float2(9.180, 160.0),
-  float2(9.290, 162.0), float2(9.400, 164.0), float2(9.510, 166.0), float2(9.620, 168.0), float2(9.730, 170.0), float2(9.840, 172.0),
-  float2(9.970, 174.0), float2(10.100, 176.0), float2(10.230, 178.0), float2(10.360, 180.0), float2(10.490, 182.0), float2(10.620, 184.0),
-  float2(10.750, 186.0), float2(10.880, 188.0), float2(11.010, 190.0), float2(11.140, 192.0), float2(11.270, 194.0), float2(11.660, 196.0),
-  float2(11.790, 198.0), float2(11.920, 200.0), float2(12.050, 198.0), float2(12.180, 200.0), float2(12.310, 202.0), float2(12.440, 200.0),
-  float2(12.540, 350.0), float2(12.640, 352.0), float2(12.740, 354.0), float2(12.840, 356.0), float2(12.940, 358.0), float2(13.040, 360.0),
-  float2(13.140, 362.0), float2(13.240, 364.0), float2(13.340, 350.0), float2(13.440, 352.0), float2(13.540, 354.0), float2(13.640, 356.0),
-  float2(13.740, 358.0), float2(13.840, 360.0), float2(13.940, 362.0), float2(14.040, 364.0), float2(14.140, 350.0), float2(14.240, 352.0),
-  float2(14.340, 354.0), float2(14.440, 356.0), float2(14.540, 358.0), float2(14.640, 360.0), float2(14.740, 362.0), float2(14.840, 364.0),
-  float2(14.940, 350.0), float2(15.040, 352.0), float2(15.140, 354.0), float2(15.240, 356.0), float2(15.340, 358.0), float2(15.440, 360.0),
-  float2(15.540, 362.0), float2(15.640, 364.0), float2(15.740, 350.0), float2(15.840, 352.0), float2(15.940, 354.0), float2(16.040, 356.0),
-  float2(16.140, 358.0), float2(16.240, 360.0), float2(16.340, 362.0), float2(16.440, 364.0), float2(16.540, 662.0), float2(16.640, 664.0),
-  float2(16.740, 666.0), float2(16.840, 668.0), float2(16.940, 670.0), float2(17.040, 672.0), float2(17.140, 662.0), float2(17.240, 664.0),
-  float2(17.340, 674.0), float2(17.440, 676.0), float2(17.540, 678.0), float2(17.640, 680.0), float2(17.740, 682.0), float2(17.840, 684.0),
-  float2(17.940, 686.0), float2(18.040, 688.0), float2(18.150, 690.0), float2(18.260, 692.0), float2(18.370, 694.0), float2(18.480, 696.0),
-  float2(18.590, 698.0), float2(18.700, 700.0), float2(18.810, 702.0), float2(18.920, 704.0), float2(19.030, 706.0), float2(19.140, 708.0),
-  float2(19.250, 710.0), float2(19.360, 712.0), float2(19.470, 714.0), float2(19.580, 712.0), float2(19.690, 710.0), float2(19.800, 708.0),
-  float2(19.910, 706.0), float2(20.020, 704.0), float2(20.130, 702.0), float2(20.240, 716.0), float2(20.350, 698.0), float2(20.460, 718.0),
-  float2(20.570, 694.0), float2(20.680, 720.0), float2(20.800, 722.0), float2(20.920, 724.0), float2(21.040, 726.0), float2(21.160, 728.0),
-  float2(21.280, 730.0), float2(21.400, 732.0), float2(21.520, 734.0), float2(21.640, 736.0), float2(21.760, 738.0), float2(21.880, 740.0),
-  float2(22.480, 742.0), float2(22.600, 744.0), float2(22.720, 746.0), float2(22.840, 748.0), float2(22.960, 750.0), float2(23.080, 752.0),
-  float2(23.200, 754.0), float2(23.320, 756.0), float2(23.440, 758.0), float2(23.560, 760.0), float2(23.830, 88.0), float2(23.920, 48.0),
-  float2(24.010, 88.0), float2(24.080, 254.0), float2(24.260, 256.0), float2(24.610, 258.0), float2(24.700, 260.0), float2(24.790, 262.0),
-  float2(24.860, 264.0), float2(25.060, 266.0), float2(25.130, 268.0), float2(25.220, 270.0), float2(25.310, 272.0), float2(25.400, 274.0),
-  float2(25.490, 276.0), float2(25.630, 762.0), float2(25.770, 764.0), float2(26.050, 766.0), float2(26.190, 768.0), float2(26.330, 770.0),
-  float2(26.470, 772.0), float2(26.610, 774.0), float2(26.750, 776.0), float2(26.890, 778.0), float2(27.170, 774.0), float2(27.310, 776.0),
-  float2(27.450, 778.0), float2(27.730, 774.0), float2(27.870, 762.0), float2(28.010, 764.0), float2(28.290, 766.0), float2(28.430, 768.0),
-  float2(28.570, 770.0), float2(28.710, 772.0), float2(28.850, 774.0), float2(28.990, 776.0), float2(29.130, 778.0), float2(29.410, 774.0),
-  float2(29.550, 776.0), float2(29.690, 778.0), float2(29.970, 774.0), float2(30.090, 780.0), float2(30.210, 782.0), float2(30.330, 784.0),
-  float2(30.450, 786.0), float2(30.570, 788.0), float2(30.690, 790.0), float2(30.810, 792.0), float2(30.930, 794.0), float2(31.050, 796.0),
-  float2(31.410, 798.0), float2(31.530, 800.0), float2(31.650, 802.0), float2(31.770, 804.0), float2(31.890, 806.0), float2(32.020, 88.0),
-  float2(32.150, 48.0), float2(32.280, 88.0), float2(32.410, 204.0), float2(32.670, 206.0), float2(32.800, 208.0), float2(32.930, 210.0),
-  float2(33.060, 208.0), float2(33.190, 212.0), float2(33.320, 214.0), float2(33.450, 204.0), float2(33.580, 88.0), float2(33.710, 48.0),
-  float2(33.840, 88.0), float2(33.970, 204.0), float2(34.230, 206.0), float2(34.360, 208.0), float2(34.490, 210.0), float2(34.620, 208.0),
-  float2(34.750, 212.0), float2(34.880, 214.0), float2(35.010, 204.0), float2(35.150, 592.0), float2(35.290, 594.0), float2(35.430, 592.0),
-  float2(35.570, 594.0), float2(35.710, 596.0), float2(35.850, 598.0), float2(35.990, 600.0), float2(36.130, 602.0), float2(36.270, 604.0),
-  float2(36.340, 606.0), float2(36.480, 608.0), float2(36.620, 610.0), float2(36.760, 612.0), float2(36.900, 614.0), float2(37.040, 608.0),
-  float2(37.180, 616.0), float2(37.320, 612.0), float2(37.390, 618.0), float2(37.540, 620.0), float2(37.690, 622.0), float2(37.840, 624.0),
-  float2(37.990, 626.0), float2(38.140, 628.0), float2(38.290, 630.0), float2(38.440, 632.0), float2(38.590, 634.0), float2(38.740, 636.0),
-  float2(38.890, 638.0), float2(39.040, 640.0), float2(39.190, 642.0), float2(39.340, 644.0), float2(39.490, 646.0), float2(39.640, 648.0),
-  float2(39.790, 650.0), float2(39.890, 444.0), float2(39.990, 446.0), float2(40.090, 448.0), float2(40.190, 450.0), float2(40.290, 452.0),
-  float2(40.390, 454.0), float2(40.490, 456.0), float2(40.590, 458.0), float2(40.690, 460.0), float2(40.790, 462.0), float2(40.890, 464.0),
-  float2(40.990, 466.0), float2(41.100, 808.0), float2(41.210, 810.0), float2(41.320, 812.0), float2(41.430, 814.0), float2(41.540, 816.0),
-  float2(41.650, 818.0), float2(41.760, 820.0), float2(41.870, 822.0), float2(41.980, 824.0), float2(42.090, 826.0), float2(42.200, 828.0),
-  float2(42.310, 830.0), float2(42.420, 832.0), float2(42.530, 822.0), float2(42.640, 834.0), float2(42.750, 836.0)
+// 1 = oneshot pool (member from R.B, frames from the playhead), 0 = loop pool (rotates by seed)
+static const float POOL_ONESHOT[NPOOLS] = {
+  0.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0,
+  0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0,
+  0.0, 0.0, 0.0
 };
+// float4(firstFrame, frameCount, start_s, len_s) per member, pools' members back to back
+static const float4 MEMBER[NMEMBERS] = {
+  float4(0.0, 19.0, 0.000, 2.640), float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800), float4(64.0, 18.0, 8.920, 2.640),
+  float4(82.0, 48.0, 11.560, 5.280), float4(130.0, 16.0, 16.840, 2.400), float4(146.0, 12.0, 19.240, 1.920), float4(158.0, 24.0, 21.160, 3.120),
+  float4(182.0, 6.0, 24.280, 2.400), float4(188.0, 24.0, 26.680, 3.120), float4(212.0, 18.0, 29.800, 2.600), float4(230.0, 26.0, 32.400, 3.020),
+  float4(256.0, 30.0, 35.420, 3.000), float4(286.0, 16.0, 38.420, 3.260), float4(302.0, 21.0, 41.680, 2.920), float4(323.0, 23.0, 44.600, 2.640),
+  float4(346.0, 28.0, 47.240, 3.220), float4(374.0, 20.0, 50.460, 2.200), float4(394.0, 26.0, 52.660, 3.090), float4(420.0, 24.0, 55.750, 2.710),
+  float4(444.0, 25.0, 58.460, 3.020), float4(469.0, 24.0, 61.480, 2.640), float4(493.0, 24.0, 64.120, 2.400), float4(517.0, 21.0, 66.520, 3.330),
+  float4(538.0, 40.0, 69.850, 4.000), float4(578.0, 16.0, 73.850, 1.600), float4(594.0, 23.0, 75.450, 3.260), float4(617.0, 25.0, 78.710, 2.710),
+  float4(642.0, 23.0, 81.420, 2.880), float4(665.0, 32.0, 84.300, 3.520), float4(697.0, 9.0, 87.820, 2.720), float4(706.0, 9.0, 90.540, 2.720),
+  float4(715.0, 24.0, 93.260, 2.640), float4(739.0, 24.0, 95.900, 2.640), float4(763.0, 20.0, 98.540, 2.880), float4(783.0, 16.0, 101.420, 2.240),
+  float4(799.0, 21.0, 103.660, 2.640), float4(820.0, 18.0, 106.300, 2.540), float4(838.0, 16.0, 108.840, 2.240), float4(854.0, 12.0, 111.080, 1.200),
+  float4(444.0, 25.0, 58.460, 3.020), float4(866.0, 12.0, 112.280, 1.560), float4(878.0, 16.0, 113.840, 2.080), float4(894.0, 15.0, 115.920, 1.930),
+  float4(909.0, 18.0, 117.850, 2.380), float4(927.0, 16.0, 120.230, 2.400), float4(943.0, 14.0, 122.630, 1.960), float4(957.0, 16.0, 124.590, 2.710),
+  float4(973.0, 20.0, 127.300, 3.500), float4(993.0, 26.0, 130.800, 3.220), float4(1019.0, 16.0, 134.020, 2.080), float4(469.0, 24.0, 61.480, 2.640),
+  float4(1035.0, 16.0, 136.100, 1.760), float4(1051.0, 16.0, 137.860, 1.600), float4(1067.0, 14.0, 139.460, 1.920), float4(1081.0, 22.0, 141.380, 3.120),
+  float4(1103.0, 16.0, 144.500, 1.920), float4(1119.0, 24.0, 146.420, 2.640), float4(1143.0, 16.0, 149.060, 2.400), float4(1159.0, 8.0, 151.460, 1.200),
+  float4(1167.0, 8.0, 152.660, 1.600), float4(1175.0, 23.0, 154.260, 3.740), float4(1198.0, 23.0, 158.000, 3.990), float4(1221.0, 10.0, 161.990, 3.200),
+  float4(1231.0, 16.0, 165.190, 3.200), float4(1247.0, 21.0, 168.390, 2.970), float4(1268.0, 24.0, 171.360, 2.640), float4(538.0, 40.0, 69.850, 4.000),
+  float4(212.0, 18.0, 29.800, 2.600), float4(665.0, 32.0, 84.300, 3.520), float4(715.0, 24.0, 93.260, 2.640), float4(1175.0, 23.0, 154.260, 3.740),
+  float4(0.0, 19.0, 0.000, 2.640), float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800), float4(1292.0, 19.0, 174.000, 2.580),
+  float4(1311.0, 23.0, 176.580, 3.230), float4(1334.0, 24.0, 179.810, 2.700), float4(1358.0, 16.0, 182.510, 2.400), float4(1374.0, 18.0, 184.910, 2.060),
+  float4(1392.0, 20.0, 186.970, 2.400), float4(0.0, 19.0, 0.000, 2.640), float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800),
+  float4(1412.0, 16.0, 189.370, 3.140), float4(1428.0, 28.0, 192.510, 2.920), float4(1456.0, 16.0, 195.430, 1.760), float4(1472.0, 16.0, 197.190, 1.760),
+  float4(0.0, 19.0, 0.000, 2.640), float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800), float4(1488.0, 18.0, 198.950, 2.740),
+  float4(1506.0, 22.0, 201.690, 3.140), float4(1528.0, 16.0, 204.830, 1.440), float4(1544.0, 12.0, 206.270, 1.440), float4(1556.0, 15.0, 207.710, 2.380),
+  float4(0.0, 19.0, 0.000, 2.640), float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800), float4(1571.0, 17.0, 210.090, 2.310),
+  float4(1588.0, 16.0, 212.400, 2.310), float4(1604.0, 16.0, 214.710, 1.920), float4(1620.0, 24.0, 216.630, 2.160), float4(1644.0, 15.0, 218.790, 1.920),
+  float4(1659.0, 11.0, 220.710, 1.920), float4(1670.0, 12.0, 222.630, 1.560), float4(1682.0, 18.0, 224.190, 2.380), float4(0.0, 19.0, 0.000, 2.640),
+  float4(19.0, 26.0, 2.640, 4.480), float4(45.0, 19.0, 7.120, 1.800), float4(1700.0, 16.0, 226.570, 2.720), float4(1067.0, 14.0, 139.460, 1.920),
+  float4(1081.0, 22.0, 141.380, 3.120), float4(1103.0, 16.0, 144.500, 1.920), float4(1119.0, 24.0, 146.420, 2.640), float4(1292.0, 19.0, 174.000, 2.580),
+  float4(1311.0, 23.0, 176.580, 3.230), float4(1334.0, 24.0, 179.810, 2.700), float4(1358.0, 16.0, 182.510, 2.400), float4(1374.0, 18.0, 184.910, 2.060),
+  float4(1392.0, 20.0, 186.970, 2.400), float4(1067.0, 14.0, 139.460, 1.920), float4(1081.0, 22.0, 141.380, 3.120), float4(1103.0, 16.0, 144.500, 1.920),
+  float4(1119.0, 24.0, 146.420, 2.640), float4(1412.0, 16.0, 189.370, 3.140), float4(1428.0, 28.0, 192.510, 2.920), float4(1456.0, 16.0, 195.430, 1.760),
+  float4(1472.0, 16.0, 197.190, 1.760), float4(1067.0, 14.0, 139.460, 1.920), float4(1081.0, 22.0, 141.380, 3.120), float4(1103.0, 16.0, 144.500, 1.920),
+  float4(1119.0, 24.0, 146.420, 2.640), float4(1488.0, 18.0, 198.950, 2.740), float4(1506.0, 22.0, 201.690, 3.140), float4(1528.0, 16.0, 204.830, 1.440),
+  float4(1544.0, 12.0, 206.270, 1.440), float4(1556.0, 15.0, 207.710, 2.380), float4(1067.0, 14.0, 139.460, 1.920), float4(1081.0, 22.0, 141.380, 3.120),
+  float4(1103.0, 16.0, 144.500, 1.920), float4(1119.0, 24.0, 146.420, 2.640), float4(1571.0, 17.0, 210.090, 2.310), float4(1588.0, 16.0, 212.400, 2.310),
+  float4(1604.0, 16.0, 214.710, 1.920), float4(1620.0, 24.0, 216.630, 2.160), float4(1644.0, 15.0, 218.790, 1.920), float4(1659.0, 11.0, 220.710, 1.920),
+  float4(1670.0, 12.0, 222.630, 1.560), float4(1682.0, 18.0, 224.190, 2.380), float4(1067.0, 14.0, 139.460, 1.920), float4(1081.0, 22.0, 141.380, 3.120),
+  float4(1103.0, 16.0, 144.500, 1.920), float4(1119.0, 24.0, 146.420, 2.640), float4(1700.0, 16.0, 226.570, 2.720), float4(1143.0, 16.0, 149.060, 2.400),
+  float4(1159.0, 8.0, 151.460, 1.200), float4(1167.0, 8.0, 152.660, 1.600), float4(1175.0, 23.0, 154.260, 3.740), float4(1292.0, 19.0, 174.000, 2.580),
+  float4(1311.0, 23.0, 176.580, 3.230), float4(1334.0, 24.0, 179.810, 2.700), float4(1358.0, 16.0, 182.510, 2.400), float4(1374.0, 18.0, 184.910, 2.060),
+  float4(1392.0, 20.0, 186.970, 2.400), float4(1143.0, 16.0, 149.060, 2.400), float4(1159.0, 8.0, 151.460, 1.200), float4(1167.0, 8.0, 152.660, 1.600),
+  float4(1175.0, 23.0, 154.260, 3.740), float4(1412.0, 16.0, 189.370, 3.140), float4(1428.0, 28.0, 192.510, 2.920), float4(1456.0, 16.0, 195.430, 1.760),
+  float4(1472.0, 16.0, 197.190, 1.760), float4(1143.0, 16.0, 149.060, 2.400), float4(1159.0, 8.0, 151.460, 1.200), float4(1167.0, 8.0, 152.660, 1.600),
+  float4(1175.0, 23.0, 154.260, 3.740), float4(1488.0, 18.0, 198.950, 2.740), float4(1506.0, 22.0, 201.690, 3.140), float4(1528.0, 16.0, 204.830, 1.440),
+  float4(1544.0, 12.0, 206.270, 1.440), float4(1556.0, 15.0, 207.710, 2.380), float4(1143.0, 16.0, 149.060, 2.400), float4(1159.0, 8.0, 151.460, 1.200),
+  float4(1167.0, 8.0, 152.660, 1.600), float4(1175.0, 23.0, 154.260, 3.740), float4(1571.0, 17.0, 210.090, 2.310), float4(1588.0, 16.0, 212.400, 2.310),
+  float4(1604.0, 16.0, 214.710, 1.920), float4(1620.0, 24.0, 216.630, 2.160), float4(1644.0, 15.0, 218.790, 1.920), float4(1659.0, 11.0, 220.710, 1.920),
+  float4(1670.0, 12.0, 222.630, 1.560), float4(1682.0, 18.0, 224.190, 2.380), float4(1143.0, 16.0, 149.060, 2.400), float4(1159.0, 8.0, 151.460, 1.200),
+  float4(1167.0, 8.0, 152.660, 1.600), float4(1175.0, 23.0, 154.260, 3.740), float4(1700.0, 16.0, 226.570, 2.720)
+};
+// float2(end_s, cell * 2 + mirror), member frames back to back on one time axis
+static const float2 MFR[NMFR] = {
+  float2(0.110, 662.0), float2(0.220, 664.0), float2(0.330, 666.0), float2(0.440, 668.0), float2(0.550, 670.0), float2(0.660, 672.0),
+  float2(0.770, 674.0), float2(0.880, 676.0), float2(0.990, 678.0), float2(1.100, 680.0), float2(1.210, 682.0), float2(1.320, 684.0),
+  float2(1.540, 686.0), float2(1.650, 684.0), float2(1.870, 688.0), float2(2.090, 684.0), float2(2.200, 690.0), float2(2.420, 684.0),
+  float2(2.640, 682.0), float2(2.780, 692.0), float2(2.920, 694.0), float2(3.200, 696.0), float2(3.340, 698.0), float2(3.480, 700.0),
+  float2(3.620, 702.0), float2(3.760, 704.0), float2(3.900, 706.0), float2(4.040, 708.0), float2(4.320, 704.0), float2(4.460, 706.0),
+  float2(4.600, 708.0), float2(4.880, 704.0), float2(5.020, 692.0), float2(5.160, 694.0), float2(5.440, 696.0), float2(5.580, 698.0),
+  float2(5.720, 700.0), float2(5.860, 702.0), float2(6.000, 704.0), float2(6.140, 706.0), float2(6.280, 708.0), float2(6.560, 704.0),
+  float2(6.700, 706.0), float2(6.840, 708.0), float2(7.120, 704.0), float2(7.210, 710.0), float2(7.300, 712.0), float2(7.390, 714.0),
+  float2(7.480, 716.0), float2(7.570, 718.0), float2(7.660, 720.0), float2(7.750, 722.0), float2(7.840, 724.0), float2(7.930, 726.0),
+  float2(8.020, 728.0), float2(8.110, 730.0), float2(8.200, 732.0), float2(8.290, 734.0), float2(8.380, 732.0), float2(8.470, 730.0),
+  float2(8.560, 728.0), float2(8.650, 736.0), float2(8.740, 738.0), float2(8.920, 88.0), float2(9.030, 740.0), float2(9.140, 742.0),
+  float2(9.250, 744.0), float2(9.360, 746.0), float2(9.470, 748.0), float2(9.580, 750.0), float2(9.690, 752.0), float2(9.800, 754.0),
+  float2(9.910, 756.0), float2(10.020, 758.0), float2(10.130, 760.0), float2(10.240, 762.0), float2(10.460, 764.0), float2(10.570, 766.0),
+  float2(10.680, 768.0), float2(10.790, 770.0), float2(11.230, 772.0), float2(11.560, 774.0), float2(11.670, 294.0), float2(11.780, 296.0),
+  float2(11.890, 298.0), float2(12.000, 300.0), float2(12.110, 302.0), float2(12.220, 304.0), float2(12.330, 306.0), float2(12.440, 308.0),
+  float2(12.550, 310.0), float2(12.660, 312.0), float2(12.770, 314.0), float2(12.880, 316.0), float2(12.990, 318.0), float2(13.100, 320.0),
+  float2(13.210, 322.0), float2(13.320, 324.0), float2(13.430, 326.0), float2(13.540, 328.0), float2(13.650, 330.0), float2(13.760, 332.0),
+  float2(13.870, 334.0), float2(13.980, 336.0), float2(14.090, 338.0), float2(14.200, 340.0), float2(14.310, 294.0), float2(14.420, 296.0),
+  float2(14.530, 298.0), float2(14.640, 300.0), float2(14.750, 302.0), float2(14.860, 304.0), float2(14.970, 306.0), float2(15.080, 308.0),
+  float2(15.190, 310.0), float2(15.300, 312.0), float2(15.410, 314.0), float2(15.520, 316.0), float2(15.630, 318.0), float2(15.740, 320.0),
+  float2(15.850, 322.0), float2(15.960, 324.0), float2(16.070, 326.0), float2(16.180, 328.0), float2(16.290, 330.0), float2(16.400, 332.0),
+  float2(16.510, 334.0), float2(16.620, 336.0), float2(16.730, 338.0), float2(16.840, 340.0), float2(16.990, 524.0), float2(17.140, 526.0),
+  float2(17.290, 528.0), float2(17.440, 530.0), float2(17.590, 532.0), float2(17.740, 534.0), float2(17.890, 536.0), float2(18.040, 538.0),
+  float2(18.190, 540.0), float2(18.340, 542.0), float2(18.490, 544.0), float2(18.640, 546.0), float2(18.790, 548.0), float2(18.940, 550.0),
+  float2(19.090, 552.0), float2(19.240, 554.0), float2(19.400, 342.0), float2(19.560, 344.0), float2(19.720, 342.0), float2(19.880, 346.0),
+  float2(20.040, 342.0), float2(20.200, 344.0), float2(20.360, 342.0), float2(20.520, 346.0), float2(20.680, 342.0), float2(20.840, 348.0),
+  float2(21.000, 342.0), float2(21.160, 346.0), float2(21.290, 776.0), float2(21.420, 778.0), float2(21.550, 780.0), float2(21.680, 782.0),
+  float2(21.810, 784.0), float2(21.940, 786.0), float2(22.070, 780.0), float2(22.200, 788.0), float2(22.330, 790.0), float2(22.460, 792.0),
+  float2(22.590, 794.0), float2(22.720, 796.0), float2(22.850, 798.0), float2(22.980, 800.0), float2(23.110, 802.0), float2(23.240, 804.0),
+  float2(23.370, 806.0), float2(23.500, 808.0), float2(23.630, 802.0), float2(23.760, 810.0), float2(23.890, 812.0), float2(24.020, 814.0),
+  float2(24.150, 816.0), float2(24.280, 818.0), float2(24.880, 820.0), float2(25.180, 822.0), float2(25.480, 824.0), float2(25.780, 822.0),
+  float2(26.080, 826.0), float2(26.680, 828.0), float2(26.810, 830.0), float2(26.940, 832.0), float2(27.070, 834.0), float2(27.200, 836.0),
+  float2(27.330, 838.0), float2(27.460, 840.0), float2(27.590, 842.0), float2(27.720, 844.0), float2(27.850, 846.0), float2(27.980, 848.0),
+  float2(28.110, 850.0), float2(28.240, 852.0), float2(28.370, 854.0), float2(28.500, 856.0), float2(28.630, 858.0), float2(28.760, 860.0),
+  float2(28.890, 862.0), float2(29.020, 864.0), float2(29.150, 866.0), float2(29.280, 868.0), float2(29.410, 870.0), float2(29.540, 872.0),
+  float2(29.670, 874.0), float2(29.800, 876.0), float2(29.930, 174.0), float2(30.060, 176.0), float2(30.190, 178.0), float2(30.320, 180.0),
+  float2(30.450, 182.0), float2(30.580, 184.0), float2(30.710, 186.0), float2(30.840, 188.0), float2(30.970, 190.0), float2(31.100, 192.0),
+  float2(31.230, 194.0), float2(31.620, 196.0), float2(31.750, 198.0), float2(31.880, 200.0), float2(32.010, 198.0), float2(32.140, 200.0),
+  float2(32.270, 202.0), float2(32.400, 200.0), float2(32.520, 878.0), float2(32.640, 880.0), float2(32.760, 882.0), float2(32.880, 884.0),
+  float2(33.000, 886.0), float2(33.120, 888.0), float2(33.240, 890.0), float2(33.360, 892.0), float2(33.480, 894.0), float2(33.600, 896.0),
+  float2(33.720, 898.0), float2(33.840, 900.0), float2(33.960, 902.0), float2(34.080, 904.0), float2(34.200, 906.0), float2(34.320, 908.0),
+  float2(34.390, 910.0), float2(34.510, 912.0), float2(34.630, 914.0), float2(34.750, 916.0), float2(34.870, 918.0), float2(34.990, 920.0),
+  float2(35.110, 914.0), float2(35.230, 922.0), float2(35.350, 924.0), float2(35.420, 926.0), float2(35.520, 928.0), float2(35.620, 930.0),
+  float2(35.720, 932.0), float2(35.820, 934.0), float2(35.920, 936.0), float2(36.020, 938.0), float2(36.120, 940.0), float2(36.220, 942.0),
+  float2(36.320, 944.0), float2(36.420, 946.0), float2(36.520, 948.0), float2(36.620, 950.0), float2(36.720, 952.0), float2(36.820, 954.0),
+  float2(36.920, 956.0), float2(37.020, 958.0), float2(37.120, 960.0), float2(37.220, 962.0), float2(37.320, 964.0), float2(37.420, 966.0),
+  float2(37.520, 968.0), float2(37.620, 970.0), float2(37.720, 972.0), float2(37.820, 974.0), float2(37.920, 976.0), float2(38.020, 978.0),
+  float2(38.120, 980.0), float2(38.220, 982.0), float2(38.320, 984.0), float2(38.420, 986.0), float2(38.810, 366.0), float2(38.940, 368.0),
+  float2(39.200, 370.0), float2(39.330, 372.0), float2(39.590, 374.0), float2(39.720, 376.0), float2(39.980, 378.0), float2(40.110, 380.0),
+  float2(40.370, 382.0), float2(40.440, 384.0), float2(40.570, 386.0), float2(40.830, 388.0), float2(41.090, 390.0), float2(41.350, 388.0),
+  float2(41.610, 390.0), float2(41.680, 392.0), float2(41.790, 988.0), float2(41.900, 990.0), float2(42.010, 992.0), float2(42.120, 994.0),
+  float2(42.230, 996.0), float2(42.340, 998.0), float2(42.450, 1000.0), float2(42.560, 1002.0), float2(42.670, 1004.0), float2(42.780, 1006.0),
+  float2(42.890, 1008.0), float2(43.000, 1010.0), float2(43.250, 1012.0), float2(43.470, 1014.0), float2(43.580, 1012.0), float2(43.650, 1016.0),
+  float2(43.980, 1018.0), float2(44.090, 1020.0), float2(44.310, 1018.0), float2(44.380, 1022.0), float2(44.600, 1024.0), float2(44.710, 1026.0),
+  float2(44.820, 1028.0), float2(44.930, 1030.0), float2(45.040, 1032.0), float2(45.150, 1034.0), float2(45.260, 1036.0), float2(45.370, 1038.0),
+  float2(45.480, 1040.0), float2(45.590, 1042.0), float2(45.700, 1044.0), float2(45.810, 1046.0), float2(45.920, 1048.0), float2(46.030, 1050.0),
+  float2(46.140, 1052.0), float2(46.250, 1054.0), float2(46.360, 1056.0), float2(46.470, 1058.0), float2(46.580, 1060.0), float2(46.690, 1062.0),
+  float2(46.800, 1064.0), float2(46.910, 1066.0), float2(47.020, 1068.0), float2(47.240, 1070.0), float2(47.460, 1072.0), float2(47.680, 1074.0),
+  float2(47.790, 1076.0), float2(47.900, 1078.0), float2(48.010, 1080.0), float2(48.120, 1082.0), float2(48.230, 1084.0), float2(48.340, 1086.0),
+  float2(48.450, 1088.0), float2(48.560, 1090.0), float2(48.670, 1092.0), float2(48.780, 1094.0), float2(48.850, 1096.0), float2(48.960, 1098.0),
+  float2(49.070, 1100.0), float2(49.180, 1102.0), float2(49.290, 1104.0), float2(49.400, 1102.0), float2(49.510, 1104.0), float2(49.620, 1102.0),
+  float2(49.730, 1104.0), float2(49.840, 1102.0), float2(49.950, 1104.0), float2(50.060, 1102.0), float2(50.170, 1104.0), float2(50.280, 1102.0),
+  float2(50.390, 1104.0), float2(50.460, 1106.0), float2(50.570, 1108.0), float2(50.680, 1110.0), float2(50.790, 1108.0), float2(50.900, 1112.0),
+  float2(51.010, 1114.0), float2(51.120, 1116.0), float2(51.230, 1118.0), float2(51.340, 1120.0), float2(51.450, 1122.0), float2(51.560, 1124.0),
+  float2(51.670, 1126.0), float2(51.780, 1128.0), float2(51.890, 1130.0), float2(52.000, 1132.0), float2(52.110, 1130.0), float2(52.220, 1132.0),
+  float2(52.330, 1134.0), float2(52.440, 1136.0), float2(52.550, 1138.0), float2(52.660, 1140.0), float2(52.780, 394.0), float2(52.900, 396.0),
+  float2(53.020, 398.0), float2(53.140, 400.0), float2(53.260, 398.0), float2(53.380, 402.0), float2(53.500, 404.0), float2(53.620, 406.0),
+  float2(53.740, 408.0), float2(53.810, 410.0), float2(53.930, 412.0), float2(54.000, 414.0), float2(54.120, 416.0), float2(54.240, 418.0),
+  float2(54.480, 420.0), float2(54.600, 422.0), float2(54.720, 424.0), float2(54.840, 426.0), float2(54.960, 428.0), float2(55.080, 430.0),
+  float2(55.200, 432.0), float2(55.320, 434.0), float2(55.440, 436.0), float2(55.560, 438.0), float2(55.680, 440.0), float2(55.750, 442.0),
+  float2(55.860, 1142.0), float2(55.970, 1144.0), float2(56.080, 1146.0), float2(56.190, 1148.0), float2(56.300, 1150.0), float2(56.410, 1152.0),
+  float2(56.520, 1154.0), float2(56.630, 1156.0), float2(56.740, 1158.0), float2(56.850, 1160.0), float2(56.960, 1162.0), float2(57.070, 1164.0),
+  float2(57.180, 1166.0), float2(57.290, 1168.0), float2(57.400, 1170.0), float2(57.510, 1172.0), float2(57.620, 1174.0), float2(57.730, 1176.0),
+  float2(57.840, 1178.0), float2(57.950, 1180.0), float2(58.170, 1182.0), float2(58.280, 1184.0), float2(58.390, 1186.0), float2(58.460, 1188.0),
+  float2(58.580, 1190.0), float2(58.700, 1192.0), float2(58.820, 1194.0), float2(58.940, 1196.0), float2(59.060, 1198.0), float2(59.180, 1200.0),
+  float2(59.300, 1198.0), float2(59.420, 1200.0), float2(59.540, 1202.0), float2(59.660, 1204.0), float2(59.780, 1206.0), float2(59.850, 1208.0),
+  float2(59.970, 1210.0), float2(60.090, 1212.0), float2(60.210, 1214.0), float2(60.330, 1216.0), float2(60.450, 1218.0), float2(60.570, 1212.0),
+  float2(60.690, 1214.0), float2(60.810, 1216.0), float2(60.930, 1218.0), float2(61.050, 1212.0), float2(61.170, 1214.0), float2(61.410, 1220.0),
+  float2(61.480, 1222.0), float2(61.590, 1224.0), float2(61.700, 1226.0), float2(61.810, 1228.0), float2(61.920, 1230.0), float2(62.030, 1224.0),
+  float2(62.140, 1226.0), float2(62.250, 1228.0), float2(62.360, 1230.0), float2(62.470, 1224.0), float2(62.580, 1226.0), float2(62.690, 1228.0),
+  float2(62.800, 1230.0), float2(62.910, 1232.0), float2(63.020, 1234.0), float2(63.130, 1236.0), float2(63.240, 1238.0), float2(63.350, 1240.0),
+  float2(63.460, 1242.0), float2(63.570, 1244.0), float2(63.680, 1246.0), float2(63.790, 1248.0), float2(63.900, 1250.0), float2(64.010, 1252.0),
+  float2(64.120, 1254.0), float2(64.220, 1256.0), float2(64.320, 1258.0), float2(64.420, 1260.0), float2(64.520, 1262.0), float2(64.620, 1264.0),
+  float2(64.720, 1266.0), float2(64.820, 1268.0), float2(64.920, 1270.0), float2(65.020, 1272.0), float2(65.120, 1274.0), float2(65.220, 1276.0),
+  float2(65.320, 1278.0), float2(65.420, 1280.0), float2(65.520, 1282.0), float2(65.620, 1284.0), float2(65.720, 1286.0), float2(65.820, 1288.0),
+  float2(65.920, 1290.0), float2(66.020, 1292.0), float2(66.120, 1294.0), float2(66.220, 1296.0), float2(66.320, 1298.0), float2(66.420, 1300.0),
+  float2(66.520, 1302.0), float2(66.650, 1304.0), float2(66.780, 1306.0), float2(66.910, 1304.0), float2(67.040, 1306.0), float2(67.110, 1308.0),
+  float2(67.240, 1310.0), float2(67.370, 1312.0), float2(67.440, 1314.0), float2(67.570, 1316.0), float2(67.830, 1318.0), float2(67.960, 1320.0),
+  float2(68.090, 1322.0), float2(68.220, 1324.0), float2(68.350, 1326.0), float2(68.480, 1328.0), float2(68.550, 1330.0), float2(68.810, 1332.0),
+  float2(69.070, 1334.0), float2(69.330, 1332.0), float2(69.590, 1334.0), float2(69.850, 1332.0), float2(69.950, 350.0), float2(70.050, 352.0),
+  float2(70.150, 354.0), float2(70.250, 356.0), float2(70.350, 358.0), float2(70.450, 360.0), float2(70.550, 362.0), float2(70.650, 364.0),
+  float2(70.750, 350.0), float2(70.850, 352.0), float2(70.950, 354.0), float2(71.050, 356.0), float2(71.150, 358.0), float2(71.250, 360.0),
+  float2(71.350, 362.0), float2(71.450, 364.0), float2(71.550, 350.0), float2(71.650, 352.0), float2(71.750, 354.0), float2(71.850, 356.0),
+  float2(71.950, 358.0), float2(72.050, 360.0), float2(72.150, 362.0), float2(72.250, 364.0), float2(72.350, 350.0), float2(72.450, 352.0),
+  float2(72.550, 354.0), float2(72.650, 356.0), float2(72.750, 358.0), float2(72.850, 360.0), float2(72.950, 362.0), float2(73.050, 364.0),
+  float2(73.150, 350.0), float2(73.250, 352.0), float2(73.350, 354.0), float2(73.450, 356.0), float2(73.550, 358.0), float2(73.650, 360.0),
+  float2(73.750, 362.0), float2(73.850, 364.0), float2(73.950, 1336.0), float2(74.050, 1338.0), float2(74.150, 1340.0), float2(74.250, 1342.0),
+  float2(74.350, 1344.0), float2(74.450, 1346.0), float2(74.550, 1336.0), float2(74.650, 1338.0), float2(74.750, 1348.0), float2(74.850, 1350.0),
+  float2(74.950, 1352.0), float2(75.050, 1354.0), float2(75.150, 1356.0), float2(75.250, 1358.0), float2(75.350, 1360.0), float2(75.450, 1362.0),
+  float2(75.710, 1364.0), float2(75.840, 1366.0), float2(75.970, 1368.0), float2(76.100, 1370.0), float2(76.230, 1372.0), float2(76.360, 1374.0),
+  float2(76.490, 1376.0), float2(76.620, 1378.0), float2(76.750, 1380.0), float2(76.880, 1382.0), float2(77.010, 1384.0), float2(77.140, 1386.0),
+  float2(77.270, 1388.0), float2(77.400, 1390.0), float2(77.530, 1392.0), float2(77.660, 1394.0), float2(77.790, 1396.0), float2(77.920, 1398.0),
+  float2(78.050, 1400.0), float2(78.120, 1402.0), float2(78.380, 1404.0), float2(78.450, 1406.0), float2(78.710, 1408.0), float2(78.820, 1410.0),
+  float2(78.930, 1412.0), float2(79.040, 1414.0), float2(79.150, 1416.0), float2(79.260, 1418.0), float2(79.370, 1420.0), float2(79.480, 1422.0),
+  float2(79.590, 1424.0), float2(79.700, 1426.0), float2(79.810, 1428.0), float2(79.920, 1430.0), float2(80.030, 1432.0), float2(80.140, 1434.0),
+  float2(80.250, 1436.0), float2(80.360, 1438.0), float2(80.470, 1436.0), float2(80.580, 1438.0), float2(80.690, 1436.0), float2(80.760, 1440.0),
+  float2(80.870, 1442.0), float2(80.980, 1444.0), float2(81.090, 1446.0), float2(81.200, 1448.0), float2(81.310, 1450.0), float2(81.420, 1452.0),
+  float2(81.540, 1454.0), float2(81.780, 1456.0), float2(81.900, 1454.0), float2(82.020, 1458.0), float2(82.140, 1460.0), float2(82.260, 1462.0),
+  float2(82.380, 1464.0), float2(82.500, 1466.0), float2(82.620, 1468.0), float2(82.740, 1470.0), float2(82.860, 1472.0), float2(82.980, 1474.0),
+  float2(83.100, 1476.0), float2(83.220, 1478.0), float2(83.340, 1480.0), float2(83.460, 1474.0), float2(83.580, 1476.0), float2(83.700, 1482.0),
+  float2(83.820, 1484.0), float2(83.940, 1486.0), float2(84.060, 1488.0), float2(84.180, 1490.0), float2(84.300, 1492.0), float2(84.410, 1494.0),
+  float2(84.520, 1496.0), float2(84.630, 1498.0), float2(84.740, 1500.0), float2(84.850, 1502.0), float2(84.960, 1504.0), float2(85.070, 1506.0),
+  float2(85.180, 1508.0), float2(85.290, 1510.0), float2(85.400, 1512.0), float2(85.510, 1514.0), float2(85.620, 1516.0), float2(85.730, 1518.0),
+  float2(85.840, 1520.0), float2(85.950, 1522.0), float2(86.060, 1524.0), float2(86.170, 1526.0), float2(86.280, 1528.0), float2(86.390, 1530.0),
+  float2(86.500, 1532.0), float2(86.610, 1534.0), float2(86.720, 1536.0), float2(86.830, 1538.0), float2(86.940, 1540.0), float2(87.050, 1542.0),
+  float2(87.160, 1544.0), float2(87.270, 1546.0), float2(87.380, 1548.0), float2(87.490, 1550.0), float2(87.600, 1552.0), float2(87.710, 1554.0),
+  float2(87.820, 1556.0), float2(88.160, 1558.0), float2(88.500, 1560.0), float2(88.840, 1562.0), float2(89.180, 1564.0), float2(89.520, 1562.0),
+  float2(89.860, 1566.0), float2(90.030, 1558.0), float2(90.200, 1568.0), float2(90.540, 1560.0), float2(90.880, 1570.0), float2(91.220, 1572.0),
+  float2(91.560, 1574.0), float2(91.900, 1576.0), float2(92.240, 1574.0), float2(92.580, 1578.0), float2(92.750, 1570.0), float2(92.920, 1580.0),
+  float2(93.260, 1572.0), float2(93.370, 1582.0), float2(93.480, 1584.0), float2(93.590, 1586.0), float2(93.700, 1588.0), float2(93.810, 1590.0),
+  float2(93.920, 1592.0), float2(94.030, 1594.0), float2(94.140, 1596.0), float2(94.250, 1598.0), float2(94.360, 1600.0), float2(94.470, 1602.0),
+  float2(94.580, 1604.0), float2(94.690, 1606.0), float2(94.800, 1604.0), float2(94.910, 1602.0), float2(95.020, 1600.0), float2(95.130, 1598.0),
+  float2(95.240, 1596.0), float2(95.350, 1594.0), float2(95.460, 1608.0), float2(95.570, 1590.0), float2(95.680, 1610.0), float2(95.790, 1586.0),
+  float2(95.900, 1612.0), float2(96.010, 1614.0), float2(96.120, 1616.0), float2(96.230, 1618.0), float2(96.340, 1620.0), float2(96.450, 1622.0),
+  float2(96.560, 1624.0), float2(96.670, 1626.0), float2(96.780, 1628.0), float2(96.890, 1630.0), float2(97.000, 1632.0), float2(97.110, 1634.0),
+  float2(97.220, 1636.0), float2(97.330, 1638.0), float2(97.440, 1640.0), float2(97.550, 1642.0), float2(97.660, 1644.0), float2(97.770, 1646.0),
+  float2(97.880, 1648.0), float2(97.990, 1650.0), float2(98.100, 1652.0), float2(98.210, 1654.0), float2(98.320, 1656.0), float2(98.430, 1658.0),
+  float2(98.540, 1660.0), float2(98.660, 1662.0), float2(98.780, 1664.0), float2(98.900, 1666.0), float2(99.020, 1668.0), float2(99.140, 1670.0),
+  float2(99.260, 1672.0), float2(99.380, 1674.0), float2(99.500, 1676.0), float2(99.620, 1678.0), float2(99.740, 1680.0), float2(100.340, 1682.0),
+  float2(100.460, 1684.0), float2(100.580, 1686.0), float2(100.700, 1688.0), float2(100.820, 1690.0), float2(100.940, 1692.0), float2(101.060, 1694.0),
+  float2(101.180, 1696.0), float2(101.300, 1698.0), float2(101.420, 1700.0), float2(101.560, 1702.0), float2(101.700, 1704.0), float2(101.840, 1706.0),
+  float2(101.980, 1708.0), float2(102.120, 1710.0), float2(102.260, 1712.0), float2(102.400, 1714.0), float2(102.540, 1716.0), float2(102.680, 1718.0),
+  float2(102.820, 1720.0), float2(102.960, 1722.0), float2(103.100, 1724.0), float2(103.240, 1726.0), float2(103.380, 1728.0), float2(103.520, 1730.0),
+  float2(103.660, 1732.0), float2(103.880, 1734.0), float2(103.990, 1736.0), float2(104.100, 1738.0), float2(104.210, 1740.0), float2(104.320, 1742.0),
+  float2(104.430, 1744.0), float2(104.540, 1746.0), float2(104.650, 1748.0), float2(104.760, 1750.0), float2(104.870, 1752.0), float2(104.980, 1754.0),
+  float2(105.200, 1756.0), float2(105.310, 1758.0), float2(105.420, 1760.0), float2(105.530, 1762.0), float2(105.640, 1764.0), float2(105.750, 1766.0),
+  float2(105.860, 1768.0), float2(105.970, 1770.0), float2(106.080, 1772.0), float2(106.300, 1774.0), float2(106.420, 1776.0), float2(106.540, 1778.0),
+  float2(106.660, 1776.0), float2(106.780, 1778.0), float2(106.900, 1780.0), float2(107.020, 1782.0), float2(107.140, 1784.0), float2(107.260, 1786.0),
+  float2(107.380, 1788.0), float2(107.450, 1790.0), float2(107.570, 1792.0), float2(107.690, 1794.0), float2(107.810, 1796.0), float2(107.930, 1798.0),
+  float2(108.050, 1800.0), float2(108.120, 1802.0), float2(108.240, 1804.0), float2(108.840, 1784.0), float2(108.980, 1806.0), float2(109.120, 1808.0),
+  float2(109.260, 1810.0), float2(109.400, 1812.0), float2(109.540, 1814.0), float2(109.680, 1816.0), float2(109.820, 1818.0), float2(109.960, 1820.0),
+  float2(110.100, 1822.0), float2(110.240, 1824.0), float2(110.380, 1826.0), float2(110.520, 1828.0), float2(110.660, 1830.0), float2(110.800, 1832.0),
+  float2(110.940, 1830.0), float2(111.080, 1832.0), float2(111.180, 444.0), float2(111.280, 446.0), float2(111.380, 448.0), float2(111.480, 450.0),
+  float2(111.580, 452.0), float2(111.680, 454.0), float2(111.780, 456.0), float2(111.880, 458.0), float2(111.980, 460.0), float2(112.080, 462.0),
+  float2(112.180, 464.0), float2(112.280, 466.0), float2(112.410, 1834.0), float2(112.540, 1836.0), float2(112.670, 1838.0), float2(112.800, 1840.0),
+  float2(112.930, 1842.0), float2(113.060, 1844.0), float2(113.190, 1846.0), float2(113.320, 1848.0), float2(113.450, 1850.0), float2(113.580, 1852.0),
+  float2(113.710, 1854.0), float2(113.840, 1856.0), float2(113.970, 1858.0), float2(114.100, 1860.0), float2(114.230, 1862.0), float2(114.360, 1864.0),
+  float2(114.490, 1866.0), float2(114.620, 1868.0), float2(114.750, 1870.0), float2(114.880, 1872.0), float2(115.010, 1874.0), float2(115.140, 1876.0),
+  float2(115.270, 1878.0), float2(115.400, 1880.0), float2(115.530, 1882.0), float2(115.660, 1884.0), float2(115.790, 1886.0), float2(115.920, 1888.0),
+  float2(116.190, 88.0), float2(116.280, 48.0), float2(116.370, 88.0), float2(116.440, 254.0), float2(116.620, 256.0), float2(116.970, 258.0),
+  float2(117.060, 260.0), float2(117.150, 262.0), float2(117.220, 264.0), float2(117.420, 266.0), float2(117.490, 268.0), float2(117.580, 270.0),
+  float2(117.670, 272.0), float2(117.760, 274.0), float2(117.850, 276.0), float2(117.990, 592.0), float2(118.130, 594.0), float2(118.270, 592.0),
+  float2(118.410, 594.0), float2(118.550, 596.0), float2(118.690, 598.0), float2(118.830, 600.0), float2(118.970, 602.0), float2(119.110, 604.0),
+  float2(119.180, 606.0), float2(119.320, 608.0), float2(119.460, 610.0), float2(119.600, 612.0), float2(119.740, 614.0), float2(119.880, 608.0),
+  float2(120.020, 616.0), float2(120.160, 612.0), float2(120.230, 618.0), float2(120.380, 620.0), float2(120.530, 622.0), float2(120.680, 624.0),
+  float2(120.830, 626.0), float2(120.980, 628.0), float2(121.130, 630.0), float2(121.280, 632.0), float2(121.430, 634.0), float2(121.580, 636.0),
+  float2(121.730, 638.0), float2(121.880, 640.0), float2(122.030, 642.0), float2(122.180, 644.0), float2(122.330, 646.0), float2(122.480, 648.0),
+  float2(122.630, 650.0), float2(122.770, 48.0), float2(122.910, 1890.0), float2(123.050, 1892.0), float2(123.190, 1894.0), float2(123.330, 1896.0),
+  float2(123.470, 1898.0), float2(123.610, 1900.0), float2(123.750, 1902.0), float2(123.890, 1904.0), float2(124.030, 1906.0), float2(124.170, 1908.0),
+  float2(124.310, 1910.0), float2(124.450, 1912.0), float2(124.590, 1890.0), float2(124.700, 1914.0), float2(124.810, 1916.0), float2(124.920, 1918.0),
+  float2(125.030, 1920.0), float2(125.140, 1922.0), float2(125.250, 1924.0), float2(125.360, 1926.0), float2(125.470, 1928.0), float2(125.580, 1930.0),
+  float2(125.650, 1932.0), float2(126.090, 1934.0), float2(126.640, 1936.0), float2(126.970, 1938.0), float2(127.080, 1940.0), float2(127.190, 1942.0),
+  float2(127.300, 1944.0), float2(127.440, 1946.0), float2(127.580, 1948.0), float2(127.860, 1950.0), float2(128.140, 1952.0), float2(128.280, 1954.0),
+  float2(128.420, 1956.0), float2(128.490, 1958.0), float2(129.050, 1960.0), float2(129.120, 1962.0), float2(129.400, 1964.0), float2(129.540, 1966.0),
+  float2(129.680, 1968.0), float2(129.820, 1970.0), float2(129.960, 1972.0), float2(130.100, 1974.0), float2(130.240, 1976.0), float2(130.380, 1974.0),
+  float2(130.520, 1976.0), float2(130.660, 1974.0), float2(130.800, 1976.0), float2(131.020, 1978.0), float2(131.240, 1980.0), float2(131.460, 1982.0),
+  float2(131.680, 1984.0), float2(131.790, 1986.0), float2(131.900, 1988.0), float2(132.010, 1990.0), float2(132.120, 1992.0), float2(132.230, 1990.0),
+  float2(132.340, 1994.0), float2(132.450, 1996.0), float2(132.560, 1998.0), float2(132.670, 2000.0), float2(132.780, 2002.0), float2(132.890, 2004.0),
+  float2(133.000, 2006.0), float2(133.110, 2008.0), float2(133.220, 2010.0), float2(133.290, 2012.0), float2(133.400, 2014.0), float2(133.510, 2016.0),
+  float2(133.620, 2018.0), float2(133.730, 2020.0), float2(133.840, 2022.0), float2(133.950, 2024.0), float2(134.020, 2026.0), float2(134.150, 2028.0),
+  float2(134.280, 2030.0), float2(134.410, 2032.0), float2(134.540, 2034.0), float2(134.670, 2036.0), float2(134.800, 2038.0), float2(134.930, 2040.0),
+  float2(135.060, 2042.0), float2(135.190, 2044.0), float2(135.320, 2046.0), float2(135.450, 2048.0), float2(135.580, 2050.0), float2(135.710, 2052.0),
+  float2(135.840, 2054.0), float2(135.970, 2056.0), float2(136.100, 2058.0), float2(136.210, 2060.0), float2(136.320, 2062.0), float2(136.430, 2064.0),
+  float2(136.540, 2066.0), float2(136.650, 2068.0), float2(136.760, 2070.0), float2(136.870, 2072.0), float2(136.980, 2074.0), float2(137.090, 2076.0),
+  float2(137.200, 2078.0), float2(137.310, 2080.0), float2(137.420, 2082.0), float2(137.530, 2084.0), float2(137.640, 2074.0), float2(137.750, 2086.0),
+  float2(137.860, 2088.0), float2(137.960, 2090.0), float2(138.060, 2092.0), float2(138.160, 2094.0), float2(138.260, 2096.0), float2(138.360, 2098.0),
+  float2(138.460, 2100.0), float2(138.560, 2102.0), float2(138.660, 2092.0), float2(138.760, 2104.0), float2(138.860, 2106.0), float2(138.960, 2108.0),
+  float2(139.060, 2110.0), float2(139.160, 2112.0), float2(139.260, 2114.0), float2(139.360, 2116.0), float2(139.460, 2118.0), float2(139.580, 2120.0),
+  float2(139.700, 2122.0), float2(139.820, 2124.0), float2(139.940, 2126.0), float2(140.060, 2128.0), float2(140.180, 2130.0), float2(140.300, 2132.0),
+  float2(140.420, 2134.0), float2(140.540, 2136.0), float2(140.900, 2138.0), float2(141.020, 2140.0), float2(141.140, 2142.0), float2(141.260, 2144.0),
+  float2(141.380, 2146.0), float2(141.510, 88.0), float2(141.640, 48.0), float2(141.770, 88.0), float2(141.900, 204.0), float2(142.160, 206.0),
+  float2(142.290, 208.0), float2(142.420, 210.0), float2(142.550, 208.0), float2(142.680, 212.0), float2(142.810, 214.0), float2(142.940, 204.0),
+  float2(143.070, 88.0), float2(143.200, 48.0), float2(143.330, 88.0), float2(143.460, 204.0), float2(143.720, 206.0), float2(143.850, 208.0),
+  float2(143.980, 210.0), float2(144.110, 208.0), float2(144.240, 212.0), float2(144.370, 214.0), float2(144.500, 204.0), float2(144.620, 2148.0),
+  float2(144.740, 2150.0), float2(144.860, 2152.0), float2(144.980, 2154.0), float2(145.100, 2156.0), float2(145.220, 2158.0), float2(145.340, 2160.0),
+  float2(145.460, 2162.0), float2(145.580, 2164.0), float2(145.700, 2166.0), float2(145.820, 2168.0), float2(145.940, 2170.0), float2(146.060, 2172.0),
+  float2(146.180, 2174.0), float2(146.300, 2176.0), float2(146.420, 2178.0), float2(146.530, 2180.0), float2(146.640, 2182.0), float2(146.750, 2184.0),
+  float2(146.860, 2186.0), float2(146.970, 2188.0), float2(147.080, 2190.0), float2(147.190, 2192.0), float2(147.300, 2194.0), float2(147.410, 2196.0),
+  float2(147.520, 2198.0), float2(147.630, 2200.0), float2(147.740, 2202.0), float2(147.850, 2204.0), float2(147.960, 2206.0), float2(148.070, 2208.0),
+  float2(148.180, 2210.0), float2(148.290, 2212.0), float2(148.400, 2214.0), float2(148.510, 2216.0), float2(148.620, 2218.0), float2(148.730, 2220.0),
+  float2(148.840, 2222.0), float2(148.950, 2224.0), float2(149.060, 2226.0), float2(149.210, 2228.0), float2(149.360, 2230.0), float2(149.510, 2232.0),
+  float2(149.660, 2234.0), float2(149.810, 2236.0), float2(149.960, 2238.0), float2(150.110, 2240.0), float2(150.260, 2242.0), float2(150.410, 2244.0),
+  float2(150.560, 2246.0), float2(150.710, 2248.0), float2(150.860, 2250.0), float2(151.010, 2252.0), float2(151.160, 2254.0), float2(151.310, 2256.0),
+  float2(151.460, 2258.0), float2(151.610, 278.0), float2(151.760, 280.0), float2(151.910, 282.0), float2(152.060, 284.0), float2(152.210, 286.0),
+  float2(152.360, 288.0), float2(152.510, 290.0), float2(152.660, 292.0), float2(152.860, 142.0), float2(153.060, 144.0), float2(153.260, 146.0),
+  float2(153.460, 148.0), float2(153.660, 150.0), float2(153.860, 152.0), float2(154.060, 154.0), float2(154.260, 156.0), float2(154.410, 556.0),
+  float2(154.560, 558.0), float2(154.860, 560.0), float2(155.160, 562.0), float2(155.310, 564.0), float2(155.460, 560.0), float2(155.610, 566.0),
+  float2(155.760, 568.0), float2(155.910, 570.0), float2(156.060, 572.0), float2(156.210, 574.0), float2(156.360, 576.0), float2(156.430, 578.0),
+  float2(156.580, 580.0), float2(156.730, 582.0), float2(156.880, 584.0), float2(157.030, 582.0), float2(157.330, 580.0), float2(157.400, 586.0),
+  float2(157.550, 588.0), float2(157.700, 590.0), float2(157.850, 588.0), float2(158.000, 590.0), float2(158.420, 48.0), float2(158.560, 50.0),
+  float2(158.700, 52.0), float2(158.840, 54.0), float2(158.980, 56.0), float2(159.120, 58.0), float2(159.400, 60.0), float2(159.470, 62.0),
+  float2(159.750, 48.0), float2(159.890, 64.0), float2(160.030, 66.0), float2(160.170, 68.0), float2(160.310, 70.0), float2(160.450, 72.0),
+  float2(160.590, 74.0), float2(160.730, 76.0), float2(160.870, 78.0), float2(161.010, 80.0), float2(161.150, 82.0), float2(161.220, 84.0),
+  float2(161.570, 86.0), float2(161.850, 88.0), float2(161.990, 48.0), float2(163.190, 494.0), float2(163.590, 496.0), float2(163.790, 498.0),
+  float2(163.990, 500.0), float2(164.190, 502.0), float2(164.390, 504.0), float2(164.590, 506.0), float2(164.790, 508.0), float2(164.990, 510.0),
+  float2(165.190, 512.0), float2(165.390, 16.0), float2(165.590, 18.0), float2(165.790, 20.0), float2(165.990, 22.0), float2(166.190, 24.0),
+  float2(166.390, 26.0), float2(166.590, 28.0), float2(166.790, 30.0), float2(166.990, 32.0), float2(167.190, 34.0), float2(167.390, 36.0),
+  float2(167.590, 38.0), float2(167.790, 40.0), float2(167.990, 42.0), float2(168.190, 44.0), float2(168.390, 46.0), float2(168.500, 2260.0),
+  float2(168.610, 2262.0), float2(168.720, 2264.0), float2(168.830, 2266.0), float2(168.940, 2268.0), float2(169.010, 2270.0), float2(169.120, 2272.0),
+  float2(169.230, 2274.0), float2(169.340, 2276.0), float2(169.450, 2274.0), float2(169.560, 2278.0), float2(169.670, 2280.0), float2(169.870, 2282.0),
+  float2(169.940, 2284.0), float2(170.340, 2286.0), float2(170.410, 2288.0), float2(170.660, 2290.0), float2(170.810, 2292.0), float2(170.920, 2294.0),
+  float2(171.030, 2296.0), float2(171.360, 2298.0), float2(171.470, 158.0), float2(171.580, 160.0), float2(171.690, 162.0), float2(171.800, 164.0),
+  float2(171.910, 166.0), float2(172.020, 168.0), float2(172.130, 170.0), float2(172.240, 172.0), float2(172.350, 158.0), float2(172.460, 160.0),
+  float2(172.570, 162.0), float2(172.680, 164.0), float2(172.790, 166.0), float2(172.900, 168.0), float2(173.010, 170.0), float2(173.120, 172.0),
+  float2(173.230, 158.0), float2(173.340, 160.0), float2(173.450, 162.0), float2(173.560, 164.0), float2(173.670, 166.0), float2(173.780, 168.0),
+  float2(173.890, 170.0), float2(174.000, 172.0), float2(174.130, 2300.0), float2(174.260, 2302.0), float2(174.390, 2304.0), float2(174.590, 2306.0),
+  float2(174.660, 2308.0), float2(174.790, 2310.0), float2(175.090, 2312.0), float2(175.220, 2314.0), float2(175.400, 2316.0), float2(175.470, 2318.0),
+  float2(175.600, 2320.0), float2(175.730, 2322.0), float2(175.860, 2324.0), float2(175.990, 2326.0), float2(176.120, 2328.0), float2(176.250, 2330.0),
+  float2(176.320, 2332.0), float2(176.450, 2334.0), float2(176.580, 2300.0), float2(176.720, 2336.0), float2(176.860, 2338.0), float2(177.000, 2340.0),
+  float2(177.140, 2342.0), float2(177.280, 2344.0), float2(177.420, 2346.0), float2(177.490, 2348.0), float2(177.630, 2350.0), float2(177.880, 2352.0),
+  float2(178.020, 2354.0), float2(178.090, 2356.0), float2(178.230, 2358.0), float2(178.370, 2360.0), float2(178.620, 2362.0), float2(178.760, 2364.0),
+  float2(178.900, 2366.0), float2(179.040, 2368.0), float2(179.180, 2370.0), float2(179.250, 2372.0), float2(179.390, 2374.0), float2(179.530, 2376.0),
+  float2(179.670, 2378.0), float2(179.810, 2380.0), float2(179.910, 2382.0), float2(180.010, 2384.0), float2(180.110, 2386.0), float2(180.210, 2388.0),
+  float2(180.310, 2390.0), float2(180.410, 2392.0), float2(180.510, 2394.0), float2(180.610, 2396.0), float2(180.710, 2398.0), float2(180.810, 2400.0),
+  float2(180.910, 2402.0), float2(181.010, 2404.0), float2(181.210, 2406.0), float2(181.410, 2408.0), float2(181.610, 2410.0), float2(181.710, 2412.0),
+  float2(181.810, 2414.0), float2(181.910, 2416.0), float2(182.010, 2418.0), float2(182.110, 2420.0), float2(182.210, 2422.0), float2(182.310, 2424.0),
+  float2(182.410, 2426.0), float2(182.510, 2428.0), float2(182.660, 2430.0), float2(182.810, 2432.0), float2(182.960, 2434.0), float2(183.110, 2436.0),
+  float2(183.260, 2438.0), float2(183.410, 2440.0), float2(183.560, 2442.0), float2(183.710, 2444.0), float2(183.860, 2446.0), float2(184.010, 2448.0),
+  float2(184.160, 2450.0), float2(184.310, 2452.0), float2(184.460, 2454.0), float2(184.610, 2446.0), float2(184.760, 2456.0), float2(184.910, 2458.0),
+  float2(185.030, 2460.0), float2(185.150, 2462.0), float2(185.270, 2464.0), float2(185.390, 2466.0), float2(185.510, 2468.0), float2(185.580, 2470.0),
+  float2(185.700, 2472.0), float2(185.820, 2474.0), float2(185.940, 2476.0), float2(186.060, 2478.0), float2(186.180, 2480.0), float2(186.300, 2482.0),
+  float2(186.420, 2484.0), float2(186.490, 2486.0), float2(186.610, 2488.0), float2(186.730, 2490.0), float2(186.850, 2492.0), float2(186.970, 2494.0),
+  float2(187.090, 2496.0), float2(187.210, 2498.0), float2(187.330, 2500.0), float2(187.450, 2502.0), float2(187.570, 2504.0), float2(187.690, 2506.0),
+  float2(187.810, 2508.0), float2(187.930, 2510.0), float2(188.050, 2512.0), float2(188.170, 2514.0), float2(188.290, 2516.0), float2(188.410, 2518.0),
+  float2(188.530, 2520.0), float2(188.650, 2522.0), float2(188.770, 2524.0), float2(188.890, 2526.0), float2(189.010, 2528.0), float2(189.130, 2530.0),
+  float2(189.250, 2532.0), float2(189.370, 2534.0), float2(189.520, 2536.0), float2(189.970, 2538.0), float2(190.120, 2540.0), float2(190.570, 2542.0),
+  float2(190.720, 2544.0), float2(191.170, 2546.0), float2(191.240, 2548.0), float2(191.390, 2550.0), float2(191.540, 2552.0), float2(191.690, 2554.0),
+  float2(191.840, 2556.0), float2(191.990, 2558.0), float2(192.140, 2560.0), float2(192.290, 2562.0), float2(192.440, 2564.0), float2(192.510, 2566.0),
+  float2(192.620, 2568.0), float2(192.730, 2570.0), float2(192.840, 2572.0), float2(192.950, 2574.0), float2(193.060, 2576.0), float2(193.170, 2578.0),
+  float2(193.280, 2580.0), float2(193.390, 2582.0), float2(193.500, 2584.0), float2(193.610, 2586.0), float2(193.720, 2588.0), float2(193.790, 2590.0),
+  float2(193.860, 2592.0), float2(193.970, 2594.0), float2(194.080, 2596.0), float2(194.190, 2598.0), float2(194.300, 2600.0), float2(194.410, 2602.0),
+  float2(194.520, 2604.0), float2(194.590, 2606.0), float2(194.660, 2608.0), float2(194.770, 2578.0), float2(194.880, 2580.0), float2(194.990, 2582.0),
+  float2(195.100, 2584.0), float2(195.210, 2586.0), float2(195.320, 2588.0), float2(195.430, 2610.0), float2(195.540, 2612.0), float2(195.650, 2614.0),
+  float2(195.760, 2612.0), float2(195.870, 2616.0), float2(195.980, 2618.0), float2(196.090, 2620.0), float2(196.200, 2622.0), float2(196.310, 2624.0),
+  float2(196.420, 2626.0), float2(196.530, 2628.0), float2(196.640, 2630.0), float2(196.750, 2632.0), float2(196.860, 2634.0), float2(196.970, 2636.0),
+  float2(197.080, 2638.0), float2(197.190, 2640.0), float2(197.300, 2642.0), float2(197.410, 2644.0), float2(197.520, 2646.0), float2(197.630, 2648.0),
+  float2(197.740, 2650.0), float2(197.850, 2652.0), float2(197.960, 2654.0), float2(198.070, 2656.0), float2(198.180, 2658.0), float2(198.290, 2660.0),
+  float2(198.400, 2662.0), float2(198.510, 2664.0), float2(198.620, 2666.0), float2(198.730, 2668.0), float2(198.840, 2670.0), float2(198.950, 2672.0),
+  float2(199.080, 492.0), float2(199.340, 2674.0), float2(199.470, 492.0), float2(199.600, 2676.0), float2(199.730, 2678.0), float2(199.860, 2680.0),
+  float2(199.990, 2682.0), float2(200.060, 2684.0), float2(200.190, 2686.0), float2(200.260, 2688.0), float2(200.650, 2690.0), float2(200.780, 2692.0),
+  float2(200.910, 2694.0), float2(201.040, 2696.0), float2(201.170, 2698.0), float2(201.300, 2700.0), float2(201.430, 2702.0), float2(201.690, 2704.0),
+  float2(201.840, 2706.0), float2(201.990, 2708.0), float2(202.140, 2710.0), float2(202.290, 2712.0), float2(202.440, 2714.0), float2(202.510, 2716.0),
+  float2(202.660, 2718.0), float2(202.810, 2720.0), float2(202.960, 2722.0), float2(203.110, 2724.0), float2(203.260, 2726.0), float2(203.410, 2728.0),
+  float2(203.560, 2730.0), float2(203.710, 2732.0), float2(203.860, 2734.0), float2(204.010, 2736.0), float2(204.160, 2738.0), float2(204.230, 2740.0),
+  float2(204.380, 2742.0), float2(204.530, 2744.0), float2(204.680, 2746.0), float2(204.830, 2748.0), float2(204.920, 2750.0), float2(205.010, 2752.0),
+  float2(205.100, 2754.0), float2(205.190, 2756.0), float2(205.280, 2758.0), float2(205.370, 2760.0), float2(205.460, 2762.0), float2(205.550, 2764.0),
+  float2(205.640, 2766.0), float2(205.730, 2768.0), float2(205.820, 2770.0), float2(205.910, 2772.0), float2(206.000, 2774.0), float2(206.090, 2776.0),
+  float2(206.180, 2778.0), float2(206.270, 2780.0), float2(206.390, 2782.0), float2(206.510, 2784.0), float2(206.630, 2786.0), float2(206.750, 2788.0),
+  float2(206.870, 2790.0), float2(206.990, 2792.0), float2(207.110, 2794.0), float2(207.230, 2796.0), float2(207.350, 2798.0), float2(207.470, 2800.0),
+  float2(207.590, 2802.0), float2(207.710, 2804.0), float2(207.990, 2806.0), float2(208.060, 2808.0), float2(208.340, 2810.0), float2(208.480, 2812.0),
+  float2(208.620, 2814.0), float2(208.690, 2816.0), float2(208.830, 2818.0), float2(208.970, 2820.0), float2(209.110, 2822.0), float2(209.250, 2824.0),
+  float2(209.390, 2818.0), float2(209.530, 2820.0), float2(209.670, 2826.0), float2(209.810, 2828.0), float2(210.090, 2830.0), float2(210.230, 2832.0),
+  float2(210.370, 2834.0), float2(210.510, 2836.0), float2(210.650, 2838.0), float2(210.790, 2840.0), float2(210.930, 2842.0), float2(211.070, 2844.0),
+  float2(211.210, 2842.0), float2(211.350, 2846.0), float2(211.490, 2848.0), float2(211.630, 2850.0), float2(211.770, 2852.0), float2(211.910, 2854.0),
+  float2(211.980, 2856.0), float2(212.120, 2858.0), float2(212.260, 2860.0), float2(212.400, 2862.0), float2(212.540, 2864.0), float2(212.680, 2866.0),
+  float2(212.820, 2868.0), float2(212.960, 2870.0), float2(213.100, 2872.0), float2(213.240, 2874.0), float2(213.380, 2876.0), float2(213.520, 2878.0),
+  float2(213.660, 2880.0), float2(213.800, 2882.0), float2(214.080, 2884.0), float2(214.220, 2886.0), float2(214.290, 2888.0), float2(214.430, 2890.0),
+  float2(214.570, 2892.0), float2(214.710, 2894.0), float2(214.830, 2896.0), float2(214.950, 2898.0), float2(215.070, 2900.0), float2(215.190, 2902.0),
+  float2(215.310, 2904.0), float2(215.430, 2906.0), float2(215.550, 2908.0), float2(215.670, 2902.0), float2(215.790, 2910.0), float2(215.910, 2912.0),
+  float2(216.030, 2914.0), float2(216.150, 2902.0), float2(216.270, 2910.0), float2(216.390, 2916.0), float2(216.510, 2918.0), float2(216.630, 2902.0),
+  float2(216.720, 2920.0), float2(216.810, 2922.0), float2(216.900, 2924.0), float2(216.990, 2926.0), float2(217.080, 2928.0), float2(217.170, 2930.0),
+  float2(217.260, 2932.0), float2(217.350, 2934.0), float2(217.440, 2936.0), float2(217.530, 2938.0), float2(217.620, 2940.0), float2(217.710, 2942.0),
+  float2(217.800, 2944.0), float2(217.890, 2946.0), float2(217.980, 2948.0), float2(218.070, 2950.0), float2(218.160, 2952.0), float2(218.250, 2954.0),
+  float2(218.340, 2956.0), float2(218.430, 2958.0), float2(218.520, 2960.0), float2(218.610, 2962.0), float2(218.700, 2964.0), float2(218.790, 2966.0),
+  float2(219.030, 2968.0), float2(219.150, 2970.0), float2(219.270, 2972.0), float2(219.390, 2974.0), float2(219.510, 2976.0), float2(219.630, 2978.0),
+  float2(219.750, 2980.0), float2(219.870, 2982.0), float2(219.990, 2984.0), float2(220.110, 2986.0), float2(220.230, 2988.0), float2(220.350, 2990.0),
+  float2(220.470, 2988.0), float2(220.590, 2992.0), float2(220.710, 2994.0), float2(221.190, 2996.0), float2(221.310, 2998.0), float2(221.430, 3000.0),
+  float2(221.550, 3002.0), float2(221.670, 3004.0), float2(221.790, 3006.0), float2(221.910, 3008.0), float2(222.030, 3010.0), float2(222.270, 2996.0),
+  float2(222.390, 3012.0), float2(222.630, 2996.0), float2(222.760, 3014.0), float2(222.890, 3016.0), float2(223.020, 3018.0), float2(223.150, 3020.0),
+  float2(223.280, 3022.0), float2(223.410, 3024.0), float2(223.540, 3026.0), float2(223.670, 3028.0), float2(223.800, 3030.0), float2(223.930, 3032.0),
+  float2(224.060, 3034.0), float2(224.190, 3036.0), float2(224.330, 3038.0), float2(224.470, 3040.0), float2(224.610, 3042.0), float2(224.750, 3044.0),
+  float2(224.890, 3046.0), float2(225.030, 3048.0), float2(225.100, 3050.0), float2(225.240, 3052.0), float2(225.380, 3054.0), float2(225.520, 3056.0),
+  float2(225.660, 3058.0), float2(225.730, 3060.0), float2(225.870, 3062.0), float2(226.010, 3064.0), float2(226.150, 3066.0), float2(226.290, 3068.0),
+  float2(226.430, 3070.0), float2(226.570, 3072.0), float2(226.740, 3074.0), float2(226.910, 3076.0), float2(227.080, 3078.0), float2(227.250, 3080.0),
+  float2(227.420, 3082.0), float2(227.590, 3084.0), float2(227.760, 3086.0), float2(227.930, 3088.0), float2(228.100, 3090.0), float2(228.270, 3092.0),
+  float2(228.440, 3094.0), float2(228.610, 3096.0), float2(228.780, 3098.0), float2(228.950, 3100.0), float2(229.120, 3102.0), float2(229.290, 3104.0)
+};
+// ctrl_core variants (atlas X/Y, size W/H; DX/DY = offset in ctrl_core). Every image of a key
+// covers the same rect and has the same alpha: draw it INSTEAD of the ctrl_core texels in
+// that rect, not over them (the rects include partial-alpha well fringes).
+#define VAR_WHEEL_BRIGHT_N 5
+#define VAR_WHEEL_BRIGHT_DX 16
+#define VAR_WHEEL_BRIGHT_DY 18
+#define VAR_WHEEL_BRIGHT_W 23
+#define VAR_WHEEL_BRIGHT_H 30
+#define VAR_WHEEL_BRIGHT_0_X 468
+#define VAR_WHEEL_BRIGHT_0_Y 2036
+#define VAR_WHEEL_BRIGHT_0_W 23
+#define VAR_WHEEL_BRIGHT_0_H 30
+#define VAR_WHEEL_BRIGHT_1_X 493
+#define VAR_WHEEL_BRIGHT_1_Y 2036
+#define VAR_WHEEL_BRIGHT_1_W 23
+#define VAR_WHEEL_BRIGHT_1_H 30
+#define VAR_WHEEL_BRIGHT_2_X 518
+#define VAR_WHEEL_BRIGHT_2_Y 2036
+#define VAR_WHEEL_BRIGHT_2_W 23
+#define VAR_WHEEL_BRIGHT_2_H 30
+#define VAR_WHEEL_BRIGHT_3_X 543
+#define VAR_WHEEL_BRIGHT_3_Y 2036
+#define VAR_WHEEL_BRIGHT_3_W 23
+#define VAR_WHEEL_BRIGHT_3_H 30
+#define VAR_WHEEL_BRIGHT_4_X 568
+#define VAR_WHEEL_BRIGHT_4_Y 2036
+#define VAR_WHEEL_BRIGHT_4_W 23
+#define VAR_WHEEL_BRIGHT_4_H 30
+#define VAR_DEGAUSS_N 2
+#define VAR_DEGAUSS_DX 83
+#define VAR_DEGAUSS_DY 27
+#define VAR_DEGAUSS_W 20
+#define VAR_DEGAUSS_H 15
+#define VAR_DEGAUSS_0_X 593
+#define VAR_DEGAUSS_0_Y 2036
+#define VAR_DEGAUSS_0_W 20
+#define VAR_DEGAUSS_0_H 15
+#define VAR_DEGAUSS_1_X 615
+#define VAR_DEGAUSS_1_Y 2036
+#define VAR_DEGAUSS_1_W 20
+#define VAR_DEGAUSS_1_H 15
+#define VAR_POWER_N 2
+#define VAR_POWER_DX 164
+#define VAR_POWER_DY 13
+#define VAR_POWER_W 35
+#define VAR_POWER_H 33
+#define VAR_POWER_0_X 637
+#define VAR_POWER_0_Y 2036
+#define VAR_POWER_0_W 35
+#define VAR_POWER_0_H 33
+#define VAR_POWER_1_X 674
+#define VAR_POWER_1_Y 2036
+#define VAR_POWER_1_W 35
+#define VAR_POWER_1_H 33
+// "+N" helper tags, N = TAG_N0..TAG_N1 left to right, TAG_W x TAG_H each
+#define TAG_X 0
+#define TAG_Y 2224
+#define TAG_W 34
+#define TAG_H 20
+#define TAG_N0 1
+#define TAG_N1 31
+// glow: 21 bilinear taps fitted to the 5x5 kernel (build/glowkernel.py)
+#define GLOW_NTAPS 21
+// float3(dx, dy, weight): offset in GLOW_SPREAD * Scale px, weights sum to 1
+static const float3 GLOW_TAP[GLOW_NTAPS] = {
+  float3(0.0, 0.0, 0.139132), float3(-1.0, 0.0, 0.092038), float3(0.0, -1.0, 0.092038), float3(0.0, 1.0, 0.092038),
+  float3(1.0, 0.0, 0.092038), float3(-1.0, -1.0, 0.060918), float3(-1.0, 1.0, 0.060918), float3(1.0, -1.0, 0.060918),
+  float3(1.0, 1.0, 0.060918), float3(-2.0, 0.0, 0.026643), float3(0.0, -2.0, 0.026643), float3(0.0, 2.0, 0.026643),
+  float3(2.0, 0.0, 0.026643), float3(-2.0, -1.0, 0.017809), float3(-2.0, 1.0, 0.017809), float3(-1.0, -2.0, 0.017809),
+  float3(-1.0, 2.0, 0.017809), float3(1.0, -2.0, 0.017809), float3(1.0, 2.0, 0.017809), float3(2.0, -1.0, 0.017809),
+  float3(2.0, 1.0, 0.017809)
+};
+// channel v2 (build/protocol.py; tmux/clawdtron.tmux.conf paints it)
+#define MARK_RGB float3(10.0, 6.0, 3.0)
+#define MARK_X_DIP 4.0
+#define CHANNEL_TOL 1.6
+#define MARK_CELLS 2
+#define GROUP_CELLS 4
+#define CELLW_SEARCH_DIP 64.0
+#define CELLW_SEARCH_STEPS 7
+#define GRP_SCENE 0
+#define SIG_SCENE 14.0
+#define DFLT_SCENE float2(0.0, 0.0)
+#define GRP_RAND 1
+#define SIG_RAND 18.0
+#define DFLT_RAND float2(0.0, 0.0)
+#define GRP_PLAY 2
+#define SIG_PLAY 22.0
+#define DFLT_PLAY float2(63.0, 0.0)
+#define GRP_HW 3
+#define SIG_HW 26.0
+#define DFLT_HW float2(0.0, 0.0)
+#define GRP_TEAM 4
+#define SIG_TEAM 30.0
+#define DFLT_TEAM float2(0.0, 63.0)
+#define GRP_METER 5
+#define SIG_METER 34.0
+#define DFLT_METER float2(0.0, 0.0)
 // ===================== End of generated data =====================
 
 static const float3 LIGHT_DIR = float3(-0.2606, -0.7618, 0.5914);
@@ -432,20 +902,14 @@ float2 transformCurve(float2 uv) {
 #endif
 
 #if ENABLE_GLOW
+// GLOW_TAP (generated): bilinear taps fitted to the 5x5 Gaussian glow, weights sum to 1.
 float3 glow(float2 uv) {
   float2 stepUv = GLOW_SPREAD * Scale / Resolution;
   float3 acc = float3(0, 0, 0);
-  float wsum = 0;
-  float mid = (GLOW_TAPS - 1) * 0.5;
-  [unroll] for (int i = 0; i < GLOW_TAPS; i++) {
-    [unroll] for (int j = 0; j < GLOW_TAPS; j++) {
-      float2 o = float2(i - mid, j - mid);
-      float w = exp(-0.5 * dot(o, o) / (GLOW_SIGMA_TAPS * GLOW_SIGMA_TAPS));
-      acc += shaderTexture.SampleLevel(samplerState, uv + o * stepUv, 0).rgb * w;
-      wsum += w;
-    }
+  [unroll] for (int k = 0; k < GLOW_NTAPS; k++) {
+    acc += shaderTexture.SampleLevel(samplerState, uv + GLOW_TAP[k].xy * stepUv, 0).rgb * GLOW_TAP[k].z;
   }
-  float3 g = acc / wsum * GLOW_STRENGTH;
+  float3 g = acc * GLOW_STRENGTH;
   float m = peak(g);
   return g * min(1.0, GLOW_CAP / max(m, 0.0001));
 }
@@ -585,7 +1049,8 @@ float3 renderBezelSurface(float2 pos, float2 uvGlass, float sdDip, float2 grad, 
   }
 
   float3 col = shadeBeigePlastic(pos, surfN, peb, ao, glossBoost);
-  float crease = exp(-pow((sdDip - BEZEL_RIDGE_DIP - 1.5) / 0.85, 2.0));
+  float creaseD = sdDip - BEZEL_RIDGE_DIP - 1.5;
+  float crease = exp2(-creaseD * creaseD * GAUSS_K_085);
   col *= 1.0 - 0.07 * crease;
 
   // Anti-aliased dark rubber/graphite tube gasket blend over inner 2.4 DIP
@@ -608,6 +1073,12 @@ float3 renderBezelSurface(float2 pos, float2 uvGlass, float sdDip, float2 grad, 
 
   return saturate(col);
 }
+
+// What tmux tells the shader (readChannel below; fields in build/protocol.py order).
+struct Channel {
+  float found; float cellW; float scene; float seed; float member; float frame; float wobble;
+  float pwr; float act; float sw; float effort; float team; float leaving; float teamFrame; float meter;
+};
 
 // ---------- Clawd & Chin Layout ----------
 struct ChinLayout {
@@ -669,9 +1140,50 @@ struct Clawd {
   float walks;
   float px;
   float2 org;
+  float member;   // pools: MEMBER row
+  float frame;    // pools: playhead frame, 63 = play by time
+  float mir;      // 1 = draw the cell mirrored the other way (helpers)
 };
 
-Clawd clawdState(float2 chin, ChinLayout L, float state) {
+// Pools (build/pools.py). Integer hash, so build/tests/test_simshader.py mirrors it exactly.
+uint memberHash(uint a, uint b) {
+  uint h = (a * 0x9E3779B1u) ^ (b * 0x85EBCA77u);
+  h ^= h >> 15;
+  h *= 0x2C1B3C6Du;
+  h ^= h >> 12;
+  h *= 0x297A2D39u;
+  h ^= h >> 15;
+  return h;
+}
+
+// Loop pools: the member (MEMBER row) for rotation slot floor(t / rotate_s) and this seed.
+float poolMember(float pool, float seed, float t) {
+  float4 pl = POOL[uint(pool)];
+  float slot = floor(t / pl.z);
+  uint k = memberHash(uint(seed), uint(slot)) % uint(max(pl.y, 1.0));
+  return pl.x + float(k);
+}
+
+// float2(frame index in the member, cell * 2 + mirror): the playhead frame when frame < 62.5
+// (held on the last frame past the end), else the member looped by t (seconds from its start).
+float2 memberFrame(float member, float t, float frame) {
+  float4 mb = MEMBER[uint(member)];
+  uint i;
+  [branch] if (frame < 62.5) {
+    i = uint(mb.x + min(frame, mb.y - 1.0));
+  } else {
+    float at = mb.z + fmod(t, mb.w);
+    uint lo = 0, hi = NMFR - 1;
+    [unroll] for (int j = 0; j < MFR_BITS; j++) {
+      uint mid = (lo + hi) >> 1;
+      if (MFR[mid].x > at) hi = mid; else lo = mid + 1;
+    }
+    i = clamp(lo, uint(mb.x), uint(mb.x + mb.y - 1.0));
+  }
+  return float2(float(i) - mb.x, MFR[i].y);
+}
+
+Clawd clawdState(float2 chin, ChinLayout L, float state, Channel ch) {
   Clawd c;
   c.t = fmod(Time * CLAWD_SPEED, CLAWD_CYCLE_S);
   uint lo = 0, hi = CLAWD_SEGS - 1;
@@ -686,10 +1198,27 @@ Clawd clawdState(float2 chin, ChinLayout L, float state) {
   c.flag = sg.w;
   c.left = step(sg.z, sg.y - 0.0001);
   c.st = 0.0;
-  if (state > 0.5 && state < CLAWD_STATES + 0.5) {
-    float3 st = CLAWD_ST[uint(state) - 1];
-    c.t = st.x + fmod(Time * CLAWD_SPEED, st.y);
-    c.flag = st.z;
+  c.member = 0.0;
+  c.frame = 63.0;
+  c.mir = 0.0;
+  // Pools (build/pools.py): scene = pool id; 0 (or an unknown id) = the day timeline above.
+  // Clawd stands at home and plays the pool's member.
+  if (state > 0.5 && state < NPOOLS - 0.5) {
+    uint ip = uint(state + 0.5);
+    float4 pl = POOL[ip];
+    float T = Time * CLAWD_SPEED;
+    if (POOL_ONESHOT[ip] > 0.5) {
+      // Oneshot: the hook picks the member (R.B) and steps its frames (P.G); with no
+      // playhead (before the stepper's first write, after it hands back) it loops by time.
+      c.member = pl.x + min(ch.member, pl.y - 1.0);
+      c.t = T;
+      c.frame = ch.frame;
+    } else {
+      // Loop: a member per rotation slot, each slot starting it from frame 0.
+      c.member = poolMember(state, ch.seed, T);
+      c.t = T - floor(T / pl.z) * pl.z;
+    }
+    c.flag = pl.w;
     c.left = 0.0;
     c.st = state;
     f = 0.5;
@@ -714,12 +1243,7 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
   if (q.x < 0 || q.y < 0 || q.x >= 40 || q.y >= 40) return float4(0, 0, 0, 0);
   float code;
   if (c.st > 0.5) {
-    uint slo = 0, shi = CLAWD_SFRS - 1;
-    [unroll] for (int j = 0; j < CLAWD_SFR_BITS; j++) {
-      uint smid = (slo + shi) >> 1;
-      if (CLAWD_SFR[smid].x > c.t) shi = smid; else slo = smid + 1;
-    }
-    code = CLAWD_SFR[min(slo, CLAWD_SFRS - 1)].y;
+    code = memberFrame(c.member, c.t, c.frame).y;
   } else if (c.flag < 0.5) {
     if (c.walks > 0.5) {
       float ph = fmod(floor(c.sx / CLAWD_WALK_STEP), 2.0);
@@ -736,7 +1260,7 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
     code = CLAWD_FR[min(lo, CLAWD_FRS - 1)].y;
   }
   uint cell = uint(code * 0.5);
-  if (code - cell * 2.0 > 0.5) q.x = 39.0 - q.x;
+  if (abs(code - cell * 2.0 - c.mir) > 0.5) q.x = 39.0 - q.x;
   int2 base = int2((cell % (uint)ATLAS_COLS) * 40, (cell / (uint)ATLAS_COLS) * 40);
   float4 sp = atlasTexel(base + int2(q));
   // Subtle top-rim screen-glow bounce so Clawd sits physically in the monitor's light
@@ -747,10 +1271,158 @@ float4 drawClawd(float2 p, Clawd c, float3 screenBounce) {
   return sp;
 }
 
+// ---------- Helper Clawds (T group: one per running subagent) ----------
+// In a pool scene the main Clawd stands at home (L.laneMid). Helper k = 1..team stands beside
+// him, odd k to the right and even k to the left, in slot j = ceil(k/2) of its side, boxes
+// HELPER_GAP_DIP apart. Helpers keep the main pixel size when all of them fit in the lane,
+// else they shrink to 2 px; if even that is too many, the outermost slot shows a "+N" tag for
+// the helpers not drawn. With no room for even one 2 px helper, the tag alone stands to the
+// right of the main Clawd ("+team"), when it fits. Each pixel maps straight to its slot, so it costs one helper (or the
+// tag), not a loop over all of them. build/tests/test_shader.py mirrors this layout.
+struct Helpers {
+  float px;      // helper pixel size
+  float pitch;   // helper box + gap
+  float shown;   // helpers drawn: 1..shown
+  float tagN;    // > 0: slot shown + 1 shows "+tagN"
+  float tagSpan; // width the tag is centred in, from that slot's inner edge
+  float mainL;   // the main Clawd's box
+  float mainR;
+  float orgY;    // helper box top: feet on the main Clawd's foot line
+};
+
+struct HelperHit {
+  float k;       // helper (slot) number
+  float right;   // 1 = right of the main Clawd
+  float2 org;    // its box
+  float inBox;   // 1 = a drawn helper's box holds the pixel
+  float isTag;   // 1 = the box of the slot showing the "+N" tag holds it
+};
+
+Helpers helperLayout(ChinLayout L, Clawd cl, float team) {
+  Helpers h;
+  float gap = floor(HELPER_GAP_DIP * Scale);
+  float cwMain = 40.0 * cl.px;
+  h.mainL = cl.org.x;
+  h.mainR = cl.org.x + cwMain;
+  float room = min(L.laneR - h.mainR, h.mainL - L.laneL);
+  float perSide = floor(room / (cwMain + gap));
+  h.px = cl.px;
+  if (team > 2.0 * perSide) {
+    h.px = 2.0;
+    perSide = floor(room / (80.0 + gap));
+  }
+  h.pitch = 40.0 * h.px + gap;
+  float cap = 2.0 * perSide;
+  h.shown = team <= cap ? team : max(cap - 1.0, 0.0);
+  h.tagN = (team > cap && (cap > 0.5 || room >= TAG_W + gap)) ? team - h.shown : 0.0;
+  h.tagSpan = cap > 0.5 ? h.pitch - gap : room - gap;
+  h.orgY = cl.org.y + 36.0 * (cl.px - h.px);
+  return h;
+}
+
+HelperHit helperAt(float2 p, Helpers h) {
+  HelperHit hit;
+  float right = step(h.mainR, p.x);
+  float d = right > 0.5 ? p.x - h.mainR : h.mainL - p.x;
+  float cw = 40.0 * h.px;
+  float j = floor(d / h.pitch) + 1.0;
+  hit.right = right;
+  hit.k = right > 0.5 ? 2.0 * j - 1.0 : 2.0 * j;
+  hit.org = float2(right > 0.5 ? h.mainR + j * h.pitch - cw : h.mainL - j * h.pitch, h.orgY);
+  float2 q = floor((p - hit.org) / h.px);
+  float inBox = (d >= 0.0 && all(q >= 0.0) && all(q < 40.0)) ? 1.0 : 0.0;
+  hit.inBox = inBox * step(hit.k, h.shown + 0.5);
+  hit.isTag = (inBox > 0.5 && h.tagN > 0.5 && abs(hit.k - h.shown - 1.0) < 0.5) ? 1.0 : 0.0;
+  return hit;
+}
+
+// "+N" tag texel at tag pixel q: the atlas holds one baked tag per N (TAG_N0..TAG_N1).
+float4 plusNTag(int2 q, float n) {
+  if (any(q < 0) || q.x >= TAG_W || q.y >= TAG_H) return float4(0, 0, 0, 0);
+  int i = int(clamp(n, TAG_N0, TAG_N1) + 0.5) - TAG_N0;
+  return atlasTexel(int2(TAG_X + i * TAG_W, TAG_Y) + q);
+}
+
+// The helper whose box helperAt() found, as a Clawd for drawClawd (one sprite path for the
+// main Clawd and the helpers). Helper k loops member (seed + k - 1) % count of pool
+// "helpers", so up to count helpers never share a clip (R17) and the seed rotates who gets
+// which; it faces the way a bit of hash(k, seed) says; the one walking in or out (k == team while T.B < 63)
+// plays start.0 (clip 026, enters from the left) or end.0 (clip 027, leaves to the right) at
+// frame T.B, mirrored so it comes from / goes to the lane edge on its side.
+Clawd helperClawd(Clawd cl, Helpers h, HelperHit hit, Channel ch) {
+  Clawd c = cl;   // keeps st (a pool scene), so drawClawd plays c.member
+  c.px = h.px;
+  c.org = hit.org;
+  uint hh = memberHash(uint(hit.k), uint(ch.seed));
+  float4 pl = POOL[POOL_HELPERS];
+  uint h0 = uint(ch.seed) % uint(pl.y);   // the seed is already random (hook: $RANDOM % 64)
+  c.member = pl.x + float((h0 + uint(hit.k) - 1u) % uint(pl.y));
+  c.mir = float((hh / uint(pl.y)) & 1u);
+  c.frame = 63.0;
+  c.t = Time * CLAWD_SPEED + 0.61 * hit.k;
+  if (abs(hit.k - ch.team) < 0.5 && ch.teamFrame < 62.5) {
+    c.member = ch.leaving > 0.5 ? POOL[POOL_END].x : POOL[POOL_START].x;
+    c.frame = ch.teamFrame;
+    c.mir = abs(hit.right - ch.leaving);
+  }
+  return c;
+}
+
 float4 drawAtlasRect(float2 p, float2 org, int ax, int ay, int aw, int ah) {
   int2 q = int2(floor(p - org));
   if (q.x < 0 || q.y < 0 || q.x >= aw || q.y >= ah) return float4(0, 0, 0, 0);
   return atlasTexel(int2(ax, ay) + q);
+}
+
+#if LOUVER_METER
+// Backlit louver meter, Channel.meter 0..63 = context use. A lit band fills the six slots left to
+// right over METER_X0..METER_X1 (louver px); LED green below 60 %, amber below 85 %, red above.
+float3 meterColour(float lvl) {
+  return lvl < METER_AMBER_AT ? LED_GREEN : (lvl < METER_RED_AT ? LED_AMBER : LED_RED);
+}
+
+float meterBright(float lvl, float x) {
+  float edge = METER_X0 + lvl * (METER_X1 - METER_X0);
+  float fill = saturate((edge - x) / METER_EDGE_PX + 0.5);
+  return (METER_BASE + (1.0 - METER_BASE) * fill) * METER_GAIN;
+}
+
+// s = premultiplied louver texel at louver pixel q. The glow mask's R is light through the mesh
+// (scaled by alpha like any premultiplied colour), G is light on the plastic below the slots,
+// tinted by the plastic itself (s.rgb is already premultiplied); clamped to alpha like the
+// designer's saturate on straight colour.
+float4 louverMeter(float4 s, int2 q, float meter) {
+  float2 g = atlasTexel(int2(LOUVER_GLOW_X, LOUVER_GLOW_Y) + q).rg;
+  float lvl = saturate(meter / 63.0);
+  float3 lc = meterColour(lvl) * meterBright(lvl, float(q.x) + 0.5);
+  s.rgb = min(s.rgb + lc * (g.r * s.a + g.g * METER_SPILL * s.rgb), s.a);
+  return s;
+}
+#endif
+
+// Atlas texel for ctrl_core pixel q. A live variant replaces its whole rect of ctrl_core (the rects
+// carry partial-alpha fringes, so they are drawn instead of the baked texels, never over them):
+// effort 1..5 turns the brightness wheel (0 = unknown keeps the baked wheel, position 3), degauss
+// is held down while the screen wobbles, the power switch is in while a session runs.
+int2 ctrlSource(int2 q, Channel ch) {
+  int2 src = int2(CTRL_X, CTRL_Y) + q;
+  int2 w = q - int2(VAR_WHEEL_BRIGHT_DX, VAR_WHEEL_BRIGHT_DY);
+  int2 g = q - int2(VAR_DEGAUSS_DX, VAR_DEGAUSS_DY);
+  int2 s = q - int2(VAR_POWER_DX, VAR_POWER_DY);
+  if (ch.effort > 0.5 && all(w >= 0) && all(w < int2(VAR_WHEEL_BRIGHT_W, VAR_WHEEL_BRIGHT_H))) {
+    float e = min(ch.effort, 5.0);
+    int2 o = e < 1.5 ? int2(VAR_WHEEL_BRIGHT_0_X, VAR_WHEEL_BRIGHT_0_Y)
+           : e < 2.5 ? int2(VAR_WHEEL_BRIGHT_1_X, VAR_WHEEL_BRIGHT_1_Y)
+           : e < 3.5 ? int2(VAR_WHEEL_BRIGHT_2_X, VAR_WHEEL_BRIGHT_2_Y)
+           : e < 4.5 ? int2(VAR_WHEEL_BRIGHT_3_X, VAR_WHEEL_BRIGHT_3_Y)
+           : int2(VAR_WHEEL_BRIGHT_4_X, VAR_WHEEL_BRIGHT_4_Y);
+    src = o + w;
+  } else if (ch.wobble > 0.5 && all(g >= 0) && all(g < int2(VAR_DEGAUSS_W, VAR_DEGAUSS_H))) {
+    src = int2(VAR_DEGAUSS_1_X, VAR_DEGAUSS_1_Y) + g;
+  } else if (ch.sw > 0.5 && all(s >= 0) && all(s < int2(VAR_POWER_W, VAR_POWER_H))) {
+    src = int2(VAR_POWER_1_X, VAR_POWER_1_Y) + s;
+  }
+  return src;
 }
 
 // Recessed circular glass-dome LED with pinpoint specular and diffuse beige plastic light spill.
@@ -785,8 +1457,12 @@ float3 applyDomeLed(float3 bg, float2 p, float2 center, float3 col, float on) {
 // Vinyl decal sticker with contact shadow and subtle curved glossy specular sheen.
 float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
   float size = sizeDip * Scale;
-  float cs = cos(ang), sn = sin(ang);
   float4 acc = float4(0, 0, 0, 0);
+  // Cull: the rotated square reaches at most 0.7071 * size from c, the shadow layer is shifted
+  // by <= 1.8 DIP per axis, so a pixel farther than that (Chebyshev) is transparent in both layers.
+  float2 dc = abs(p - c);
+  if (max(dc.x, dc.y) > size * 0.7072 + 2.0 * Scale) return acc;
+  float cs = cos(ang), sn = sin(ang);
   [unroll] for (int layer = 0; layer < 2; layer++) {
     float2 off = layer == 0 ? float2(1.2, 1.8) * Scale : float2(0, 0);
     float2 d = p - c - off;
@@ -799,7 +1475,8 @@ float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
         acc = float4(0, 0, 0, s.a * 0.48);
       } else {
         // Subtle glossy diagonal vinyl sheen across sticker top-left
-        float sheen = exp(-pow((r.x + r.y - 0.62) / 0.24, 2.0)) * 0.085;
+        float sheenD = r.x + r.y - 0.62;
+        float sheen = exp2(-sheenD * sheenD * GAUSS_K_024) * 0.085;
         s.rgb = saturate(s.rgb + float3(1.0, 0.98, 0.94) * sheen * s.a);
         acc = over(s, acc);
       }
@@ -808,7 +1485,7 @@ float4 stickerVinyl(float2 p, float2 c, float ang, float sizeDip, int idx) {
   return acc;
 }
 
-float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, float glassH, float H, float rowsFree, float state) {
+float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, float glassH, float H, float rowsFree, float state, Channel ch) {
   #if CHIN_DEBUG
   return float4(1, 0, 1, 1);
   #endif
@@ -818,8 +1495,9 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
   // Subtle horizontal molded fascia beltline groove across the chin (below the curved glass lip)
   float beltY = 12.0 * Scale;
   float beltDy = (p.y - beltY) / Scale;
-  float grooveDark = exp(-pow(beltDy / 0.85, 2.0));
-  float grooveLit  = exp(-pow((beltDy - 1.35) / 0.85, 2.0));
+  float grooveLitD = beltDy - 1.35;
+  float grooveDark = exp2(-beltDy * beltDy * GAUSS_K_085);
+  float grooveLit  = exp2(-grooveLitD * grooveLitD * GAUSS_K_085);
   col.rgb *= 1.0 - 0.16 * grooveDark;
   col.rgb += float3(0.065, 0.060, 0.052) * grooveLit;
 
@@ -844,25 +1522,34 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     col = over(stickerVinyl(p, cherryC, STICKER1_ANGLE, STICKER_DIP, 0), col);
   }
 
-  // Right: modular speaker louvers (wide windows) + core tactile hardware controls
+  // Right: modular speaker louvers (wide windows) + core tactile hardware controls. With tmux the
+  // louvers are backlit as the context meter; without it they are exactly the baked sprite.
   if (L.showLouver > 0.5) {
-    col = over(drawAtlasRect(p, L.louverOrg, LOUVER_X, LOUVER_Y, LOUVER_W, LOUVER_H), col);
+    float4 lv = drawAtlasRect(p, L.louverOrg, LOUVER_X, LOUVER_Y, LOUVER_W, LOUVER_H);
+    #if LOUVER_METER
+    [branch] if (ch.found > 0.5 && lv.a > 0.0) lv = louverMeter(lv, int2(floor(p - L.louverOrg)), ch.meter);
+    #endif
+    col = over(lv, col);
   }
-  col = over(drawAtlasRect(p, L.ctrlOrg, CTRL_X, CTRL_Y, CTRL_W, CTRL_H), col);
+  int2 qc = int2(floor(p - L.ctrlOrg));
+  if (all(qc >= 0) && all(qc < int2(CTRL_W, CTRL_H))) {
+    col = over(atlasTexel(ctrlSource(qc, ch)), col);
+  }
 
-  // Clawd state & dynamic LED activity
-  Clawd cl = clawdState(chin, L, state);
-  float busy = step(1.5, cl.flag) * step(cl.flag, 2.5);
-  float asleep = step(2.5, cl.flag);
-  float act = lerp(step(0.62, hash21(float2(floor(Time * 7.0), 3.1))) * step(0.35, frac(Time * 0.21)),
-                   step(0.40, hash21(float2(floor(Time * 13.0), 5.7))), busy);
-  float pwr = lerp(0.86 + 0.14 * sin(Time * 1.7), 0.44 + 0.28 * sin(Time * 1.1), asleep);
+  Clawd cl = clawdState(chin, L, state, ch);
 
-  // Live domed glass LEDs seated directly in ctrl_core's metallic sockets
+  // Live LEDs (spec section 6, H group). PWR: 0 standby amber (also no tmux), 1 session green,
+  // 2 needs-you amber blinking at 4 Hz. ACT: 0 off, 1 tool running (hard-disk flicker), 2 failed red.
+  float pwrOn = ch.pwr > 1.5 ? step(0.5, frac(Time * 4.0)) : 0.86 + 0.14 * sin(Time * 1.7);
+  float3 pwrCol = (ch.pwr > 0.5 && ch.pwr < 1.5) ? LED_GREEN : LED_AMBER;
+  float actOn = ch.act > 1.5 ? 1.0 : (ch.act > 0.5 ? step(0.40, hash21(float2(floor(Time * 13.0), 5.7))) : 0.0);
+  float3 actCol = ch.act > 1.5 ? LED_RED : LED_AMBER;
+
+  // Domed glass LEDs seated directly in ctrl_core's metallic sockets
   float2 actC = L.ctrlOrg + float2(LED_ACT_DX, LED_ACT_DY);
   float2 pwrC = L.ctrlOrg + float2(LED_PWR_DX, LED_PWR_DY);
-  col.rgb = applyDomeLed(col.rgb, p, actC, float3(1.00, 0.58, 0.14), act);
-  col.rgb = applyDomeLed(col.rgb, p, pwrC, float3(0.22, 0.94, 0.42), pwr);
+  col.rgb = applyDomeLed(col.rgb, p, actC, actCol, actOn);
+  col.rgb = applyDomeLed(col.rgb, p, pwrC, pwrCol, pwrOn);
 
   // Twinkling star vinyl decal near Clawd's home (hidden on narrow lanes)
   float clawdX = cl.org.x + 20.0 * cl.px;
@@ -875,17 +1562,17 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     col = over(stickerVinyl(p, starC, wob, STAR_DIP * tw, 1), col);
   }
 
+  // Helper Clawds beside the main one (T group): with tmux, >= 1 subagent, Clawd home in a pool scene
+  float helpersOn = ch.found * step(0.5, ch.team) * step(0.5, cl.st) * L.showClawd;
+  Helpers hl = (Helpers)0;
+  HelperHit hit = (HelperHit)0;
+  [branch] if (helpersOn > 0.5) {
+    hl = helperLayout(L, cl, ch.team);
+    hit = helperAt(p, hl);
+  }
+
   // Clawd + foot-anchored dual-layer shadow (hidden on ultra-narrow panes where laneW < cw)
   if (L.showClawd > 0.5) {
-    // Sample terminal screen directly above Clawd for soft live ambient bounce
-    float sampleY = (rowsFree > 0.5 ? glassH / H : 1.0) * 0.94;
-    float cxUv = saturate(clawdX / max(chin.x, 1.0));
-    float3 scrBounce = (
-        shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv - 0.03), sampleY), 0).rgb +
-        shaderTexture.SampleLevel(samplerState, float2(cxUv, sampleY), 0).rgb +
-        shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv + 0.03), sampleY), 0).rgb
-    ) * 0.3333;
-
     // Dual-layer realistic foot shadow anchored directly under Clawd's feet (sprite row 36.2)
     float footScale = cl.px / 3.0;
     float2 sc = float2(clawdX, cl.org.y + 36.2 * cl.px);
@@ -895,10 +1582,112 @@ float4 drawChinContent(float3 basePlastic, float2 pos, float2 p, float2 chin, fl
     float shAo      = CLAWD_AO_SHADOW * saturate(1.0 - dot(dAo, dAo));
     col.rgb *= 1.0 - saturate(shContact + shAo * (1.0 - shContact));
 
+    // Inside a helper's box, that helper takes the main Clawd's place for the sprite and the
+    // bounce below (the boxes never overlap), with its own foot shadow kept inside the box.
+    [branch] if (hit.inBox > 0.5) {
+      cl = helperClawd(cl, hl, hit, ch);
+      float hfs = cl.px / 3.0;
+      float2 hsc = float2(cl.org.x + 20.0 * cl.px, cl.org.y + 36.2 * cl.px);
+      float2 hdC = (p - hsc) / (float2(20.0, 2.6) * Scale * hfs);
+      float2 hdA = (p - hsc) / float2(min(36.0 * Scale * hfs, 20.0 * cl.px), 5.5 * Scale * hfs);
+      float hsC = CLAWD_CONTACT_SHADOW * saturate(1.0 - dot(hdC, hdC));
+      float hsA = CLAWD_AO_SHADOW * saturate(1.0 - dot(hdA, hdA));
+      col.rgb *= 1.0 - saturate(hsC + hsA * (1.0 - hsC));
+    }
+
+    // Sample terminal screen directly above Clawd for soft live ambient bounce.
+    // Only pixels inside the sprite box can show it (drawClawd is transparent elsewhere), so the taps stay inside the test.
+    float2 qBox = floor((p - cl.org) / cl.px);
+    float3 scrBounce = float3(0.0, 0.0, 0.0);
+    [branch] if (all(qBox >= 0.0) && all(qBox < 40.0)) {
+      float sampleY = (rowsFree > 0.5 ? glassH / H : 1.0) * 0.94;
+      float cxUv = saturate((cl.org.x + 20.0 * cl.px) / max(chin.x, 1.0));
+      scrBounce = (
+          shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv - 0.03), sampleY), 0).rgb +
+          shaderTexture.SampleLevel(samplerState, float2(cxUv, sampleY), 0).rgb +
+          shaderTexture.SampleLevel(samplerState, float2(saturate(cxUv + 0.03), sampleY), 0).rgb
+      ) * 0.3333;
+    }
     col = over(drawClawd(p, cl, scrBounce), col);
+
+    // "+N" tag in the outermost helper slot when not every helper fits
+    [branch] if (hit.isTag > 0.5) {
+      float2 tagOrg = float2(hit.org.x + floor(0.5 * (hl.tagSpan - TAG_W)), hit.org.y + 37.0 * hl.px - TAG_H);
+      col = over(plusNTag(int2(floor(p - tagOrg)), hl.tagN), col);
+    }
   }
   col.a = 1.0;
   return col;
+}
+
+// ---------- tmux channel v2 (build/protocol.py) ----------
+// struct Channel is declared above the chin code.
+
+// The marker colour, +-1 per channel (no data signature comes near its R).
+bool isMarker(float4 m) {
+  float3 dm = abs(m.rgb * 255.0 - MARK_RGB);
+  return max(dm.r, max(dm.g, dm.b)) < CHANNEL_TOL && m.a > 0.9;
+}
+
+// Scans the bottom rows for the tmux marker. Returns 1.0 on the first hit (the loop breaks)
+// and writes that row's y to markY.
+float findMarkerRow(float W, float H, out int markY) {
+  int markX = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
+  float found = 0.0;
+  markY = 0;
+  [loop] for (int mk = 0; mk < 7; mk++) {
+    int my = clamp(int(H) - 4 - mk * 8, 0, int(H) - 1);
+    if (isMarker(shaderTexture.Load(int3(markX, my, 0)))) {
+      found = 1.0;
+      markY = my;
+      break;
+    }
+  }
+  return found;
+}
+
+// Group k's (G, B) values 0..63, read at the centre of its cells; dflt if its signature is not there.
+float2 readGroup(int k, float sig, float cellW, int y, float W, float2 dflt) {
+  int x = clamp(int(float(MARK_CELLS + GROUP_CELLS * k + GROUP_CELLS / 2) * cellW), 0, int(W) - 1);
+  float4 c = shaderTexture.Load(int3(x, y, 0));
+  return (abs(c.r * 255.0 - sig) < CHANNEL_TOL && c.a > 0.9) ? floor(c.gb * (255.0 / 4.0) + 0.01) : dflt;
+}
+
+// Everything tmux tells the shader. Without a marker row: the "no tmux" defaults and no more Loads.
+Channel readChannel(float W, float H) {
+  Channel ch;
+  ch.cellW = 0.0; ch.scene = 0.0; ch.seed = 0.0; ch.member = 0.0; ch.frame = 63.0; ch.wobble = 0.0;
+  ch.pwr = 0.0; ch.act = 0.0; ch.sw = 0.0; ch.effort = 0.0;
+  ch.team = 0.0; ch.leaving = 0.0; ch.teamFrame = 63.0; ch.meter = 0.0;
+  int markY;
+  ch.found = findMarkerRow(W, H, markY);
+  [branch] if (ch.found > 0.5) {
+    // Cell width: bisect for the first pixel right of the marker (it starts at x = 0, MARK_CELLS wide).
+    int lo = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
+    int hi = clamp(int(CELLW_SEARCH_DIP * Scale), lo, int(W) - 1);
+    [loop] for (int i = 0; i < CELLW_SEARCH_STEPS; i++) {
+      if (hi - lo <= 1) break;
+      int mid = (lo + hi) / 2;
+      if (isMarker(shaderTexture.Load(int3(mid, markY, 0)))) lo = mid; else hi = mid;
+    }
+    ch.cellW = float(hi) / float(MARK_CELLS);
+
+    float2 v = readGroup(GRP_SCENE, SIG_SCENE, ch.cellW, markY, W, DFLT_SCENE);
+    ch.scene = v.x * 64.0 + v.y;
+    v = readGroup(GRP_RAND, SIG_RAND, ch.cellW, markY, W, DFLT_RAND);
+    ch.seed = v.x; ch.member = v.y;
+    v = readGroup(GRP_PLAY, SIG_PLAY, ch.cellW, markY, W, DFLT_PLAY);
+    ch.frame = v.x; ch.wobble = v.y;
+    v = readGroup(GRP_HW, SIG_HW, ch.cellW, markY, W, DFLT_HW);
+    uint hw = uint(v.x);
+    ch.pwr = float(hw & 3u); ch.act = float((hw >> 2) & 3u); ch.sw = float((hw >> 4) & 1u); ch.effort = v.y;
+    v = readGroup(GRP_TEAM, SIG_TEAM, ch.cellW, markY, W, DFLT_TEAM);
+    uint tm = uint(v.x);
+    ch.team = float(tm & 31u); ch.leaving = float(tm >> 5); ch.teamFrame = v.y;
+    v = readGroup(GRP_METER, SIG_METER, ch.cellW, markY, W, DFLT_METER);
+    ch.meter = v.x;
+  }
+  return ch;
 }
 
 // ---------- Main ----------
@@ -909,21 +1698,9 @@ float4 main(PSInput pin) : SV_TARGET {
   float chinH = floor(CHIN_DIP * Scale);
   float glassH = max(H - chinH, 1.0);
 
-  // Read tmux marker cell and Claude Code state cell from bottom rows
-  float rowsFree = 0.0, state = 0.0;
-  int markX = clamp(int(MARK_X_DIP * Scale), 0, int(W) - 1);
-  int stateX = clamp(int(STATE_X_DIP * Scale), 0, int(W) - 1);
-  [unroll] for (int mk = 0; mk < 7; mk++) {
-    int my = clamp(int(H) - 4 - mk * 8, 0, int(H) - 1);
-    float4 m = shaderTexture.Load(int3(markX, my, 0));
-    float3 dm = abs(m.rgb * 255.0 - MARK_RGB);
-    if (max(dm.r, max(dm.g, dm.b)) < 1.6 && m.a > 0.9) {
-      rowsFree = 1.0;
-      float4 sc = shaderTexture.Load(int3(stateX, my, 0));
-      float2 ds = abs(sc.rg * 255.0 - STATE_RG);
-      if (max(ds.r, ds.g) < 1.6 && sc.a > 0.9) state = floor(sc.b * 255.0 / 4.0 + 0.01);
-    }
-  }
+  // tmux channel: once per pixel, before the branch (the glass path uses it for the degauss wobble)
+  Channel ch = readChannel(W, H);
+  float rowsFree = ch.found;
 
   // Curved glass coordinates & pixel-space rounded-rect SDF (in DIPs)
   float2 uvRaw = float2(pin.uv.x, pos.y / glassH);
@@ -950,7 +1727,8 @@ float4 main(PSInput pin) : SV_TARGET {
     float effSd = max(sdDip, 0.0);
     float3 basePlastic = renderBezelSurface(pos.xy, uvGlass, effSd, grad, glassH, H, rowsFree);
     [branch] if (pos.y >= glassH) {
-      return drawChinContent(basePlastic, pos.xy, float2(pos.x, pos.y - glassH), float2(W, chinH), glassH, H, rowsFree, state);
+      float state = ch.scene;   // scene number = pool id (build/pools.py)
+      return drawChinContent(basePlastic, pos.xy, float2(pos.x, pos.y - glassH), float2(W, chinH), glassH, H, rowsFree, state, ch);
     }
     return float4(basePlastic, 1.0);
   }
@@ -962,6 +1740,16 @@ float4 main(PSInput pin) : SV_TARGET {
   uv = (uv - 0.5) / (1.0 - OVERSCAN_PERCENTAGE) + 0.5;
   #endif
 
+  // Degauss wobble (P.B, stepped down by the hook): the picture sways sideways, up to 3 px at
+  // full strength, in a wave rolling down the tube. Only the sample moves - the bezel, the
+  // vignette and the glare stay put - and with P.B = 0 nothing here changes a bit.
+  float wobX = 0.0;
+  [branch] if (ch.wobble > 0.5) {
+    float wobAmp = ch.wobble * (3.0 / 63.0) * Scale / W;
+    wobX = wobAmp * sin(pos.y * (0.045 / max(Scale, 0.25)) - Time * 31.0);
+  }
+  uv.x += wobX;
+
   float2 tuv = uv;
   if (rowsFree > 0.5) tuv.y = uv.y * glassH / H;
 
@@ -970,6 +1758,11 @@ float4 main(PSInput pin) : SV_TARGET {
     color = saturate(float4(Background.rgb * 0.12, 0.0));
   } else {
     color = shaderTexture.Sample(samplerState, tuv);
+    [branch] if (ch.wobble > 0.5) {
+      float fr = ch.wobble * (1.0 / 63.0) * Scale / W;   // slight R/B misconvergence, <= 1 px
+      color.r = shaderTexture.SampleLevel(samplerState, tuv + float2(fr, 0.0), 0).r;
+      color.b = shaderTexture.SampleLevel(samplerState, tuv - float2(fr, 0.0), 0).b;
+    }
   }
 
   float sharp = peak(color.rgb);

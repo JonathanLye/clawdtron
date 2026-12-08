@@ -1,0 +1,149 @@
+{
+ "n": 339,
+ "slug": "cos_crossing_guard",
+ "name": {
+  "zh": "导护员举牌",
+  "en": "Crossing guard"
+ },
+ "theme": {
+  "id": "costumes",
+  "zh": "角色扮演",
+  "en": "Costumes"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/339_cos_crossing_guard.gif",
+  "file": "339_cos_crossing_guard.gif",
+  "zh_file": "导护员举牌.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 108792,
+  "sha256": "f7b3ac05ae1cd73fad473ea28421a57f75b8320626431828d23415dff360a238",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   40
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 16,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 2080,
+  "loop": "infinite",
+  "changed_pixels": [
+   162,
+   104,
+   151,
+   124,
+   177,
+   133,
+   171,
+   117,
+   141,
+   90,
+   116,
+   90,
+   105,
+   84,
+   107,
+   88
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/339.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/339.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "cos",
+  "costumes",
+  "crossing",
+  "gif",
+  "guard",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/339.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/339-cos_crossing_guard.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/339"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/costumes.py",
+  "line": 1797,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/costumes.py#L1797"
+ }
+}

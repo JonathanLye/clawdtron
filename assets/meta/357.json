@@ -1,0 +1,175 @@
+{
+ "n": 357,
+ "slug": "sea_tree_star",
+ "name": {
+  "zh": "圣诞树放星星",
+  "en": "Star on the tree"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/357_sea_tree_star.gif",
+  "file": "357_sea_tree_star.gif",
+  "zh_file": "圣诞树放星星.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 86528,
+  "sha256": "ff7f525c8a6ad6282c55765912c933c9ef7d16707d6fee8b1e27bbe33bb352d6",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   2,
+   39,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 19,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   200,
+   70,
+   130,
+   300,
+   130,
+   180,
+   70,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   70,
+   130,
+   130
+  ],
+  "total_ms": 2580,
+  "loop": "infinite",
+  "changed_pixels": [
+   0,
+   15,
+   15,
+   150,
+   215,
+   261,
+   267,
+   201,
+   271,
+   220,
+   196,
+   162,
+   29,
+   30,
+   28,
+   52,
+   111,
+   66,
+   111
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/357.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/357.txt"
+ },
+ "palette": [
+  {
+   "char": "B",
+   "hex": "#6699d0",
+   "name": "speech-bubble blue"
+  },
+  {
+   "char": "C",
+   "hex": "#6ec8dc",
+   "name": "cyan"
+  },
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Z",
+   "hex": "#ec5c76",
+   "name": "heart pink-red"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "star",
+  "tree"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/357.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/357-sea_tree_star.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/357"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 621,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L621"
+ }
+}

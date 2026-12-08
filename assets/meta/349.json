@@ -1,0 +1,181 @@
+{
+ "n": 349,
+ "slug": "sea_pumpkin_carve",
+ "name": {
+  "zh": "雕南瓜灯",
+  "en": "Carving a jack-o'-lantern"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/349_sea_pumpkin_carve.gif",
+  "file": "349_sea_pumpkin_carve.gif",
+  "zh_file": "雕南瓜灯.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 68496,
+  "sha256": "162151a140aa7cc5f1974efeeb7964e1f819e1f06dae3eece5407d4a897ba9fc",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   8,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 17,
+  "durations_ms": [
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   140,
+   70,
+   140,
+   140,
+   140
+  ],
+  "total_ms": 2310,
+  "loop": "infinite",
+  "changed_pixels": [
+   68,
+   30,
+   10,
+   205,
+   7,
+   49,
+   10,
+   10,
+   164,
+   117,
+   182,
+   183,
+   183,
+   171,
+   274,
+   400,
+   434
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/349.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/349.txt"
+ },
+ "palette": [
+  {
+   "char": "F",
+   "hex": "#f89438",
+   "name": "flame orange"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "L",
+   "hex": "#c8c6d6",
+   "name": "lavender grey (bubbles, smoke)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "d",
+   "hex": "#a05434",
+   "name": "deep shade"
+  },
+  {
+   "char": "e",
+   "hex": "#3a7c46",
+   "name": "dark green"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "y",
+   "hex": "#fad898",
+   "name": "pale yellow"
+  }
+ ],
+ "keywords": [
+  "carve",
+  "clawd",
+  "gif",
+  "pixel-art",
+  "pumpkin",
+  "sea",
+  "seasons"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/349.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/349-sea_pumpkin_carve.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/349"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 613,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L613"
+ }
+}

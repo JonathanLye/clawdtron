@@ -1,0 +1,137 @@
+{
+ "n": 353,
+ "slug": "sea_mummy_wrap",
+ "name": {
+  "zh": "木乃伊缠绷带",
+  "en": "Mummy wrap"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/353_sea_mummy_wrap.gif",
+  "file": "353_sea_mummy_wrap.gif",
+  "zh_file": "木乃伊缠绷带.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 37099,
+  "sha256": "f2882e1402b832a33b47c1f7c25bc9e6e46f421af56863f78931da361126dd1b",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   5,
+   20,
+   37,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 15,
+  "durations_ms": [
+   240,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120
+  ],
+  "total_ms": 1920,
+  "loop": "infinite",
+  "changed_pixels": [
+   72,
+   37,
+   83,
+   157,
+   171,
+   174,
+   176,
+   89,
+   99,
+   86,
+   163,
+   163,
+   163,
+   227,
+   127
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/353.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/353.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "gif",
+  "mummy",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "wrap"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/353.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/353-sea_mummy_wrap.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/353"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 617,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L617"
+ }
+}

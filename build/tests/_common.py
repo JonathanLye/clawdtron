@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import glob
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
@@ -39,18 +41,45 @@ def find_fxc() -> Path | None:
     return None
 
 
-def compile_ps4(fxc: Path, hlsl: Path) -> subprocess.CompletedProcess:
-    """Compile like Windows Terminal does (ps_4_0, entry main).
+def _stage(fxc: Path, hlsl: Path) -> Path:
+    """Where fxc should read the shader from. Under WSL, fxc.exe cannot always read files on the
+    Linux side, so the shader is copied to the Windows temp folder first."""
+    if not str(fxc).startswith("/mnt/"):
+        return hlsl
+    win_tmp = subprocess.run(["cmd.exe", "/c", "echo %TEMP%"], capture_output=True, text=True,
+                             cwd="/mnt/c").stdout.strip()
+    stage = Path(subprocess.run(["wslpath", win_tmp], capture_output=True, text=True).stdout.strip()) / "clawdtron-test"
+    stage.mkdir(parents=True, exist_ok=True)
+    src = stage / hlsl.name
+    src.write_bytes(hlsl.read_bytes())
+    return src
 
-    Under WSL, fxc.exe cannot always read files on the Linux side, so the shader is copied
-    to the Windows temp folder first."""
-    src = hlsl
-    if str(fxc).startswith("/mnt/"):
-        win_tmp = subprocess.run(["cmd.exe", "/c", "echo %TEMP%"], capture_output=True, text=True,
-                                 cwd="/mnt/c").stdout.strip()
-        stage = Path(subprocess.run(["wslpath", win_tmp], capture_output=True, text=True).stdout.strip()) / "clawdtron-test"
-        stage.mkdir(parents=True, exist_ok=True)
-        src = stage / hlsl.name
-        src.write_bytes(hlsl.read_bytes())
+
+def compile_ps4(fxc: Path, hlsl: Path) -> subprocess.CompletedProcess:
+    """Compile like Windows Terminal does (ps_4_0, entry main)."""
+    src = _stage(fxc, hlsl)
     return subprocess.run([str(fxc), "/nologo", "/T", "ps_4_0", "/E", "main", src.name, "/Fo", "NUL"],
                           cwd=str(src.parent), stdin=subprocess.DEVNULL, capture_output=True, text=True)
+
+
+def instruction_slots(fxc: Path, hlsl: Path) -> int:
+    """Compile with a listing (/Fc) and return N from '// Approximately N instruction slots used'.
+
+    The listing goes next to the staged copy under WSL (fxc.exe needs a Windows-visible path),
+    otherwise into a throwaway temp folder so nothing is written beside the shader."""
+    src = _stage(fxc, hlsl)
+    with tempfile.TemporaryDirectory() as tmp:
+        listing = (src.parent if src != hlsl else Path(tmp)) / (src.stem + ".lst")
+        listing.unlink(missing_ok=True)
+        fc = listing.name if listing.parent == src.parent else str(listing)
+        r = subprocess.run([str(fxc), "/nologo", "/T", "ps_4_0", "/E", "main", src.name, "/Fo", "NUL", "/Fc", fc],
+                           cwd=str(src.parent), stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        if r.returncode != 0 or not listing.is_file():
+            raise RuntimeError(f"fxc failed ({r.returncode}): {r.stdout}{r.stderr}")
+        text = listing.read_text(errors="replace")
+        if src != hlsl:
+            listing.unlink(missing_ok=True)
+    m = re.search(r"Approximately\s+(\d+)\s+instruction slots used", text)
+    if not m:
+        raise RuntimeError("no instruction-slot line in the fxc listing")
+    return int(m.group(1))

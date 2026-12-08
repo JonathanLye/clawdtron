@@ -1,0 +1,164 @@
+{
+ "n": 218,
+ "slug": "dev_ai_chat",
+ "name": {
+  "zh": "对话中",
+  "en": "Chatting"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/218_dev_ai_chat.gif",
+  "file": "218_dev_ai_chat.gif",
+  "zh_file": "对话中.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 139967,
+  "sha256": "4a636c8c3ec5cbe6d908ddeda85d2dfaec721984369f62e03bcedd808aeebf9e",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   37
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130,
+   130
+  ],
+  "total_ms": 3120,
+  "loop": "infinite",
+  "changed_pixels": [
+   24,
+   317,
+   334,
+   22,
+   28,
+   26,
+   24,
+   316,
+   335,
+   37,
+   24,
+   22,
+   24,
+   321,
+   334,
+   22,
+   24,
+   26,
+   28,
+   314,
+   335,
+   39,
+   24,
+   22
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/218.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/218.txt"
+ },
+ "palette": [
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "g",
+   "hex": "#89867d",
+   "name": "grey"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  },
+  {
+   "char": "w",
+   "hex": "#e2e2ec",
+   "name": "off-white"
+  }
+ ],
+ "keywords": [
+  "ai",
+  "chat",
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/218.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/218-dev_ai_chat.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/218"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 1994,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L1994"
+ }
+}

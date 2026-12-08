@@ -1,0 +1,183 @@
+{
+ "n": 232,
+ "slug": "dev_zip",
+ "name": {
+  "zh": "压缩打包",
+  "en": "Zip it up"
+ },
+ "theme": {
+  "id": "dev",
+  "zh": "编程",
+  "en": "Coding"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/232_dev_zip.gif",
+  "file": "232_dev_zip.gif",
+  "zh_file": "压缩打包.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 122442,
+  "sha256": "0a7931647535c7680e6f370d133aa07a19a19789489276502f67ed539af38f67",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   3,
+   40,
+   38
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 24,
+  "durations_ms": [
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110,
+   110
+  ],
+  "total_ms": 2640,
+  "loop": "infinite",
+  "changed_pixels": [
+   55,
+   73,
+   93,
+   70,
+   96,
+   73,
+   93,
+   70,
+   96,
+   73,
+   93,
+   70,
+   101,
+   125,
+   126,
+   126,
+   127,
+   108,
+   118,
+   15,
+   13,
+   15,
+   147,
+   85
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/232.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/232.txt"
+ },
+ "palette": [
+  {
+   "char": "E",
+   "hex": "#6ab262",
+   "name": "green"
+  },
+  {
+   "char": "G",
+   "hex": "#c3bfb6",
+   "name": "light grey"
+  },
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "N",
+   "hex": "#92603e",
+   "name": "brown"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "T",
+   "hex": "#f0e0be",
+   "name": "cream"
+  },
+  {
+   "char": "U",
+   "hex": "#ffe25c",
+   "name": "bright yellow"
+  },
+  {
+   "char": "W",
+   "hex": "#ffffff",
+   "name": "white"
+  },
+  {
+   "char": "Y",
+   "hex": "#f3b34f",
+   "name": "golden yellow"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  },
+  {
+   "char": "n",
+   "hex": "#623e2a",
+   "name": "dark brown"
+  },
+  {
+   "char": "o",
+   "hex": "#c57047",
+   "name": "side face / shade"
+  }
+ ],
+ "keywords": [
+  "clawd",
+  "dev",
+  "gif",
+  "pixel-art",
+  "zip"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/232.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/232-dev_zip.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/232"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/dev.py",
+  "line": 2008,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/dev.py#L2008"
+ }
+}

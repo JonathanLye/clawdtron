@@ -1,0 +1,124 @@
+{
+ "n": 354,
+ "slug": "sea_vampire_cape",
+ "name": {
+  "zh": "吸血鬼披风",
+  "en": "Vampire cape swish"
+ },
+ "theme": {
+  "id": "seasons",
+  "zh": "节日季节",
+  "en": "Seasons"
+ },
+ "gif": {
+  "url": "https://khiqwq.github.io/clawd-400/gifs/354_sea_vampire_cape.gif",
+  "file": "354_sea_vampire_cape.gif",
+  "zh_file": "吸血鬼披风.gif",
+  "width": 480,
+  "height": 480,
+  "bytes": 38210,
+  "sha256": "85757ab7bf4ab2c256e8954ec6273e1e3cbe96be9fb210bd7be86cc4b381b3ce",
+  "transparent": true
+ },
+ "pixels": {
+  "grid": 40,
+  "scale": 12,
+  "bbox": [
+   0,
+   0,
+   40,
+   36
+  ],
+  "note": "bbox = [x0, y0, x1, y1] of all visible pixels over every frame, in grid pixels"
+ },
+ "frames": {
+  "count": 11,
+  "durations_ms": [
+   480,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   240,
+   120,
+   240
+  ],
+  "total_ms": 1920,
+  "loop": "infinite",
+  "changed_pixels": [
+   0,
+   292,
+   132,
+   50,
+   66,
+   73,
+   75,
+   162,
+   304,
+   12,
+   12
+  ],
+  "sheet": {
+   "url": "https://khiqwq.github.io/clawd-400/sheets/354.png",
+   "frame_width": 40,
+   "frame_height": 40,
+   "layout": "horizontal strip, frame i at x = i*40"
+  },
+  "ascii": "https://khiqwq.github.io/clawd-400/api/frames/354.txt"
+ },
+ "palette": [
+  {
+   "char": "K",
+   "hex": "#000000",
+   "name": "black (eyes)"
+  },
+  {
+   "char": "M",
+   "hex": "#562731",
+   "name": "maroon"
+  },
+  {
+   "char": "O",
+   "hex": "#e37e52",
+   "name": "Clawd orange"
+  },
+  {
+   "char": "R",
+   "hex": "#d64040",
+   "name": "red"
+  },
+  {
+   "char": "k",
+   "hex": "#403c42",
+   "name": "soft black"
+  }
+ ],
+ "keywords": [
+  "cape",
+  "clawd",
+  "gif",
+  "pixel-art",
+  "sea",
+  "seasons",
+  "vampire"
+ ],
+ "links": {
+  "json": "https://khiqwq.github.io/clawd-400/api/gifs/354.json",
+  "page": "https://khiqwq.github.io/clawd-400/g/354-sea_vampire_cape.html",
+  "viewer": "https://khiqwq.github.io/clawd-400/#/gif/354"
+ },
+ "license": {
+  "id": "CC-BY-4.0",
+  "name": "Creative Commons Attribution 4.0 International",
+  "url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ "credit": "Clawd 400 by 风花叶 — CC BY 4.0",
+ "source": {
+  "file": "scenes/seasons.py",
+  "line": 618,
+  "url": "https://github.com/khiqwq/clawd-400/blob/main/scenes/seasons.py#L618"
+ }
+}
